@@ -1,7 +1,7 @@
 name: Publish principal V17 optical scene
 on:
   push:
-    branches: [main]
+    branches: [main, 'preflight/v17.635-bench-cleanup']
     paths:
       - 'payload/**'
       - 'assets/**'
@@ -40,6 +40,10 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
           if gh release view "$tag" --json tagName,isPrerelease,isDraft,assets > release.json; then
+            if [ "$GITHUB_REF" != 'refs/heads/main' ]; then
+              echo 'Preflight must not promote or overwrite an existing release.' >&2
+              exit 1
+            fi
             # V17.631 was already validated and published. Never overwrite its files.
             if [ "$tag" != 'scene-reflect-V17.631' ]; then
               echo 'Release already exists; increment the scene revision before publishing changes.' >&2
@@ -133,6 +137,7 @@ jobs:
           path: dist-reflect/
           if-no-files-found: error
       - name: Publish new principal scene release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.inspect.outputs.tag }}
