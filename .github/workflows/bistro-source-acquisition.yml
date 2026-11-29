@@ -1,0 +1,150 @@
+name: Bistro source acquisition
+run-name: Bistro v5.2 official archive acquisition (no engine build)
+on:
+  push:
+    branches: [research/bistro-source-acquisition]
+    paths: [.github/workflows/bistro-source-acquisition.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download original archive from NVIDIA
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p acquisition/parts
+          curl --fail --location --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 480 --output acquisition/Bistro_v5_2.zip https://developer.nvidia.com/bistro
+          python - <<'PY'
+          import zipfile, pathlib, hashlib, json, re
+          p=pathlib.Path("acquisition/Bistro_v5_2.zip")
+          if not zipfile.is_zipfile(p): raise SystemExit("Not a ZIP")
+          with zipfile.ZipFile(p) as z:
+              names=z.namelist()
+              required=("BistroInterior.fbx","BistroExterior.fbx")
+              if not all(any(n.endswith("/"+x) or n==x for n in names) for x in required): raise SystemExit("Unexpected archive")
+              if not any(n.lower().endswith(".dds") for n in names): raise SystemExit("No DDS textures")
+              bad=z.testzip()
+              if bad: raise SystemExit("Invalid CRC: "+bad)
+              listing=[dict(name=x.filename,size=x.file_size,crc=f"{x.CRC:08x}") for x in z.infolist()]
+          digest=hashlib.sha256()
+          parts=[]
+          with p.open("rb") as f:
+              while True:
+                  data=f.read(90000000)
+                  if not data:break
+                  digest.update(data)
+                  name=f"Bistro_v5_2.zip.part{len(parts):02d}"
+                  (p.parent/"parts"/name).write_bytes(data)
+                  parts.append(dict(name=name,size=len(data),sha256=hashlib.sha256(data).hexdigest()))
+          if len(parts)>12: raise SystemExit("Unexpected archive exceeds planned 12 chunks")
+          m=dict(source="https://developer.nvidia.com/bistro",filename=p.name,bytes=p.stat().st_size,sha256=digest.hexdigest(),parts=parts,entries=listing)
+          (p.parent/"inventory.json").write_text(json.dumps(m,indent=2))
+          print("Verified archive:",p.stat().st_size,"bytes, SHA256",m["sha256"],"parts",len(parts),"entries",len(listing))
+          PY
+      - name: Upload acquisition inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-inventory
+          path: acquisition/inventory.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Upload source part 00
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part00
+          path: acquisition/parts/Bistro_v5_2.zip.part00
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 01
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part01
+          path: acquisition/parts/Bistro_v5_2.zip.part01
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 02
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part02
+          path: acquisition/parts/Bistro_v5_2.zip.part02
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 03
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part03
+          path: acquisition/parts/Bistro_v5_2.zip.part03
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 04
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part04
+          path: acquisition/parts/Bistro_v5_2.zip.part04
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 05
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part05
+          path: acquisition/parts/Bistro_v5_2.zip.part05
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 06
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part06
+          path: acquisition/parts/Bistro_v5_2.zip.part06
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 07
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part07
+          path: acquisition/parts/Bistro_v5_2.zip.part07
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 08
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part08
+          path: acquisition/parts/Bistro_v5_2.zip.part08
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 09
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part09
+          path: acquisition/parts/Bistro_v5_2.zip.part09
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 10
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part10
+          path: acquisition/parts/Bistro_v5_2.zip.part10
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload source part 11
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-v5.2-part11
+          path: acquisition/parts/Bistro_v5_2.zip.part11
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore

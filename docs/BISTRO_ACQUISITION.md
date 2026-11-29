@@ -1,0 +1,3 @@
+# Bistro original source acquisition
+Official source: https://developer.nvidia.com/bistro (Amazon Lumberyard / NVIDIA ORCA).
+This branch fetches the unmodified archive, verifies ZIP CRC and required entries, records SHA-256 and splits it into byte ranges of 90,000,000 bytes for transfer. Reassemble in ascending part order and compare full SHA-256 from inventory.json. Original source and parts stay in temporary Actions artifacts (7 days), not Git history. No engine compilation, no merge to main, no scene conversion. No claim of successful download until job completes. Attribution and license in source archive must be preserved in derivative packages.
