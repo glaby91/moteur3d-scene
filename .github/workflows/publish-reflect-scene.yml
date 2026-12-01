@@ -1,7 +1,7 @@
 name: Publish principal V17 optical scene
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/v17.639-zlight002']
     paths:
       - 'payload/**'
       - 'assets/**'
@@ -139,7 +139,7 @@ jobs:
           name: ${{ needs.inspect.outputs.revision }} — scène principale CSE WARP
           target_commitish: ${{ github.sha }}
           prerelease: false
-          make_latest: true
+          make_latest: ${{ github.ref_name == 'main' }}
           files: |
             dist-reflect/V17-scene.zip
             dist-reflect/SCENE_VERSION.json
