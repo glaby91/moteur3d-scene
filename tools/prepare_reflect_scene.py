@@ -33,19 +33,23 @@ def prepare(work, source_commit, engine_commit):
     scene=stage/"benchmark-civic/scene.json"
     doc=load(scene)
     require(doc["revision"]==cfg["baseRevision"], "Wrong scene revision")
-    if cfg["revision"] in ("V17.632","V17.633","V17.634","V17.637"):
+    if cfg["revision"] in ("V17.632","V17.633","V17.634","V17.637","V17.638"):
         from apply_scene_v17_632 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.633","V17.634","V17.637"):
+    if cfg["revision"] in ("V17.633","V17.634","V17.637","V17.638"):
         from apply_scene_v17_633 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.634","V17.637"):
+    if cfg["revision"] in ("V17.634","V17.637","V17.638"):
         from apply_scene_v17_634 import apply_patch
         apply_patch(scene)
-    if cfg["revision"]=="V17.637":
+    if cfg["revision"] in ("V17.637","V17.638"):
         from apply_scene_v17_637 import apply_patch
+        apply_patch(scene)
+        doc=load(scene)
+    if cfg["revision"]=="V17.638":
+        from apply_scene_v17_638 import apply_patch
         apply_patch(scene)
         doc=load(scene)
     policy=load(ROOT/cfg["policy"])
