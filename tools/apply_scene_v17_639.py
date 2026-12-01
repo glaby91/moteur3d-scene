@@ -12,7 +12,14 @@ def require(ok,msg):
 
 def apply_patch(scene):
     scene=Path(scene);root=scene.parent;doc=load(scene)
-    require(doc['revision'] in ('V17.634','V17.638'),'Unexpected base revision')
+    # The publisher retains the base revision until every migration succeeds.
+    require(doc['revision'] in ('V17.629','V17.638'),'Unexpected base revision')
+    z=load(root/'reports/zlight001.json')
+    t=load(root/'reports/truck-normals-v638.json')
+    require(z.get('afterAuthored')==103 and len(z.get('attached',[]))==32 and len(z.get('removedOrphanCornice',[]))==6,'Z Light 001 prerequisite missing or invalid')
+    require(t.get('before')==38994 and t.get('after')==29650 and t.get('flipped')==86 and t.get('duplicatesRemoved')==9344,'Truck V17.638 prerequisite missing or invalid')
+    truck=load(root/'geometry/camion-icecream-v17-627.json')
+    require(sum(len(m['faces']) for m in truck['meshes'])==29650,'Truck geometry prerequisite mismatch')
     rel='lighting/v8-nine-anomalies.json'
     sectors=[s for s in doc['sectors'] if rel in s.get('lighting',[])]
     require(len(sectors)==1,'Expected one lighting sector');sector=sectors[0]
