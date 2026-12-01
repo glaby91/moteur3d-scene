@@ -56,6 +56,7 @@ def prepare(work, source_commit, engine_commit):
     if cfg["revision"]=="V17.639":
         from apply_scene_v17_639 import apply_patch
         apply_patch(scene)
+        doc=load(scene)
     require(policy["sceneRevision"]==cfg["revision"] and policy["sceneTag"]==cfg["tag"], "Policy release mismatch")
     doc["revision"]=doc["sceneVersion"]=cfg["revision"]
     doc["zReflectAuthorPolicy"]=policy
