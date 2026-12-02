@@ -1,7 +1,7 @@
 name: Publish principal V17 optical scene
 on:
   push:
-    branches: [main, 'feature/v17.639-zlight002']
+    branches: [main, 'feature/v17.639-zlight002', 'feature/v17.640-hill-refine-001']
     paths:
       - 'payload/**'
       - 'assets/**'
@@ -144,3 +144,4 @@ jobs:
             dist-reflect/V17-scene.zip
             dist-reflect/SCENE_VERSION.json
           fail_on_unmatched_files: true
+

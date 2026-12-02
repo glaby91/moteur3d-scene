@@ -33,28 +33,32 @@ def prepare(work, source_commit, engine_commit):
     scene=stage/"benchmark-civic/scene.json"
     doc=load(scene)
     require(doc["revision"]==cfg["baseRevision"], "Wrong scene revision")
-    if cfg["revision"] in ("V17.632","V17.633","V17.634","V17.637","V17.638","V17.639"):
+    if cfg["revision"] in ("V17.632","V17.633","V17.634","V17.637","V17.638","V17.639","V17.640"):
         from apply_scene_v17_632 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.633","V17.634","V17.637","V17.638","V17.639"):
+    if cfg["revision"] in ("V17.633","V17.634","V17.637","V17.638","V17.639","V17.640"):
         from apply_scene_v17_633 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.634","V17.637","V17.638","V17.639"):
+    if cfg["revision"] in ("V17.634","V17.637","V17.638","V17.639","V17.640"):
         from apply_scene_v17_634 import apply_patch
         apply_patch(scene)
-    if cfg["revision"] in ("V17.637","V17.638","V17.639"):
+    if cfg["revision"] in ("V17.637","V17.638","V17.639","V17.640"):
         from apply_scene_v17_637 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.638","V17.639"):
+    if cfg["revision"] in ("V17.638","V17.639","V17.640"):
         from apply_scene_v17_638 import apply_patch
         apply_patch(scene)
         doc=load(scene)
     policy=load(ROOT/cfg["policy"])
-    if cfg["revision"]=="V17.639":
+    if cfg["revision"] in ("V17.639","V17.640"):
         from apply_scene_v17_639 import apply_patch
+        apply_patch(scene)
+        doc=load(scene)
+    if cfg["revision"]=="V17.640":
+        from apply_scene_v17_640 import apply_patch
         apply_patch(scene)
         doc=load(scene)
     require(policy["sceneRevision"]==cfg["revision"] and policy["sceneTag"]==cfg["tag"], "Policy release mismatch")
@@ -123,3 +127,4 @@ def main():
     if a.mode=="prepare": prepare(a.work,a.source_commit,a.engine_commit)
     else: package(a.work,a.output)
 if __name__=="__main__": main()
+

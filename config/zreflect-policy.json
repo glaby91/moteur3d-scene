@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "sceneRevision": "V17.639",
-  "sceneTag": "scene-reflect-V17.639",
-  "sceneSourceCommit": "b01abf27cf96ee47867918a513c9f71a7222a976",
+  "sceneRevision": "V17.640",
+  "sceneTag": "scene-reflect-V17.640",
+  "sceneSourceCommit": "230f27ce09a48b6601011986bfb4776b590f8ca5",
   "materialRules": {
     "v614_lift_blue_glass": {
       "planarReflection": "disabled",
@@ -72,3 +72,4 @@
   },
   "baseSceneTag": "scene-V17.629-42"
 }
+
