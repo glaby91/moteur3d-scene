@@ -131,7 +131,9 @@
     "backendReference": "LT2",
     "noEngineChanges": true,
     "preserveIndirectContributors": true,
-    "validateNativeBeforeClaim": true
+    "validateNativeBeforeClaim": true,
+    "masterGeometryToleranceMeters": 0.0005,
+    "toleranceMeaning": "Maximum target geometric approximation deviation from authored analytic surfaces; not uniform triangle edge length or coordinate rounding. Planar surfaces may retain larger triangles subject to LT2 lighting sampling. Validate per object; no claim of achieved tolerance until measured."
   },
   "fictionalBehavior": {
     "idle": 0.001,
