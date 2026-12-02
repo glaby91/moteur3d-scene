@@ -168,7 +168,7 @@ def apply_patch(scene_path):
     uplights=[l for l in lights.get('lights',[]) if l.get('id','').startswith('v610_monument_uplight_')]
     require(len(uplights)==4 and all(l['radius']==14.0 and l['intensity']==4.2 for l in uplights),'Unexpected monument uplight baseline')
     for light in uplights:
-        light['radius']=12.0;light['intensity']=2.8;light['localDirection']=[0.0,1.0,0.0];light['coneCos']=0.55
+        light['radius']=12.0;light['intensity']=2.8;light['direction']=[0.0,1.0,0.0];light['coneCos']=0.55
     instances_path=root/'instances/v442-corrections.json';instance_doc=load(instances_path)
     instances=instance_doc['instances']
     hills=[o for o in instances if o.get('id')=='v6_butte_continue']
