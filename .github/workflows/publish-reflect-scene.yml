@@ -1,7 +1,7 @@
 name: Publish principal V17 optical scene
 on:
   push:
-    branches: [main, 'feature/v17.639-zlight002', 'feature/v17.640-hill-refine-001', 'feature/v17.641-underpass-lighting-001', 'feature/v17.642-entry-elevator-light-fixtures-001', 'feature/v17.643-interior-color-zones-001']
+    branches: [main, 'feature/v17.639-zlight002', 'feature/v17.640-hill-refine-001', 'feature/v17.641-underpass-lighting-001', 'feature/v17.642-entry-elevator-light-fixtures-001', 'feature/v17.643-interior-color-zones-001', 'feature/v17.644-entry-cornice-floor-grid-001']
     paths:
       - 'payload/**'
       - 'assets/**'
