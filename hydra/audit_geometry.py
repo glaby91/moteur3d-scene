@@ -26,6 +26,23 @@ def run():
                ('sphere_winding',m.name!='aeternium' or dot(n,sub(p,(0,-12,0)))>0))
         name,ok=tests[i//4096];counts[name]+=1
         if not ok:failures.append((i,m.name,name))
-    report.update(sample_counts=dict(counts),failed=len(failures),examples=failures[:20],limitations=['No native LT2 render','No collision or global topology proof','No UV or smooth normals exported yet','Local coordinates only'])
+    # Explicitly exercise the actual sphere, rather than incidental object samples.
+    sphere=next(m for m in meshes if m.name=='aeternium')
+    for a,b,c in sphere.f:
+        p,q,r=(sphere.v[k] for k in (a,b,c))
+        if dot(cross(sub(q,p),sub(r,p)),sub(p,(0,-12,0)))<=0:
+            failures.append(('sphere',sphere.name,'outward_orientation'))
+    from mesh_attributes import attributes
+    checked_corners=0
+    for m in meshes:
+        # First triangle of each object checks exported UV and normals.
+        corners=next(attributes(m))
+        for _,uv,n in corners:
+            checked_corners+=1
+            if not all(math.isfinite(x) for x in (*uv,*n)) or abs(dot(n,n)-1)>1e-8:
+                failures.append(('attributes',m.name,'finite_unit_attributes'))
+    report['attribute_corners_checked']=checked_corners
+    report['sphere_faces_checked']=len(sphere.f)
+    report.update(sample_counts=dict(counts),failed=len(failures),examples=failures[:20],limitations=['No native LT2 render','No collision or global topology proof','UV projection seams and normal visual quality not assessed','Local coordinates only'])
     print(json.dumps(report,indent=2));return 1 if failures else 0
 if __name__=='__main__':raise SystemExit(run())
