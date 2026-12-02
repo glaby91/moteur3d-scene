@@ -151,13 +151,7 @@ def main():
     out=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else 'hydra-output');out.mkdir(parents=True,exist_ok=True)
     meshes=build();report=validate(meshes)
     (out/'hydra.mtl').write_text("newmtl concrete\nKd .45 .46 .45\nd 1\nillum 2\n\nnewmtl ivory_ceramic\nKd .82 .78 .65\nd 1\nillum 2\n\nnewmtl bronze\nKd .53 .32 .13\nd 1\nillum 2\n\nnewmtl brushed_steel\nKd .55 .59 .62\nd 1\nillum 2\n\nnewmtl blue_glass\nKd .22 .55 .72\nd .25\nillum 2\n\nnewmtl opal_core\nKd .92 .98 1\nd 1\nillum 2\n\nnewmtl cyan_emitter\nKd .15 .8 .9\nd 1\nillum 2\n\nnewmtl amber_emitter\nKd 1 .65 .25\nd 1\nillum 2\n")
-    with (out/'hydra.obj').open('w') as f:
-        f.write('mtllib hydra.mtl\n')
-        offset=1
-        for m in meshes:
-            f.write(f'o {m.name}\nusemtl {m.mat}\n')
-            for v in m.v:f.write('v %.9g %.9g %.9g\n'%v)
-            for a,b,c in m.f:f.write(f'f {a+offset} {b+offset} {c+offset}\n')
-            offset+=len(m.v)
+    from mesh_attributes import write_obj
+    write_obj(meshes,out/'hydra.obj')
     (out/'report.json').write_text(json.dumps(report,indent=2));print(report)
 if __name__=='__main__':main()
