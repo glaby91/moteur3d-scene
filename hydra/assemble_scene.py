@@ -21,29 +21,23 @@ def assemble(root):
     # Start on a real balcony, eye 1.7 m above deck at Y=-4.
     # Radius 12 m is safely within the annulus [10,13.5].
     eye=[0,-2.3,-12];target=[0,-9,0]
-    count=0
-    def relocate(node):
-        nonlocal count
-        if isinstance(node,dict):
-            if isinstance(node.get('eye'),list) and len(node['eye'])==3 and isinstance(node.get('target'),list) and len(node['target'])==3:
-                node['eye']=eye[:];node['target']=target[:]
-                dx,dy,dz=(target[i]-eye[i] for i in range(3))
-                if 'yaw' in node:node['yaw']=math.degrees(math.atan2(dz,dx))
-                if 'pitch' in node:node['pitch']=math.degrees(math.atan2(dy,math.hypot(dx,dz)))
-                count+=1
-            for v in node.values():relocate(v)
-        elif isinstance(node,list):
-            for v in node:relocate(v)
-    for i,c in enumerate(cameras):
-        print('SOURCE CAMERA SCHEMA',json.dumps(c)[:12000])
-        relocate(c);write(root/f'cameras/hydra_{i}.json',c)
-    assert count>0,'No recognized camera eye/target pairs'
+    # Actual source schema uses position, not eye. Keep v4_place for
+    # compatibility with the engine's default camera selector.
+    views=[
+        dict(id='v4_place',name='01 - HYDRA arrival balcony',position=eye,target=target,fovDegrees=70),
+        dict(id='v4_face',name='02 - Observatory',position=[12,-7.3,0],target=[0,-12,0],fovDegrees=70),
+        dict(id='hydra_lower',name='03 - Lower balcony',position=[0,-12.3,12],target=[0,-12,0],fovDegrees=70),
+        dict(id='hydra_floor',name='04 - Foundation hall',position=[0,-19.3,-9],target=[0,-12,0],fovDegrees=70)]
+    assert cameras[0]['format']=='m3d-cameras-v1'
+    cameras=[dict(format='m3d-cameras-v1',cameras=views)]
+    count=len(views)
+    write(root/'cameras/hydra_0.json',cameras[0])
     sector['cameras']=[f'cameras/hydra_{i}.json' for i in range(len(cameras))]
     for i,e in enumerate(environments):
         print('SOURCE ENVIRONMENT SCHEMA',json.dumps(e)[:8000])
         write(root/f'environment/hydra_{i}.json',e)
     sector['environment']=[f'environment/hydra_{i}.json' for i in range(len(environments))]
-    doc['sectors']=[sector];doc['revision']='HYDRA-R5';doc['sceneVersion']='HYDRA-R5';doc['name']='HYDRA-01 AETERNUM R5'
+    doc['sectors']=[sector];doc['revision']='HYDRA-R6';doc['sceneVersion']='HYDRA-R6';doc['name']='HYDRA-01 AETERNUM R6'
     write(root/'scene.json',doc)
     for key,paths in sector.items():
         if isinstance(paths,list):
@@ -51,11 +45,11 @@ def assemble(root):
                 if isinstance(p,str) and p.endswith('.json'):assert (root/p).is_file(),p
     assert 10<math.hypot(eye[0],eye[2])<13.5 and abs(eye[1]+4-1.7)<1e-8
     write(root/'camera-audit.json',dict(relocatedCameras=count,eye=eye,target=target,walkableDeckY=-4,eyeHeight=1.7))
-    out=root.parent/'HYDRA-R5-scene.zip'
+    out=root.parent/'HYDRA-R6-scene.zip'
     with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         for p in root.rglob('*'):
             if p.is_file():z.write(p,'benchmark-civic/'+p.relative_to(root).as_posix())
-        z.writestr('SCENE_VERSION.json',json.dumps(dict(schema=1,revision='HYDRA-R5',scene='benchmark-civic/scene.json')))
+        z.writestr('SCENE_VERSION.json',json.dumps(dict(schema=1,revision='HYDRA-R6',scene='benchmark-civic/scene.json')))
     with zipfile.ZipFile(out) as z:assert z.testzip() is None
-    print('HYDRA R5 camera count:',count,'eye:',eye,'target:',target,'; runtime loading not validated')
+    print('HYDRA R6 camera count:',count,'eye:',eye,'target:',target,'; runtime loading not validated')
 if __name__=='__main__':assemble(pathlib.Path(sys.argv[1]))
