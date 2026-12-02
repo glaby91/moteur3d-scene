@@ -63,8 +63,35 @@ def build():
             a=TAU*i/96;x=10*math.cos(a);z=10*math.sin(a)
             mesh(f'baluster_{y}_{i}','bronze').tube((x,y,z),(x,y+1.05,z),.035,12)
         for sign in (-1,1):
-            box(f'gallery_x_{y}_{sign}','concrete',(sign*26.75,y-.2,0),(26.5,.4,8))
-            box(f'gallery_z_{y}_{sign}','concrete',(0,y-.2,sign*18),(8,.4,9))
+            # Join the polygonal balcony exactly at its existing vertices.
+            # Grid the bridge radially and transversely; no coplanar overlap.
+            for axis,limit in ((0,39.0),(2,21.5)):
+                m=mesh(f'gallery_{axis}_{y}_{sign}','concrete')
+                n=192; half=9
+                a0=(0 if axis==0 else n//4)+(0 if sign==1 else n//2)
+                def point(k,t,h):
+                    a=TAU*(a0+k)/n
+                    x,z=13.5*math.cos(a),13.5*math.sin(a)
+                    if axis==0:x+=(sign*limit-x)*t
+                    else:z+=(sign*limit-z)*t
+                    return (x,h,z)
+                nt=math.ceil((limit-12.5)/.3)
+                for k in range(-half,half):
+                    for j in range(nt):
+                        t,u=j/nt,(j+1)/nt
+                        for h,up in ((y,True),(y-.4,False)):
+                            pts=[point(k,t,h),point(k+1,t,h),point(k+1,u,h),point(k,u,h)]
+                            a,b,c=pts[:3]
+                            ny=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])
+                            m.quad(*(pts if (ny>0)==up else pts[::-1]))
+                # Side faces and far end; the inner edge is shared with the balcony.
+                for k,reverse in ((-half,True),(half,False)):
+                    for j in range(nt):
+                        t,u=j/nt,(j+1)/nt
+                        pts=[point(k,t,y-.4),point(k,u,y-.4),point(k,u,y),point(k,t,y)]
+                        m.quad(*(pts[::-1] if reverse else pts))
+                for k in range(-half,half):
+                    m.quad(point(k,1,y-.4),point(k+1,1,y-.4),point(k+1,1,y),point(k,1,y))
     for y in (-17,-12,-7):
         mesh(f'core_ring_{y}','bronze').ring(y,5.6,6,.45)
         mesh(f'core_emitter_{y}','cyan_emitter').ring(y+.25,5.7,5.85,.04)
