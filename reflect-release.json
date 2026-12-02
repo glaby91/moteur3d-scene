@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": "V17.641",
+  "revision": "V17.642",
   "baseRevision": "V17.629",
-  "tag": "scene-reflect-V17.641",
+  "tag": "scene-reflect-V17.642",
   "engineCommit": "0582b22e3749b531a91cea543dd25a3e9e775e49",
   "channel": "reflect",
   "policy": "config/zreflect-policy.json"
