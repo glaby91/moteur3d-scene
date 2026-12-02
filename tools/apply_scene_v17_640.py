@@ -159,7 +159,7 @@ def require(ok,msg):
 
 def apply_patch(scene_path):
     scene_path=Path(scene_path);root=scene_path.parent;scene=load(scene_path)
-    require(scene.get('revision') in ('V17.638','V17.639'),'Expected the V17.638 staged or V17.639 published base scene')
+    require(scene.get('revision')=='V17.629','Expected the V17.629 staging revision; prior migrations preserve it until final publication')
     geom_path=root/'geometry/v7-corrections.json';geom=load(geom_path)
     meshes=[m for m in geom.get('meshes',[]) if m.get('id')=='v7_hill_3m20_support_plateau']
     require(len(meshes)==1,'Expected one V17.639 butte mesh')
