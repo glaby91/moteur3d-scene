@@ -17,7 +17,7 @@ class Mesh:
                 def p(i,j):
                     q=list(c);q[axis]+=sign*s[axis]/2;q[u]+=s[u]*(i/nu-.5);q[v]+=s[v]*(j/nv-.5);return tuple(q)
                 for i,j in product(range(nu),range(nv)):
-                    pts=[p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)]
+                    pts=[p(i,j),p(i,j+1),p(i+1,j+1),p(i+1,j)]
                     self.quad(*(pts if sign>0 else pts[::-1]))
     def ring(self,y,inner,outer,height,n=192):
         # Closed annulus, radial subdivisions; Y up.
@@ -83,13 +83,15 @@ def build():
         a=TAU*i/n;b=math.pi*j/lat;return (.6*math.sin(b)*math.cos(a),-12+.6*math.cos(b),.6*math.sin(b)*math.sin(a))
     for i in range(n):
         for j in range(1,lat-1):m.quad(p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1))
-        k=len(m.v);m.v.extend((p(0,0),p(i+1,1),p(i,1),p(0,lat),p(i,lat-1),p(i+1,lat-1)));m.f.extend(((k,k+2,k+1),(k+3,k+5,k+4)))
+        k=len(m.v);m.v.extend((p(0,0),p(i+1,1),p(i,1),p(0,lat),p(i,lat-1),p(i+1,lat-1)));m.f.extend(((k,k+1,k+2),(k+3,k+4,k+5)))
     for i in range(12):
         a=TAU*i/12
         q=lambda r,y,t=a:(r*math.cos(t),y,r*math.sin(t))
         mesh(f'artery_{i}','brushed_steel').tube(q(6.1,-16),q(9.5,-18),.35)
         for j,delta in enumerate((-.12,.12)):
             mesh(f'branch_{i}_{j}','bronze').tube(q(9.5,-18),q(12,-19,a+delta),.15)
+    from detail import add_details
+    add_details(mesh, box)
     return out
 def validate(meshes):
     names=set();tri=0
@@ -106,7 +108,9 @@ def validate(meshes):
 def main():
     out=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else 'hydra-output');out.mkdir(parents=True,exist_ok=True)
     meshes=build();report=validate(meshes)
+    (out/'hydra.mtl').write_text("newmtl concrete\nKd .45 .46 .45\nd 1\nillum 2\n\nnewmtl ivory_ceramic\nKd .82 .78 .65\nd 1\nillum 2\n\nnewmtl bronze\nKd .53 .32 .13\nd 1\nillum 2\n\nnewmtl brushed_steel\nKd .55 .59 .62\nd 1\nillum 2\n\nnewmtl blue_glass\nKd .22 .55 .72\nd .25\nillum 2\n\nnewmtl opal_core\nKd .92 .98 1\nd 1\nillum 2\n\nnewmtl cyan_emitter\nKd .15 .8 .9\nd 1\nillum 2\n\nnewmtl amber_emitter\nKd 1 .65 .25\nd 1\nillum 2\n")
     with (out/'hydra.obj').open('w') as f:
+        f.write('mtllib hydra.mtl\n'.replace('\n','\\n'))
         offset=1
         for m in meshes:
             f.write(f'o {m.name}\nusemtl {m.mat}\n')
