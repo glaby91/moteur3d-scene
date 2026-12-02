@@ -1,0 +1,142 @@
+{
+  "format": "hydra-design-v1",
+  "status": "conceptual-local-coordinates-not-integrated",
+  "units": "m",
+  "up": "Y",
+  "envelope": [
+    80,
+    22,
+    45
+  ],
+  "hall": [
+    42,
+    18,
+    30
+  ],
+  "levels": [
+    {
+      "id": "arrival",
+      "y": -4
+    },
+    {
+      "id": "observatory",
+      "y": -9
+    },
+    {
+      "id": "metabolism",
+      "y": -14
+    },
+    {
+      "id": "foundation",
+      "y": -21
+    }
+  ],
+  "core": {
+    "name": "Aeternium",
+    "center": [
+      0,
+      -12,
+      0
+    ],
+    "diameter": 1.2,
+    "fictional": true,
+    "neutralizationDistance": 10,
+    "reservoirDiameter": 12,
+    "reservoirHeight": 14
+  },
+  "zones": [
+    {
+      "id": "hall",
+      "bounds": [
+        -21,
+        21,
+        -15,
+        15
+      ]
+    },
+    {
+      "id": "west_access",
+      "bounds": [
+        -40,
+        -21,
+        -22.5,
+        22.5
+      ]
+    },
+    {
+      "id": "east_control",
+      "bounds": [
+        21,
+        40,
+        -22.5,
+        22.5
+      ]
+    },
+    {
+      "id": "north_gallery",
+      "bounds": [
+        -21,
+        21,
+        15,
+        22.5
+      ]
+    },
+    {
+      "id": "south_gallery",
+      "bounds": [
+        -21,
+        21,
+        -22.5,
+        -15
+      ]
+    }
+  ],
+  "assets": [
+    "structural_shell",
+    "pilasters",
+    "radial_balconies",
+    "ceremonial_stairs",
+    "lift_link",
+    "core_shell",
+    "stabilizer_rings",
+    "vascular_trunks",
+    "vascular_branches",
+    "observation_glazing",
+    "control_desks",
+    "analog_instruments",
+    "ceramic_mosaic",
+    "service_pumps",
+    "service_manifolds",
+    "luminaires",
+    "railings",
+    "doors",
+    "floor_drains",
+    "acoustic_sources"
+  ],
+  "materials": [
+    "concrete",
+    "ivory_ceramic",
+    "bronze",
+    "brushed_steel",
+    "blue_glass",
+    "opal_core",
+    "cyan_emitter",
+    "amber_emitter",
+    "dark_rubber",
+    "water"
+  ],
+  "policy": {
+    "masterImmutable": true,
+    "globalTriangleCap": null,
+    "backendReference": "LT2",
+    "noEngineChanges": true,
+    "preserveIndirectContributors": true,
+    "validateNativeBeforeClaim": true
+  },
+  "fictionalBehavior": {
+    "idle": 0.001,
+    "response": "bounded demand follower with slow attack/release",
+    "neutralization": "fictional narrative only",
+    "lifetime": "cosmological, finite, dependent on consumption"
+  }
+}
