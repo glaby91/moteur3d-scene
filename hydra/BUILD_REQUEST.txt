@@ -1,2 +1,3 @@
 User-authorized master geometry generation and audit; no release or engine compilation.
 Revision 2: switchback stairs, metric UVs, corner normals and expanded geometry audit.
+Revision 3: native geometry, materials and lights; no scene publication.
