@@ -3,6 +3,16 @@ OBJ source meshes by object, not a native scene package. Python stdlib only."""
 import math, json, pathlib, sys
 from itertools import product
 TAU=math.tau
+MASTER_TOLERANCE=.0005
+def curve_segments(radius, minimum=12, multiple=1, tolerance=MASTER_TOLERANCE):
+    """Chord sagitta <= tolerance for a circular analytic surface."""
+    if not math.isfinite(radius) or radius<=0 or tolerance<=0 or multiple<1:
+        raise ValueError("Invalid curve specification")
+    # asin form avoids cancellation for very large radius/tolerance ratios.
+    half_angle=2*math.asin(math.sqrt(min(1.,tolerance/(2*radius))))
+    n=max(minimum,math.ceil(math.pi/half_angle))
+    return ((n+multiple-1)//multiple)*multiple
+BALCONY_SEGMENTS=curve_segments(13.5,192,192)
 class Mesh:
     def __init__(self,name,mat):
         self.name=name; self.mat=mat; self.v=[]; self.f=[]
@@ -20,6 +30,7 @@ class Mesh:
                     pts=[p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)]
                     self.quad(*(pts if sign>0 else pts[::-1]))
     def ring(self,y,inner,outer,height,n=192):
+        n=curve_segments(outer,n,192) if outer==13.5 else curve_segments(outer,n,4)
         # Closed annulus, radial subdivisions; Y up.
         nr=max(1,math.ceil((outer-inner)/.3)); ny=max(1,math.ceil(height/.3))
         def p(r,h,i):
@@ -34,6 +45,8 @@ class Mesh:
                 self.quad(p(outer,a,i),p(outer,b,i),p(outer,b,i+1),p(outer,a,i+1))
                 self.quad(p(inner,a,i),p(inner,a,i+1),p(inner,b,i+1),p(inner,b,i))
     def tube(self,a,b,r,n=48):
+        # Six-sided fastener heads are intentional polygons, not cylinders.
+        if n!=6:n=curve_segments(r,n,4)
         d=[b[i]-a[i] for i in range(3)];l=math.sqrt(sum(x*x for x in d));w=[x/l for x in d]
         cross=lambda x,y:(x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0])
         u=cross(w,(0,1,0) if abs(w[1])<.9 else (1,0,0));m=math.sqrt(sum(x*x for x in u));u=[x/m for x in u];v=cross(w,u)
@@ -67,7 +80,7 @@ def build():
             # Grid the bridge radially and transversely; no coplanar overlap.
             for axis,limit in ((0,39.0),(2,21.5)):
                 m=mesh(f'gallery_{axis}_{y}_{sign}','concrete')
-                n=192; half=9
+                n=BALCONY_SEGMENTS; half=9*n//192
                 a0=(0 if axis==0 else n//4)+(0 if sign==1 else n//2)
                 def point(k,t,h):
                     a=TAU*(a0+k)/n
@@ -105,7 +118,7 @@ def build():
             m.quad(p(a,lo),p(a,hi),p(b,hi),p(b,lo))
         mesh(f'frame_{i}','brushed_steel').tube(p(a,-19),p(a,-5),.09,24)
     # Sphere uses triangular polar caps and quads between latitude rings.
-    m=mesh('aeternium','opal_core'); n=96; lat=48
+    m=mesh('aeternium','opal_core'); n=curve_segments(.6,96,4,MASTER_TOLERANCE/2); lat=n//2
     def p(i,j):
         a=TAU*i/n;b=math.pi*j/lat;return (.6*math.sin(b)*math.cos(a),-12+.6*math.cos(b),.6*math.sin(b)*math.sin(a))
     for i in range(n):
