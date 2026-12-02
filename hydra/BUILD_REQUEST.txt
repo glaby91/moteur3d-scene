@@ -1,0 +1,1 @@
+User-authorized master geometry generation and audit; no release or engine compilation.
