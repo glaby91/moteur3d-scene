@@ -1,15 +1,27 @@
 """Additional independent architectural prototype objects."""
 import math
 def add_details(mesh,box):
-    # Stair towers in the four corners outside the circular observation hall.
+    # Switchback circulation: two parallel flights per level, joined by
+    # a shared landing, with the arrival at the same end on each level.
     for side in (-1,1):
         for level,(low,high) in enumerate(((-21,-14),(-14,-9),(-9,-4))):
-            n=math.ceil((high-low)/.17);rise=(high-low)/n
-            for i in range(n):
-                y=low+(i+1)*rise
-                x=side*30;z=-18+(i+.5)*.30
-                box(f'stair_{side}_{level}_{i}','ivory_ceramic',(x,y-.12,z),(3.5,.24,.30),.22)
-            box(f'landing_{side}_{level}','concrete',(side*30,high-.2,-18+n*.30+1.5),(3.5,.4,3))
+            n=2*math.ceil((high-low)/.34); rise=(high-low)/n; half=n//2
+            width=1.8; run=half*.30; z0=-4.5; z1=z0-run
+            for flight in (0,1):
+                x=side*(30+flight*2.0)
+                for i in range(half):
+                    top=low+(flight*half+i+1)*rise
+                    z=z0-(i+.5)*.30 if flight==0 else z1+(i+.5)*.30
+                    box(f'stair_{side}_{level}_{flight}_{i}','ivory_ceramic',(x,top-.12,z),(width,.24,.30),.22)
+                # Independent handrails follow the rise, at walking height.
+                for edge in (-1,1):
+                    xx=x+edge*.85
+                    a=(xx,low+flight*half*rise+1.05,z0 if flight==0 else z1)
+                    b=(xx,low+(flight+1)*half*rise+1.05,z1 if flight==0 else z0)
+                    mesh(f'stair_rail_{side}_{level}_{flight}_{edge}','bronze').tube(a,b,.035,24)
+            box(f'turn_landing_{side}_{level}','concrete',(side*31,low+half*rise-.2,z1-1),(3.8,.4,2))
+            # Bridge from return flight to the X gallery (near z=-3.9).
+            box(f'floor_landing_{side}_{level}','concrete',(side*32,high-.2,-4.2),(1.8,.4,.6))
     # Panoramic control room, observation level.
     box('control_deck','concrete',(30,-9.2,9),(16,.4,10))
     for i in range(8):
