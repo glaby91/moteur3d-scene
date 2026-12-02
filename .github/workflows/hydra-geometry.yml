@@ -28,6 +28,8 @@ jobs:
           python hydra/audit_geometry.py | tee hydra-output/audit.json
       - name: Export native-format libraries
         run: python hydra/export_native_libraries.py hydra-output/native
+      - name: Assemble standalone WARP candidate
+        run: python hydra/assemble_scene.py hydra-output/native
       - name: Preserve geometry and audit
         if: always()
         uses: actions/upload-artifact@v4
