@@ -92,6 +92,8 @@ def build():
             mesh(f'branch_{i}_{j}','bronze').tube(q(9.5,-18),q(12,-19,a+delta),.15)
     from detail import add_details
     add_details(mesh, box)
+    from master_detail import add_master_details
+    add_master_details(mesh, box)
     return out
 def validate(meshes):
     names=set();tri=0
