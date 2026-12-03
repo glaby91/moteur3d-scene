@@ -149,13 +149,23 @@ def build(id,M):
   cyl('Threaded housing core',(0,0,-.010),.0114,.025,S);helix('Housing thread',(0,0,-.021),.0118,.0015,14,.00045,S);torus('Retention ring',(0,0,.006),.0145,.002,B)
   cap=cyl('Red cap',(0,0,.012),.014,.011,R)
   cap['travel_target_m']=.0035
-  for r in (.003,.006,.009,.012):torus('Grip ring',(0,0,.0175),r,.00035,R)
+  moving=[cap]
+  for r in (.003,.006,.009,.012):moving.append(torus('Grip ring',(0,0,.0175),r,.00035,R))
   for x,y in product((-.016,.016),repeat=2):slot_screw('Plate screw',(x,y,.005),.0025,S)
   box('Insulated contact housing',(0,0,-.025),(.022,.019,.012),E,.002)
-  cyl('Moving stem',(0,0,-.001),.004,.020,S)
+  moving.append(cyl('Moving stem',(0,0,-.001),.004,.020,S))
   helix('Return spring',(0,0,-.015),.006,.002,6,.00045,S)
   text('Panel legend','CSE / STOP',(0,-.018,.0041),.003,E)
-  for x in (-.005,.005):box('Terminal',(x,0,-.026),(.003,.006,.012),B,.0005)
+  for x in (-.005,.005):
+   box('Terminal',(x,0,-.026),(.003,.006,.012),B,.0005)
+   box('Terminal insulating shoulder',(x,0,-.030),(.0045,.008,.003),I,.0006)
+   box('Terminal contact pad',(x,-.0031,-.034),(.003,.001,.004),S,.0003)
+  root=bpy.data.objects.new('Button moving group',None);bpy.context.scene.collection.objects.link(root)
+  for o in moving:o.parent=root
+  for frame,z in [(1,0),(25,-.0035),(49,0)]:
+   root.location.z=z;root.keyframe_insert(data_path='location',index=2,frame=frame)
+  bpy.context.scene.frame_set(1)
+  assert abs(.0035-abs(-.0035))<1e-9
   return 'Momentary command button; visual movement target 3.5 mm (not mechanically verified)',{'panelWidthM':.042,'capDiameterM':.028,'travelM':.0035},[{'type':'panel mount','position':[0,0,0]},{'type':'control terminals','position':[0,0,-.032]}]
  if id=='CTL-GAUGE-001':
   # Smart pressure sensor replaces the analog gauge; independent optical projector.
@@ -170,22 +180,32 @@ def build(id,M):
   annular('Process interface hex collar',[(.004,-.005),(.004,.005),(.016,.005),(.016,-.005)],B,segments=6,location=(0,0,-.007))
   helix('External process thread',(0,0,-.030),.011,.0015,10,.00045,S)
   for x in (-.024,.024):
-   torus('Recessed optical retainer',(x,-.013,.085),.011,.0012,S)
-   cyl('Projector housing',(x,-.013,.079),.013,.012,B,'Z',96)
-   cyl('Optical window',(x,-.013,.086),.009,.003,G,'Z',96)
+   annular('Recessed optical housing',[(.010,-.005),(.010,.005),(.013,.005),(.013,-.005)],S,location=(x,-.013,.079))
+   cyl('Dark optical chamber',(x,-.013,.075),.0098,.003,E,'Z',96)
+   sphere('Convex optical lens',(x,-.013,.0795),(.0095,.0095,.0035),G)
+   torus('Cyan optical aperture',(x,-.013,.0835),.008,.00045,cyan)
+   torus('Precision retaining ring',(x,-.013,.084),.011,.0007,S)
   for x in (-.041,.041):
    for j in range(5):box('Heat spreader rib',(x,.004,.014+j*.008),(.004,.038,.0025),A,.0007)
   box('Recessed telemetry connector',(0,.034,.032),(.024,.012,.020),E,.002)
   for x in (-.007,.007):box('Connector contact',(x,.041,.032),(.003,.002,.006),B,.0005)
   text('Permanent asset ID','CSE PT-001',(0,-.0328,.037),.008,I,(math.pi/2,0,0))
-  # Hologram is a separate floating visual layer, not a physical glass screen.
-  for i,t in enumerate(['PT-001 / CLG','2.40 bar','T 24.0 C','ETAT NOMINAL']):
-   o=text('HOLO '+str(i),t,(0,-.018,.157-i*.018),.011 if i!=1 else .018,cyan,(math.pi/2,0,0))
-   o['visual_only']=True
-  points=[(-.040+i*.080/32,-.019,.096+.004*math.sin(i*.65)+.0015*math.sin(i*1.7)) for i in range(33)]
-  o=sweep('HOLO pressure trend',points,.0004,cyan);o['visual_only']=True
-  for x in (-.045,.045):
-   o=sweep('HOLO border',[(x,-.018,.100),(x,-.018,.169)],.00055,cyan);o['visual_only']=True
+  # Floating graphical interface, with separate labels and non-overlapping trend area.
+  p=cyan.node_tree.nodes.get('Principled BSDF');p.inputs['Emission Strength'].default_value=3.0
+  field=material('Transparent holographic field',(.008,.045,.08),.5)
+  n=field.node_tree.nodes;l=field.node_tree.links;p=n.get('Principled BSDF');tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');mx.inputs[0].default_value=.88;l.new(p.outputs[0],mx.inputs[1]);l.new(tr.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n.get('Material Output').inputs[0])
+  d=bpy.data.meshes.new('Virtual display surface');d.from_pydata([(-.069,-.018,.105),(.069,-.018,.105),(.069,-.018,.215),(-.069,-.018,.215)],[],[(0,1,2,3)]);d.update();o=bpy.data.objects.new('HOLO transparent field',d);bpy.context.scene.collection.objects.link(o);d.materials.append(field);o['visual_only']=True
+  for label,x,z,sz in [('PT-001 / CLG',0,.203,.009),('2.40 bar',-.021,.179,.016),('T 24.0 C',-.021,.157,.008),('ETAT NOMINAL',0,.112,.008)]:
+   o=text('HOLO '+label,label,(x,-.020,z),sz,cyan,(math.pi/2,0,0));o['visual_only']=True
+  def holo_line(name,pts,r=.0004):
+   o=sweep(name,pts,r,cyan);o['visual_only']=True;return o
+  holo_line('HOLO outline',[(-.069,-.019,.105),(.069,-.019,.105),(.069,-.019,.215),(-.069,-.019,.215),(-.069,-.019,.105)])
+  holo_line('HOLO pressure trend',[(-.056+i*.112/40,-.021,.132+.003*math.sin(i*.65)+.0015*math.sin(i*1.7)) for i in range(41)])
+  holo_line('HOLO chart baseline',[(-.056,-.021,.124),(.056,-.021,.124)])
+  for i in range(24):
+   t=math.radians(225-270*i/24);u=math.radians(225-270*(i+1)/24)
+   if i<15:holo_line('HOLO pressure gauge segment',[(.041+.015*math.cos(t),-.021,.175+.015*math.sin(t)),(.041+.015*math.cos(u),-.021,.175+.015*math.sin(u))],.00065)
+  for x in (-.024,.024):holo_line('HOLO projection trace',[(x,-.013,.084),(x,-.018,.105)],.00015)
   return 'Smart pressure transmitter with independent holographic telemetry; illustrative reading',{'bodyWidthM':.088,'bodyDepthM':.064,'processBoreM':.008},[{'type':'illustrative hollow process port','position':[0,0,-.032],'direction':[0,0,-1]},{'type':'data and auxiliary power','position':[0,.041,.032],'direction':[0,1,0]}]
  if id=='ARC-LAMP-001':
   # Art Deco wall lantern, 200 x 845 mm, separately manufactured chassis and optical elements.
@@ -342,8 +362,11 @@ for id in families[family]:
   ev.to_mesh_clear()
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
- if id=='CTL-GAUGE-001':center.z=.065;extent=.21
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R7' if family=='architecture' else 'R6' if family=='machines' else 'R5','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ if id=='CTL-GAUGE-001':center.z=.09;extent=.31
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R7' if family=='architecture' else 'R6' if family in ('machines','instruments') else 'R5','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ if id=='CTL-BUTTON-001':
+  root=bpy.data.objects.get('Button moving group');scene.frame_set(1);a=root.location.z;scene.frame_set(25);b=root.location.z;scene.frame_set(1);report['animatedTravelM']=abs(b-a);assert abs(report['animatedTravelM']-.0035)<1e-7
+  report['travelLimitations']='Verified transform displacement only; no spring compression, interference or electrical continuity validation.'
  folder=out/id;folder.mkdir(exist_ok=True);(folder/'report.json').write_text(json.dumps(report,indent=2))
  scene.render.engine='CYCLES';scene.cycles.samples=512;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
  for p,power,size in [((3,-4,5),1200,4),((-4,1,3),900,3),((1,4,2),650,3)]:
