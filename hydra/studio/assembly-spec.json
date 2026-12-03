@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "units": "m",
   "up": "Y",
   "asset": {
@@ -100,5 +100,19 @@
     "visual review of individual asset",
     "visual review of assembly"
   ],
-  "status": "specification only; component geometry not yet authored"
+  "status": "specification only; component geometry not yet authored",
+  "layoutPolicy": {
+    "reference": "monumental-layout-r2.json",
+    "roomScale": 1.5,
+    "assetInstanceScale": [
+      1,
+      1,
+      1
+    ],
+    "assembly": "repeat or extend compatible modules; no stretching of validated parts",
+    "clearanceMultiplier": [
+      1.5,
+      1.8
+    ]
+  }
 }
