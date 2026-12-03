@@ -1,0 +1,26 @@
+name: HYDRA atlas batch 01
+on:
+  push:
+    branches: [feature/hydra-01-master]
+    paths: [hydra/studio/atlas/BATCH01_REQUEST.txt]
+  workflow_dispatch:
+jobs:
+  asset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        asset: [ARC-WALL-001, ARC-FLOOR-001, ARC-DOOR-001, CLG-PUMP-001, CLG-VALVE-001, CLG-TANK-001, CLG-HX-001, PWR-CAB-001, CTL-CONSOLE-001, BIO-PLANTER-001, VENT-GRILLE-001, FUR-TABLE-001]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y blender
+      - run: python3 -m py_compile hydra/studio/atlas/batch01.py hydra/studio/cse_materials_r6.py
+      - run: blender --background --python-exit-code 1 --python hydra/studio/atlas/batch01.py -- "$PWD/atlas-output" ${{ matrix.asset }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-${{ matrix.asset }}-R1
+          path: atlas-output/
+          if-no-files-found: error
