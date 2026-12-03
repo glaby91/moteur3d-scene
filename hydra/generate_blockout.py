@@ -134,6 +134,8 @@ def build():
     add_details(mesh, box)
     from master_detail import add_master_details
     add_master_details(mesh, box)
+    from architecture import add_architecture
+    add_architecture(mesh, box)
     return out
 def validate(meshes):
     names=set();tri=0
