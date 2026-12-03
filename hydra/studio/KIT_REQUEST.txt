@@ -3,3 +3,5 @@ Retry 02: compatible Cycles without OIDN and continuous 290mm bore.
 R2: threaded fasteners, welds, CSE identification, refined metal shaders, four real views.
 
 R3: adjusted welds, satin finish, legend and face normals.
+
+R4: isolated profile normals, ceramic satin, larger legend, contact audit, 384 adaptive samples.
