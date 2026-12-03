@@ -1,0 +1,142 @@
+{
+  "title": "CSE HYDRA-00-ALPHA",
+  "units": "m",
+  "up": "Y",
+  "maxTriangles": 20000000,
+  "accounting": "evaluated triangles times placed instances, including imported meshes; no automatic decimation",
+  "families": [
+    {
+      "id": "architecture",
+      "maxTriangles": 3500000
+    },
+    {
+      "id": "core",
+      "maxTriangles": 2200000
+    },
+    {
+      "id": "networks",
+      "maxTriangles": 3500000
+    },
+    {
+      "id": "machines",
+      "maxTriangles": 4000000
+    },
+    {
+      "id": "furniture",
+      "maxTriangles": 1600000
+    },
+    {
+      "id": "vegetation",
+      "maxTriangles": 2000000
+    },
+    {
+      "id": "art",
+      "maxTriangles": 1200000
+    },
+    {
+      "id": "lighting",
+      "maxTriangles": 500000
+    },
+    {
+      "id": "reserve",
+      "maxTriangles": 1500000
+    }
+  ],
+  "assets": [
+    {
+      "id": "core",
+      "family": "core",
+      "ports": [
+        "feed",
+        "return",
+        "support"
+      ],
+      "maxTriangles": 1800000
+    },
+    {
+      "id": "converter",
+      "family": "machines",
+      "ports": [
+        "inlet",
+        "outlet",
+        "foundation",
+        "service"
+      ],
+      "maxTriangles": 400000,
+      "instances": 6
+    },
+    {
+      "id": "pump",
+      "family": "machines",
+      "ports": [
+        "inlet",
+        "outlet",
+        "foundation"
+      ],
+      "maxTriangles": 80000,
+      "instances": 12
+    },
+    {
+      "id": "console",
+      "family": "furniture",
+      "ports": [
+        "floor",
+        "power"
+      ],
+      "maxTriangles": 60000,
+      "instances": 12
+    },
+    {
+      "id": "planter",
+      "family": "vegetation",
+      "ports": [
+        "floor"
+      ],
+      "maxTriangles": 80000,
+      "instances": 24
+    }
+  ],
+  "external": [
+    {
+      "id": "potted_plant_01",
+      "role": "vegetation",
+      "height": 0.85
+    },
+    {
+      "id": "potted_plant_04",
+      "role": "vegetation",
+      "height": 1.1
+    },
+    {
+      "id": "metal_office_desk",
+      "role": "furniture",
+      "height": 0.76
+    },
+    {
+      "id": "sofa_02",
+      "role": "furniture",
+      "height": 0.85
+    },
+    {
+      "id": "industrial_wall_lamp",
+      "role": "lighting",
+      "height": 0.4
+    },
+    {
+      "id": "utility_box_02",
+      "role": "machines",
+      "height": 0.7
+    },
+    {
+      "id": "metal_toolbox",
+      "role": "machines",
+      "height": 0.25
+    },
+    {
+      "id": "vintage_spacecraft_instrument",
+      "role": "furniture",
+      "height": 0.3
+    }
+  ],
+  "source": "Poly Haven CC0; resolve actual files through API; reject missing assets and record provenance"
+}
