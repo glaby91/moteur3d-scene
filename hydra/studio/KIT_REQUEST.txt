@@ -1,3 +1,5 @@
 First editable pipe assembly; mating samples and real Full HD render.
 Retry 02: compatible Cycles without OIDN and continuous 290mm bore.
 R2: threaded fasteners, welds, CSE identification, refined metal shaders, four real views.
+
+R3: adjusted welds, satin finish, legend and face normals.
