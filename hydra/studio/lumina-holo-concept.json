@@ -1,0 +1,33 @@
+{
+  "revision": 1,
+  "status": "User approved both visual directions; exact geometry pending review",
+  "family": "CSE LUMINA-HOLO",
+  "replaces": "ARC-LAMP-001 traditional wall lantern",
+  "assets": [
+    {
+      "id": "CSE-LUMINA-P01",
+      "name": "Photonic column",
+      "proposedDimensionsMm": {
+        "height": 2400,
+        "diameter": 320
+      },
+      "design": "Independent machined INOX-D and BRONZIUM base and crown, translucent VITRION vertical optical core, warm white indirect luminous projection, discreet holographic controls"
+    },
+    {
+      "id": "CSE-LUMINA-C01",
+      "name": "Suspended crystal",
+      "proposedDimensionsMm": {
+        "height": 850,
+        "diameter": 420
+      },
+      "design": "Faceted luminous VITRION crystal visually suspended above independent optical projector pedestal, noble metal and ceramic trim, warm white diffuse light"
+    }
+  ],
+  "features": [
+    "Presence-responsive light",
+    "Variable color temperature",
+    "Directional holographic information",
+    "Emergency visual state"
+  ],
+  "limits": "Fictional photonic projection and suspension; no real levitation or optical performance claims. Dimensions are provisional design proposals. Separate Blender masters and actual rendered review required before assembly."
+}
