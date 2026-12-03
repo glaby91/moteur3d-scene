@@ -1,1 +1,2 @@
 Architectural preview 01: six Full HD views and actual GLB export.
+Retry 02: pin Ubuntu 24.04 for Chromium.
