@@ -1,1 +1,3 @@
 Bench R8, column R9, rotor R7. Preserve nominal envelopes; rendered review required.
+
+R9 bench, R8 rotor, R10 architecture
