@@ -1,0 +1,92 @@
+{
+  "revision": "2026-12-03 latest visual review",
+  "runs": [
+    47166587013,
+    47177413484,
+    47166603949,
+    47173722484
+  ],
+  "reviewedNewImages": 22,
+  "assets": [
+    {
+      "id": "ARC-COLUMN-001",
+      "revision": "R3",
+      "triangles": 282972,
+      "subjectiveScore": 6.5,
+      "status": "REWORK",
+      "findings": "Capital sculpture and mineral surfaces; actual overall width 1.48m versus specified crown 1.45m"
+    },
+    {
+      "id": "ARC-LAMP-001",
+      "revision": "R3",
+      "triangles": 42372,
+      "subjectiveScore": 7,
+      "status": "REWORK",
+      "findings": "Overexposed optical rods; overall height .834m versus .845m"
+    },
+    {
+      "id": "CTL-BUTTON-001",
+      "revision": "R2",
+      "triangles": 162524,
+      "subjectiveScore": 8,
+      "status": "REVIEW_CANDIDATE",
+      "findings": "Cap color and finish; travel not verified"
+    },
+    {
+      "id": "CTL-GAUGE-001",
+      "revision": "R2",
+      "triangles": 121244,
+      "subjectiveScore": 8,
+      "status": "REVIEW_CANDIDATE",
+      "findings": "Visible case-bezel junction"
+    },
+    {
+      "id": "FUR-BENCH-001",
+      "revision": "R2",
+      "triangles": 168976,
+      "subjectiveScore": 5,
+      "status": "REWORK",
+      "findings": "Rigid cushions, unconvincing textile"
+    },
+    {
+      "id": "MEC-ROTOR-001",
+      "revision": "R2",
+      "triangles": 151228,
+      "subjectiveScore": 4,
+      "status": "REDESIGN",
+      "findings": "Ordinary flywheel appearance rather than monumental fictional technology"
+    },
+    {
+      "id": "PIPE-ELBOW-001",
+      "revision": "R2",
+      "triangles": 275456,
+      "subjectiveScore": 8,
+      "status": "REVIEW_CANDIDATE",
+      "findings": "Match R4 pipe finish; verify mating collars"
+    },
+    {
+      "id": "CLG-001",
+      "revision": "R4",
+      "triangles": 405616,
+      "subjectiveScore": 8.2,
+      "status": "USER_ACCEPTED",
+      "findings": "Previously accepted artistic base"
+    }
+  ],
+  "materials": {
+    "revision": "R2",
+    "status": "REWORK",
+    "findings": {
+      "INOX_D": "satin improved but still uniform",
+      "VITRION": "visible grain and noisy transmission",
+      "CERAM_X": "plain ivory",
+      "BRONZIUM": "recognizable but bright",
+      "LITHON": "insufficient differentiation from ceramic",
+      "ELASTRON": "matte but gray",
+      "CUPRION": "recognizable copper",
+      "ALUMION": "insufficient differentiation from stainless",
+      "spectral": "RGB emissive samples only"
+    }
+  },
+  "limits": "Visual inspection and reported bounds/counts; not full mesh, UV, contact, physical or 100-pass validation. No scene assembly."
+}
