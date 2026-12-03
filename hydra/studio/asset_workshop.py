@@ -27,7 +27,10 @@ def finish(o,n,m):
  o.name=n;o.data.materials.append(m);return o
 def box(n,p,s,m,r=.01):
  bpy.ops.mesh.primitive_cube_add(size=1,location=p);o=finish(bpy.context.object,n,m);o.dimensions=s;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
- b=o.modifiers.new('Radius','BEVEL');b.width=min(r,min(s)*.22);b.segments=8;return o
+ b=o.modifiers.new('Radius','BEVEL');b.width=min(r,min(s)*.22);b.segments=12
+ for q in o.data.polygons:q.use_smooth=True
+ w=o.modifiers.new('Weighted corner normals','WEIGHTED_NORMAL');w.keep_sharp=True
+ return o
 def cyl(n,p,r,h,m,axis='Z',seg=256):
  bpy.ops.mesh.primitive_cylinder_add(vertices=seg,radius=r,depth=h,location=p);o=finish(bpy.context.object,n,m)
  if axis=='X':o.rotation_euler.y=math.pi/2
@@ -53,7 +56,7 @@ def sweep(n,points,r,m):
  for b,p in zip(s.bezier_points,points):b.co=p;b.handle_left_type='AUTO';b.handle_right_type='AUTO'
  o=bpy.data.objects.new(n,c);bpy.context.scene.collection.objects.link(o);c.materials.append(m);return o
 def hollow_elbow(m):
- v=[];f=[];N=256;K=256;R=.45
+ v=[];f=[];N=384;K=384;R=.45
  for i in range(N+1):
   a=math.pi/2*i/N
   for r in (.157,.145):
@@ -148,7 +151,7 @@ def build(id,M):
   box('Insulated contact housing',(0,0,-.025),(.022,.019,.012),E,.002)
   cyl('Moving stem',(0,0,-.001),.004,.020,S)
   helix('Return spring',(0,0,-.015),.006,.002,6,.00045,S)
-  text('Panel legend','CSE / START',(0,-.018,.0041),.003,E)
+  text('Panel legend','CSE / STOP',(0,-.018,.0041),.003,E)
   for x in (-.005,.005):box('Terminal',(x,0,-.026),(.003,.006,.012),B,.0005)
   return 'Momentary command button; visual movement target 3.5 mm (not mechanically verified)',{'panelWidthM':.042,'capDiameterM':.028,'travelM':.0035},[{'type':'panel mount','position':[0,0,0]},{'type':'control terminals','position':[0,0,-.032]}]
  if id=='CTL-GAUGE-001':
@@ -164,8 +167,11 @@ def build(id,M):
   annular('Process interface hex collar',[(.004,-.005),(.004,.005),(.016,.005),(.016,-.005)],B,segments=6,location=(0,0,-.007))
   helix('External process thread',(0,0,-.030),.011,.0015,10,.00045,S)
   for x in (-.024,.024):
+   torus('Recessed optical retainer',(x,-.013,.085),.011,.0012,S)
    cyl('Projector housing',(x,-.013,.079),.013,.012,B,'Z',96)
    cyl('Optical window',(x,-.013,.086),.009,.003,G,'Z',96)
+  for x in (-.041,.041):
+   for j in range(5):box('Heat spreader rib',(x,.004,.014+j*.008),(.004,.038,.0025),A,.0007)
   box('Recessed telemetry connector',(0,.034,.032),(.024,.012,.020),E,.002)
   for x in (-.007,.007):box('Connector contact',(x,.041,.032),(.003,.002,.006),B,.0005)
   text('Permanent asset ID','CSE PT-001',(0,-.0328,.037),.008,I,(math.pi/2,0,0))
@@ -173,6 +179,8 @@ def build(id,M):
   for i,t in enumerate(['PT-001 / CLG','2.40 bar','T 24.0 C','ETAT NOMINAL']):
    o=text('HOLO '+str(i),t,(0,-.018,.157-i*.018),.011 if i!=1 else .018,cyan,(math.pi/2,0,0))
    o['visual_only']=True
+  points=[(-.040+i*.080/32,-.019,.096+.004*math.sin(i*.65)+.0015*math.sin(i*1.7)) for i in range(33)]
+  o=sweep('HOLO pressure trend',points,.0004,cyan);o['visual_only']=True
   for x in (-.045,.045):
    o=sweep('HOLO border',[(x,-.018,.100),(x,-.018,.169)],.00055,cyan);o['visual_only']=True
   return 'Smart pressure transmitter with independent holographic telemetry; illustrative reading',{'bodyWidthM':.088,'bodyDepthM':.064,'processBoreM':.008},[{'type':'illustrative hollow process port','position':[0,0,-.032],'direction':[0,0,-1]},{'type':'data and auxiliary power','position':[0,.041,.032],'direction':[0,1,0]}]
@@ -236,30 +244,36 @@ def build(id,M):
   box('Crown final bearing plate',(0,0,4.47),(1.45,1.45,.06),I,.012)
   return 'Soviet-inspired Art Deco column with independent ceramic facade panels, carved flared capital and integrated light',{'heightM':4.5,'baseWidthM':1.2,'crownWidthM':1.45},[{'type':'floor','position':[0,0,0]},{'type':'ceiling','position':[0,0,4.5]}]
  if id=='FUR-BENCH-001':
-  cloth=material('CSE ELASTRON woven oxblood',(.045,.004,.003),.84)
-  p=cloth.node_tree.nodes.get('Principled BSDF');sh=p.inputs.get('Sheen Weight') or p.inputs.get('Sheen')
-  if sh is not None:sh.default_value=.12
-  n=cloth.node_tree.nodes;l=cloth.node_tree.links;tc=n.new('ShaderNodeTexCoord');wave=n.new('ShaderNodeTexWave');wave.wave_type='BANDS';wave.bands_direction='X';wave.inputs['Scale'].default_value=480
-  wave2=n.new('ShaderNodeTexWave');wave2.wave_type='BANDS';wave2.bands_direction='Y';wave2.inputs['Scale'].default_value=480
-  for w in (wave,wave2):l.new(tc.outputs['Object'],w.inputs['Vector']);w.inputs['Distortion'].default_value=.1
-  mix=n.new('ShaderNodeMath');mix.operation='MULTIPLY';l.new(wave.outputs['Color'],mix.inputs[0]);l.new(wave2.outputs['Color'],mix.inputs[1]);b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.25;b.inputs['Distance'].default_value=.00023;l.new(mix.outputs[0],b.inputs['Height']);l.new(b.outputs[0],p.inputs['Normal'])
-  seam=material('ELASTRON piping',(.26,.095,.055),.78)
-  box('Recessed mineral plinth',(0,0,.075),(2.28,.65,.15),L,.04)
-  box('Floating sculpted seat support',(0,0,.235),(2.4,.74,.15),I,.065)
-  box('Bronze shadow line',(0,0,.157),(2.35,.70,.018),B,.006)
-  for x in (-1.12,1.12):
-   box('Sculpted end cheek',(x,.12,.43),(.12,.67,.40),B,.045)
-   cushion('Soft arm pad',(x,-.01,.65),(.13,.49,.075),cloth)
-  for i in range(3):
-   x=(i-1)*.745
-   cushion('Tensioned seat cushion',(x,-.045,.394),(.735,.66,.182),cloth)
-   back=cushion('Tensioned lumbar back',(x,.295,.737),(.735,.19,.52),cloth);back.rotation_euler.x=-.14
-   for side in (-1,1):
-    sweep('Continuous seat piping',[(x+side*.35,-.32,.405),(x+side*.36,-.24,.46),(x+side*.36,.16,.46),(x+side*.35,.25,.405)],.0025,seam)
-   for k in range(40):
-    box('Fine front seam stitch',(x-.32+k*.016,-.366,.407),(.008,.002,.0017),seam,.0004)
-  for x in (-.9,0,.9):box('Independent concealed back mount',(x,.37,.49),(.07,.08,.32),S,.012)
-  return 'Three-seat monumental salon bench with woven upholstery, sculpted cushions and mineral plinth',{'widthM':2.4,'seatHeightM':.485},[{'type':'floor','position':[0,0,0]}]
+  # New backless monumental public bench, carved mineral shell and bronze shoes.
+  # No upholstery, no floating cushions, no imitation leather.
+  stone=material('LITHON honed dark green mineral',(.065,.105,.085),.42)
+  n=stone.node_tree.nodes;l=stone.node_tree.links;p=n.get('Principled BSDF');tc=n.new('ShaderNodeTexCoord')
+  noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=7;noise.inputs['Detail'].default_value=6;noise.inputs['Roughness'].default_value=.72;l.new(tc.outputs['Object'],noise.inputs['Vector'])
+  ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].color=(.025,.045,.038,1);ramp.color_ramp.elements[1].color=(.18,.24,.18,1);l.new(noise.outputs['Fac'],ramp.inputs[0]);l.new(ramp.outputs[0],p.inputs['Base Color'])
+  fine=n.new('ShaderNodeTexNoise');fine.inputs['Scale'].default_value=380;l.new(tc.outputs['Object'],fine.inputs['Vector']);bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.22;bump.inputs['Distance'].default_value=.00008;l.new(fine.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs[0],p.inputs['Normal'])
+  # Continuous machined oval profile, rounded edges with independent end supports.
+  def oval_shell(name,profile,m):
+   v=[];faces=[];N=512
+   for rx,ry,z in profile:
+    for j in range(N):
+     a=math.tau*j/N;v.append((rx*math.cos(a),ry*math.sin(a),z))
+   for k in range(len(profile)-1):
+    for j in range(N):faces.append((k*N+j,k*N+(j+1)%N,(k+1)*N+(j+1)%N,(k+1)*N+j))
+   faces.extend([tuple(reversed(range(N))),tuple((len(profile)-1)*N+j for j in range(N))])
+   d=bpy.data.meshes.new(name);d.from_pydata(v,[],faces);d.update();o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);d.materials.append(m)
+   import bmesh
+   bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
+   for q in d.polygons:q.use_smooth=len(q.vertices)==4
+   return o
+  oval_shell('Honed monolithic seat',[(1.12,.31,.36),(1.17,.35,.365),(1.195,.375,.385),(1.20,.38,.42),(1.19,.37,.45),(1.16,.34,.47),(1.12,.31,.475)],stone)
+  oval_shell('Bronze underside reveal',[(1.07,.29,.342),(1.12,.31,.35),(1.12,.31,.36),(1.07,.29,.36)],B)
+  for x in (-.72,.72):
+   o=box('Sculpted mineral pier',(x,0,.183),(.32,.54,.326),L,.065)
+   box('Bronze footing',(x,0,.020),(.38,.60,.04),B,.012)
+   box('Load spreader',(x,0,.337),(.38,.54,.025),S,.006)
+   for y in (-.205,.205):
+    cyl('Recessed floor anchor',(x,y,.042),.012,.006,S,'Z',64)
+  return 'New backless carved oval mineral public bench; independent sculptural piers and bronze reveals',{'widthM':2.4,'depthM':.76,'seatHeightM':.475},[{'type':'floor','position':[-.72,0,0]},{'type':'floor','position':[.72,0,0]}]
  if id=='MEC-ROTOR-001':
   # Entirely fictional optical/mechanical display. No isotope or nuclear engineering model.
   # Open central aperture, separate stationary architecture and slowly animated annular mass.
@@ -320,9 +334,9 @@ for id in families[family]:
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
  if id=='CTL-GAUGE-001':center.z=.065;extent=.21
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R5' if family=='architecture' else 'R4','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R6' if family=='architecture' else 'R5','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
  folder=out/id;folder.mkdir(exist_ok=True);(folder/'report.json').write_text(json.dumps(report,indent=2))
- scene.render.engine='CYCLES';scene.cycles.samples=384;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
+ scene.render.engine='CYCLES';scene.cycles.samples=512;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
  for p,power,size in [((3,-4,5),1200,4),((-4,1,3),900,3),((1,4,2),650,3)]:
   d=bpy.data.lights.new('Softbox','AREA');d.energy=power*extent**2;d.size=size*extent;o=bpy.data.objects.new('Softbox',d);scene.collection.objects.link(o);o.location=center+Vector(p)*extent;o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
  d=bpy.data.cameras.new('Review camera');cam=bpy.data.objects.new('Review camera',d);scene.collection.objects.link(cam);scene.camera=cam;d.type='ORTHO';d.ortho_scale=extent*2.08
