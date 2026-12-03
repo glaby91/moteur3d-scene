@@ -1,0 +1,1 @@
+Render actual HYDRA geometry in Blender from three interior viewpoints before artistic rebuild.
