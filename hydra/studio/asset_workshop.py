@@ -17,7 +17,10 @@ def material(name,color,rough,metal=0,trans=0):
   if anis is not None:anis.default_value=.25 if 'INOX' in name else .12
  if 'LITHON' in name:
   coarse=n.new('ShaderNodeTexNoise');coarse.inputs['Scale'].default_value=12;coarse.inputs['Detail'].default_value=5;l.new(tc.outputs['Object'],coarse.inputs['Vector'])
-  ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].color=(.16,.145,.12,1);ramp.color_ramp.elements[1].color=(.56,.52,.45,1);l.new(coarse.outputs['Fac'],ramp.inputs[0]);l.new(ramp.outputs[0],p.inputs['Base Color'])
+  ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].color=(.11,.095,.075,1);ramp.color_ramp.elements[1].color=(.65,.60,.51,1);l.new(coarse.outputs['Fac'],ramp.inputs[0]);l.new(ramp.outputs[0],p.inputs['Base Color'])
+ if 'CERAM-X' in name:
+  broad=n.new('ShaderNodeTexNoise');broad.inputs['Scale'].default_value=38;broad.inputs['Detail'].default_value=4;l.new(tc.outputs['Object'],broad.inputs['Vector'])
+  cr=n.new('ShaderNodeValToRGB');cr.color_ramp.elements[0].color=(*[x*.72 for x in color],1);cr.color_ramp.elements[1].color=(*[min(1,x*1.12) for x in color],1);l.new(broad.outputs['Fac'],cr.inputs[0]);l.new(cr.outputs[0],p.inputs['Base Color'])
  return m
 def reset():
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
@@ -281,14 +284,20 @@ def build(id,M):
   moving=[]
   def add(obj,group):group.append(obj);return obj
   for z in (-.46,.46):
-   add(annular('Stationary polished bearing crown',[(.92,-.06),(.92,.06),(1.60,.06),(1.64,.025),(1.64,-.025),(1.60,-.06)],S,location=(0,0,z)),stationary)
+   add(annular('Stationary polished bearing crown',[(.92,-.06),(.92,.06),(1.02,.06),(1.02,.035),(1.46,.035),(1.46,.06),(1.60,.06),(1.64,.025),(1.64,-.025),(1.60,-.06),(1.46,-.06),(1.46,-.035),(1.02,-.035),(1.02,-.06)],S,location=(0,0,z)),stationary)
    add(annular('Bronzium crown inlay',[(1.48,-.012),(1.48,.012),(1.57,.012),(1.57,-.012)],B,location=(0,0,z+(.065 if z>0 else -.065))),stationary)
   for z in (-.46,.46):
    for i in range(24):
     a=math.tau*i/24;span=math.tau/24
-    add(sector('Stationary crown sculpted ceramic cassette',1.04,1.44,z-.052,z+.052,a+.012,a+span-.012,I,48),stationary)
+    add(sector('Stationary crown sculpted ceramic cassette',1.04,1.44,z-.045,z+.045,a+.012,a+span-.012,I,48),stationary)
     for r in (1.01,1.53):
      t=a+span/2;add(cyl('Crown recessed service fastener',(r*math.cos(t),r*math.sin(t),z+math.copysign(.065,z)),.014,.016,B,'Z',48),stationary)
+  for z in (-.46,.46):
+   for i in range(24):
+    a=math.tau*i/24;span=math.tau/24
+    zz=z+math.copysign(.047,z)
+    add(sector('Exposed sculpted crown rib',1.08,1.40,zz-.007,zz+.007,a+.034,a+.056,B,24),stationary)
+    add(sector('Exposed dark crown recess',1.10,1.38,zz-.006,zz+.006,a+.077,a+span-.038,E,32),stationary)
   for i in range(24):
    a=math.tau*i/24;span=math.tau/24
    add(sector('Independent inertial sector',1.04,1.43,-.29,.29,a+.004,a+span-.004,S),moving)
@@ -298,7 +307,7 @@ def build(id,M):
     for r in (1.13,1.34):
      t=a+span/2;add(cyl('Captive sector fastener',(r*math.cos(t),r*math.sin(t),z+math.copysign(.028,z)),.018,.02,S,'Z',64),moving)
   for i in range(8):
-   a=math.tau*i/8;x=1.57*math.cos(a);y=1.57*math.sin(a)
+   a=math.tau*i/8;x=1.555*math.cos(a);y=1.555*math.sin(a)
    o=box('Stationary sculptural bridge',(x,y,0),(.14,.20,.82),A,.035);o.rotation_euler.z=a;stationary.append(o)
    for z in (-.35,.35):add(sphere('Optical inspection lens',(x,y,z),(.045,.045,.025),G),stationary)
   for j,c in enumerate([(.38,.025,1),(.025,.20,1),(.02,.85,1),(.06,1,.20),(1,.64,.035),(1,.04,.02)]):
@@ -310,7 +319,7 @@ def build(id,M):
    a=math.tau*i/8
    for j in range(6):
     mm=bpy.data.materials.get('Discrete spectral channel '+str(j))
-    o=box('Spectral diagnostic aperture',(1.638*math.cos(a),1.638*math.sin(a),-.15+j*.06),(.008,.045,.013),mm,.002);o.rotation_euler.z=a;stationary.append(o)
+    o=box('Spectral diagnostic aperture',(1.630*math.cos(a),1.630*math.sin(a),-.15+j*.06),(.008,.045,.013),mm,.002);o.rotation_euler.z=a;stationary.append(o)
   root=bpy.data.objects.new('ROTOR moving assembly',None);bpy.context.scene.collection.objects.link(root)
   for o in moving:o.parent=root
   root.rotation_euler.z=0;root.keyframe_insert(data_path='rotation_euler',frame=1,index=2);root.rotation_euler.z=math.tau/60;root.keyframe_insert(data_path='rotation_euler',frame=241,index=2)
@@ -320,7 +329,7 @@ def build(id,M):
   bpy.context.scene.frame_set(1)
   return 'Fictional open annular slow-inertia converter visual assembly, independent fixed crowns and moving segments; spectral RGB guides are artistic',{'outerDiameterM':3.28,'heightM':1.074,'clearApertureM':1.84},[{'type':'stationary support','position':[0,0,-.52]},{'type':'fictional optical interface','position':[0,0,0]}]
  raise ValueError(id)
-families={'networks':['PIPE-ELBOW-001'],'instruments':['CTL-BUTTON-001','CTL-GAUGE-001'],'architecture':['ARC-LAMP-001','ARC-COLUMN-001'],'furniture':['FUR-BENCH-001'],'machines':['MEC-ROTOR-001']}
+families={'networks':['PIPE-ELBOW-001'],'instruments':['CTL-BUTTON-001','CTL-GAUGE-001'],'architecture':['ARC-COLUMN-001'],'furniture':['FUR-BENCH-001'],'machines':['MEC-ROTOR-001']}
 for id in families[family]:
  reset();M=mats();desc,dimensions,ports=build(id,M)
  scene=bpy.context.scene;dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update()
@@ -334,7 +343,7 @@ for id in families[family]:
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
  if id=='CTL-GAUGE-001':center.z=.065;extent=.21
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R6' if family=='architecture' else 'R5','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R7' if family=='architecture' else 'R6' if family=='machines' else 'R5','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
  folder=out/id;folder.mkdir(exist_ok=True);(folder/'report.json').write_text(json.dumps(report,indent=2))
  scene.render.engine='CYCLES';scene.cycles.samples=512;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
  for p,power,size in [((3,-4,5),1200,4),((-4,1,3),900,3),((1,4,2),650,3)]:
