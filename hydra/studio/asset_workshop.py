@@ -283,6 +283,13 @@ def build(id,M):
    for j in range(5):
     q=a+(j-2)*.045
     sweep('Capital fan relief',[(.55*math.cos(a),.55*math.sin(a),3.90),(.60*math.cos(q),.60*math.sin(q),4.04),(.65*math.cos(q),.65*math.sin(q),4.16)],.009,B)
+  # Individual carved medallions in each capital bay, within existing envelope.
+  for i in range(8):
+   a=math.tau*i/8
+   for j in range(3):
+    q=a+(j-1)*.075
+    pts=[(.573*math.cos(q),.573*math.sin(q),3.97),(.603*math.cos(q+.035),.603*math.sin(q+.035),4.055),(.641*math.cos(q),.641*math.sin(q),4.145)]
+    sweep('Capital leaf relief',pts,.012,I)
   box('Crown abacus lower',(0,0,4.375),(1.36,1.36,.07),I,.018)
   box('Crown abacus bronze trim',(0,0,4.425),(1.40,1.40,.03),B,.006)
   box('Crown final bearing plate',(0,0,4.47),(1.45,1.45,.06),I,.012)
@@ -336,6 +343,10 @@ def build(id,M):
   vr=n.new('ShaderNodeValToRGB');vr.color_ramp.elements[0].position=.008;vr.color_ramp.elements[0].color=(.65,.65,.65,1);vr.color_ramp.elements[1].position=.035;vr.color_ramp.elements[1].color=(0,0,0,1);l.new(vein.outputs['Distance'],vr.inputs[0])
   mask=n.new('ShaderNodeMath');mask.operation='MULTIPLY';l.new(vr.outputs[0],mask.inputs[0]);l.new(warp.outputs['Fac'],mask.inputs[1])
   mix=n.new('ShaderNodeMixRGB');mix.blend_type='MIX';mix.inputs[2].default_value=(.19,.25,.20,1);l.new(mask.outputs[0],mix.inputs[0]);l.new(ramp.outputs[0],mix.inputs[1]);l.new(mix.outputs[0],p.inputs['Base Color'])
+  # Fine aggregate and spatially varying polish over the existing mineral vein colour.
+  grain=n.new('ShaderNodeTexNoise');grain.inputs['Scale'].default_value=92;grain.inputs['Detail'].default_value=5;l.new(tc.outputs['Object'],grain.inputs['Vector'])
+  grainmix=n.new('ShaderNodeMixRGB');grainmix.blend_type='MULTIPLY';grainmix.inputs[0].default_value=.22;l.new(mix.outputs[0],grainmix.inputs[1]);l.new(grain.outputs['Fac'],grainmix.inputs[2]);l.new(grainmix.outputs[0],p.inputs['Base Color'])
+  polish=n.new('ShaderNodeMapRange');polish.inputs['To Min'].default_value=.24;polish.inputs['To Max'].default_value=.46;l.new(warp.outputs['Fac'],polish.inputs['Value']);l.new(polish.outputs[0],p.inputs['Roughness'])
   return 'Backless carved oval mineral bench; curved sculptural piers and integrated bronze footings',{'widthM':2.4,'depthM':.76,'seatHeightM':.475},[{'type':'floor','position':[-.72,0,0]},{'type':'floor','position':[.72,0,0]}]
  if id=='MEC-ROTOR-001':
   # Entirely fictional optical/mechanical display. No isotope or nuclear engineering model.
@@ -380,6 +391,16 @@ def build(id,M):
    for j in range(6):
     mm=bpy.data.materials.get('Discrete spectral channel '+str(j))
     o=box('Spectral diagnostic aperture',(1.630*math.cos(a),1.630*math.sin(a),-.15+j*.06),(.008,.045,.013),mm,.002);o.rotation_euler.z=a;stationary.append(o)
+  # Diagnostic panels inside the fixed crown envelope; projection excluded from physical bounds.
+  diagnostic=material('Rotor diagnostic cyan',(.012,.43,.65),.3)
+  p=diagnostic.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(.012,.43,.65,1);p.inputs['Emission Strength'].default_value=2
+  for i in range(8):
+   a=math.tau*i/8;rad=Vector((math.cos(a),math.sin(a),0));tan=Vector((-math.sin(a),math.cos(a),0))
+   o=box('Fixed diagnostic ceramic insert',tuple(rad*1.615+Vector((0,0,.235))),(.018,.12,.08),E,.003);o.rotation_euler.z=a;stationary.append(o)
+   for j in range(4):
+    o=box('Optical status indicator',tuple(rad*1.626+tan*((j-1.5)*.021)+Vector((0,0,.235))),(.003,.012,.014),diagnostic,.0005);o.rotation_euler.z=a;stationary.append(o)
+  for body,z,size in [('AETERNIUM / CSE',.77,.065),('ROTOR - ETAT NOMINAL',.68,.041),('SPECTRE / 6 CANAUX',.61,.036)]:
+   o=text('HOLO rotor diagnostic',body,(0,-1.30,z),size,diagnostic,(math.pi/2,0,0));o['visual_only']=True
   root=bpy.data.objects.new('ROTOR moving assembly',None);bpy.context.scene.collection.objects.link(root)
   for o in moving:o.parent=root
   root.rotation_euler.z=0;root.keyframe_insert(data_path='rotation_euler',frame=1,index=2);root.rotation_euler.z=math.tau/60;root.keyframe_insert(data_path='rotation_euler',frame=241,index=2)
@@ -403,7 +424,7 @@ for id in families[family]:
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
  if id=='CTL-GAUGE-001':center.z=.09;extent=.31
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R8','furniture':'R7','networks':'R6','machines':'R6','instruments':'R6'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R9','furniture':'R8','networks':'R6','machines':'R7','instruments':'R6'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
  if id=='CTL-BUTTON-001':
   root=bpy.data.objects.get('Button moving group');scene.frame_set(1);a=root.location.z;scene.frame_set(25);b=root.location.z;scene.frame_set(1);report['animatedTravelM']=abs(b-a);assert abs(report['animatedTravelM']-.0035)<1e-7
   report['travelLimitations']='Verified transform displacement only; no spring compression, interference or electrical continuity validation.'
