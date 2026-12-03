@@ -3,3 +3,5 @@ Build eight editable material assets and six spectral-line swatches; render full
 R2: distinct material finishes and contrast transmission review.
 
 R3: improved shared material candidates, adaptive sampling and differentiated finishes.
+
+R4 mineral contrast and 512 samples.
