@@ -48,21 +48,23 @@ for idx,(radius,density,emission) in enumerate([(.135,.24,1.25),(.092,.34,1.8),(
  sep=n.new('ShaderNodeSeparateXYZ');l.new(tc.outputs['Generated'],sep.inputs[0])
  fade=n.new('ShaderNodeMath');fade.operation='MULTIPLY';fade.inputs[1].default_value=math.pi;l.new(sep.outputs['Z'],fade.inputs[0])
  sin=n.new('ShaderNodeMath');sin.operation='SINE';l.new(fade.outputs[0],sin.inputs[0])
+ # Nonzero base emission with gentle fade toward the open upper end.
+ base=n.new('ShaderNodeMath');base.operation='MULTIPLY_ADD';base.inputs[1].default_value=.82;base.inputs[2].default_value=.18;l.new(sin.outputs[0],base.inputs[0])
  mult=n.new('ShaderNodeMath');mult.operation='MULTIPLY';mult.inputs[1].default_value=emission;l.new(tex.outputs['Fac'],mult.inputs[0])
- envelope=n.new('ShaderNodeMath');envelope.operation='MULTIPLY';l.new(mult.outputs[0],envelope.inputs[0]);l.new(sin.outputs[0],envelope.inputs[1]);l.new(envelope.outputs[0],vol.inputs['Emission Strength'])
- den=n.new('ShaderNodeMath');den.operation='MULTIPLY';den.inputs[1].default_value=density;l.new(sin.outputs[0],den.inputs[0]);l.new(den.outputs[0],vol.inputs['Density']);l.new(vol.outputs['Volume'],outnode.inputs['Volume'])
+ envelope=n.new('ShaderNodeMath');envelope.operation='MULTIPLY';l.new(mult.outputs[0],envelope.inputs[0]);l.new(base.outputs[0],envelope.inputs[1]);l.new(envelope.outputs[0],vol.inputs['Emission Strength'])
+ den=n.new('ShaderNodeMath');den.operation='MULTIPLY';den.inputs[1].default_value=density;l.new(base.outputs[0],den.inputs[0]);l.new(den.outputs[0],vol.inputs['Density']);l.new(vol.outputs['Volume'],outnode.inputs['Volume'])
  v=[];faces=[];N=96;K=96
  for j in range(K+1):
-  t=j/K;r=radius*(.35+.65*math.sin(math.pi*t)**.45)*(1+.12*math.sin(t*math.tau*2+idx))
+  t=j/K;r=radius*(.70+.30*math.sin(math.pi*t)**.45)*(1+.10*math.sin(t*math.tau*2+idx))
   for k in range(N):
-   a=math.tau*k/N;v.append((r*math.cos(a),r*math.sin(a),.11+2.20*t))
+   a=math.tau*k/N;rr=r*(1+.07*math.sin(3*a+t*math.tau*2+idx));v.append((rr*math.cos(a),rr*math.sin(a),.102+2.208*t))
  for j in range(K):
   for k in range(N):faces.append((j*N+k,j*N+(k+1)%N,(j+1)*N+(k+1)%N,(j+1)*N+k))
  faces.extend([tuple(reversed(range(N))),tuple(K*N+k for k in range(N))]);mesh('Closed photon volume',v,faces,m)
 for i in range(5):
  phase=math.tau*i/5;pts=[]
  for j in range(241):
-  t=.005+.96*j/240;r=.028+.043*math.sin(math.pi*t);a=phase+t*math.tau*.5+.15*math.sin(t*math.tau*3+i);pts.append((r*math.cos(a),r*math.sin(a),.11+2.20*t))
+  t=.98*j/240;r=.040+.025*math.sin(math.pi*t)+.009*math.sin(t*math.tau*2+i);a=phase+t*math.tau*.75+.35*math.sin(t*math.tau*3+i);pts.append((r*math.cos(a),r*math.sin(a),.103+2.207*t))
  line('Fine ascending optical stream',[pts],.0009,cyan)
 layout=[]
 scene=bpy.context.scene;scene.frame_set(1);scene.frame_end=241
@@ -71,7 +73,7 @@ dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update();parts=[
 for o in scene.objects:
  if o.type not in ('MESH','CURVE'):continue
  ev=o.evaluated_get(dg);m=ev.to_mesh();m.calc_loop_triangles();assert len(m.vertices)>0 and all(math.isfinite(c) for v in m.vertices for c in v.co);parts.append({'name':o.name,'triangles':len(m.loop_triangles)});ev.to_mesh_clear()
-(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-P01','revision':'R4','status':'UNREVIEWED','streams':5,'volumeLayers':3,'heightM':2.312,'pedestalM':[.32,.32,.102],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
+(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-P01','revision':'R5','status':'UNREVIEWED','streams':5,'volumeLayers':3,'heightM':2.312,'pedestalM':[.32,.32,.102],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
 ground=material('Studio dark floor',(.075,.085,.09),.28)
 box('Studio ground',(0,0,-.045),(12,12,.08),ground)
 def area(name,p,t,power,size,color):
