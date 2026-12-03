@@ -11,11 +11,18 @@ def material(name,color,rough,metal=0,trans=0):
  (p.inputs.get('Transmission Weight') or p.inputs.get('Transmission')).default_value=trans
  n=m.node_tree.nodes;l=m.node_tree.links;tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=1;tex.inputs['Detail'].default_value=3
  tc=n.new('ShaderNodeTexCoord');mapping=n.new('ShaderNodeVectorMath');mapping.operation='MULTIPLY';mapping.inputs[1].default_value=(1400,1400,120) if metal else (300,300,300);l.new(tc.outputs['Object'],mapping.inputs[0]);l.new(mapping.outputs[0],tex.inputs['Vector'])
- b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.12;b.inputs['Distance'].default_value=.000015;l.new(tex.outputs['Fac'],b.inputs['Height']);l.new(b.outputs[0],p.inputs['Normal']);return m
+ b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.18;b.inputs['Distance'].default_value=.000004 if metal else (.00025 if 'LITHON' in name else .000015);l.new(tex.outputs['Fac'],b.inputs['Height']);l.new(b.outputs[0],p.inputs['Normal'])
+ if metal:
+  anis=p.inputs.get('Anisotropic IOR Level') or p.inputs.get('Anisotropic')
+  if anis is not None:anis.default_value=.25 if 'INOX' in name else .12
+ if 'LITHON' in name:
+  coarse=n.new('ShaderNodeTexNoise');coarse.inputs['Scale'].default_value=12;coarse.inputs['Detail'].default_value=5;l.new(tc.outputs['Object'],coarse.inputs['Vector'])
+  ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].color=(.16,.145,.12,1);ramp.color_ramp.elements[1].color=(.56,.52,.45,1);l.new(coarse.outputs['Fac'],ramp.inputs[0]);l.new(ramp.outputs[0],p.inputs['Base Color'])
+ return m
 def reset():
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 def mats():
- return [material(*p) for p in [('INOX-D',(.55,.61,.66),.39,1),('BRONZIUM',(.56,.31,.12),.36,1),('CERAM-X rouge',(.20,.012,.008),.38),('CERAM-X ivoire',(.83,.77,.65),.29),('ELASTRON',(.035,.04,.045),.49),('VITRION',(.95,.98,1),.065,0,1),('LITHON',(.52,.49,.43),.64),('ALUMION',(.65,.69,.73),.48,1)]]
+ return [material(*p) for p in [('INOX-D',(.55,.61,.66),.39,1),('BRONZIUM',(.56,.31,.12),.36,1),('CERAM-X rouge',(.20,.012,.008),.38),('CERAM-X ivoire',(.83,.77,.65),.29),('ELASTRON',(.035,.04,.045),.49),('VITRION',(.95,.98,1),.065,0,1),('LITHON',(.39,.36,.30),.76),('ALUMION',(.65,.69,.73),.48,1)]]
 def finish(o,n,m):
  o.name=n;o.data.materials.append(m);return o
 def box(n,p,s,m,r=.01):
@@ -134,7 +141,8 @@ def build(id,M):
  if id=='CTL-BUTTON-001':
   box('Mounting plate',(0,0,.002),(.042,.042,.004),A,.002)
   cyl('Threaded housing core',(0,0,-.010),.0114,.025,S);helix('Housing thread',(0,0,-.021),.0118,.0015,14,.00045,S);torus('Retention ring',(0,0,.006),.0145,.002,B)
-  cyl('Red cap',(0,0,.012),.014,.011,R)
+  cap=cyl('Red cap',(0,0,.012),.014,.011,R)
+  cap['travel_target_m']=.0035
   for r in (.003,.006,.009,.012):torus('Grip ring',(0,0,.0175),r,.00035,R)
   for x,y in product((-.016,.016),repeat=2):slot_screw('Plate screw',(x,y,.005),.0025,S)
   box('Insulated contact housing',(0,0,-.025),(.022,.019,.012),E,.002)
@@ -142,22 +150,32 @@ def build(id,M):
   helix('Return spring',(0,0,-.015),.006,.002,6,.00045,S)
   text('Panel legend','CSE / START',(0,-.018,.0041),.003,E)
   for x in (-.005,.005):box('Terminal',(x,0,-.026),(.003,.006,.012),B,.0005)
-  return 'Momentary command button; visual movement target 3.5 mm',{'panelWidthM':.042,'capDiameterM':.028,'travelM':.0035},[{'type':'panel mount','position':[0,0,0]},{'type':'control terminals','position':[0,0,-.032]}]
+  return 'Momentary command button; visual movement target 3.5 mm (not mechanically verified)',{'panelWidthM':.042,'capDiameterM':.028,'travelM':.0035},[{'type':'panel mount','position':[0,0,0]},{'type':'control terminals','position':[0,0,-.032]}]
  if id=='CTL-GAUGE-001':
-  cyl('Gauge rear body',(0,0,-.007),.058,.030,S)
-  annular('Bezel housing',[(.052,-.007),(.052,.009),(.057,.009),(.060,.006),(.060,-.007)],B,location=(0,0,.025))
-  cyl('Dial',(0,0,.024),.050,.002,I)
-  torus('Case seam',(0,0,-.017),.057,.001,S)
-  for i in range(41):
-   a=math.radians(225-i*270/40);r=.044;o=box('Dial tick',(r*math.cos(a),r*math.sin(a),.026),(.006 if i%5==0 else .003,.0008,.0006),E,.0001);o.rotation_euler.z=a
-  for i in range(5):
-   a=math.radians(225-i*270/4);text('Dial number',str(i),(.033*math.cos(a),.033*math.sin(a),.027),.007,E)
-  o=box('Needle',(.010,.014,.028),(.037,.0017,.0015),R,.0003);o.rotation_euler.z=math.radians(55);cyl('Needle hub',(0,0,.029),.004,.003,B);cyl('Recessed lens',(0,0,.033),.0518,.0018,G)
-  cyl('Wrench hex',(0,-.066,0),.012,.014,B,'Y',6)
-  cyl('Process connector core',(0,-.081,0),.0075,.018,S,'Y',96)
-  helix('Process connector thread',(0,-.089,0),.008,.0015,10,.00045,S,'Y')
-  text('Dial unit','CSE / bar',(0,-.017,.027),.006,E)
-  return 'Analog pressure indicator; illustrative dial only',{'diameterM':.12},[{'type':'instrument interface','position':[0,-.09,0],'direction':[0,-1,0]}]
+  # Smart pressure sensor replaces the analog gauge; independent optical projector.
+  # Conventional interface is illustrative, no pressure rating or calibration claimed.
+  cyan=material('VITRION holographic cyan',(.015,.65,.92),.28)
+  p=cyan.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(.015,.65,.92,1);p.inputs['Emission Strength'].default_value=1.6
+  box('Satin sensor enclosure',(0,0,.032),(.088,.064,.064),S,.012)
+  box('Independent ceramic electronics cover',(0,0,.067),(.080,.056,.008),I,.004)
+  for x in (-.032,.032):
+   for y in (-.021,.021):slot_screw('Captive cover screw',(x,y,.073),.003,S)
+  annular('Hollow process connection',[(.004,-.016),(.004,.016),(.011,.016),(.011,-.016)],S,location=(0,0,-.016))
+  annular('Process interface hex collar',[(.004,-.005),(.004,.005),(.016,.005),(.016,-.005)],B,segments=6,location=(0,0,-.007))
+  helix('External process thread',(0,0,-.030),.011,.0015,10,.00045,S)
+  for x in (-.024,.024):
+   cyl('Projector housing',(x,-.013,.079),.013,.012,B,'Z',96)
+   cyl('Optical window',(x,-.013,.086),.009,.003,G,'Z',96)
+  box('Recessed telemetry connector',(0,.034,.032),(.024,.012,.020),E,.002)
+  for x in (-.007,.007):box('Connector contact',(x,.041,.032),(.003,.002,.006),B,.0005)
+  text('Permanent asset ID','CSE PT-001',(0,-.0328,.037),.008,I,(math.pi/2,0,0))
+  # Hologram is a separate floating visual layer, not a physical glass screen.
+  for i,t in enumerate(['PT-001 / CLG','2.40 bar','T 24.0 C','ETAT NOMINAL']):
+   o=text('HOLO '+str(i),t,(0,-.018,.157-i*.018),.011 if i!=1 else .018,cyan,(math.pi/2,0,0))
+   o['visual_only']=True
+  for x in (-.045,.045):
+   o=sweep('HOLO border',[(x,-.018,.100),(x,-.018,.169)],.00055,cyan);o['visual_only']=True
+  return 'Smart pressure transmitter with independent holographic telemetry; illustrative reading',{'bodyWidthM':.088,'bodyDepthM':.064,'processBoreM':.008},[{'type':'illustrative hollow process port','position':[0,0,-.032],'direction':[0,0,-1]},{'type':'data and auxiliary power','position':[0,.041,.032],'direction':[0,1,0]}]
  if id=='ARC-LAMP-001':
   # Art Deco wall lantern, 200 x 845 mm, separately manufactured chassis and optical elements.
   opal=material('VITRION ribbed opal',(.96,.87,.72),.24,0,.32)
@@ -218,14 +236,14 @@ def build(id,M):
   box('Crown final bearing plate',(0,0,4.47),(1.45,1.45,.06),I,.012)
   return 'Soviet-inspired Art Deco column with independent ceramic facade panels, carved flared capital and integrated light',{'heightM':4.5,'baseWidthM':1.2,'crownWidthM':1.45},[{'type':'floor','position':[0,0,0]},{'type':'ceiling','position':[0,0,4.5]}]
  if id=='FUR-BENCH-001':
-  cloth=material('CSE ELASTRON woven oxblood',(.105,.012,.009),.79)
+  cloth=material('CSE ELASTRON woven oxblood',(.045,.004,.003),.84)
   p=cloth.node_tree.nodes.get('Principled BSDF');sh=p.inputs.get('Sheen Weight') or p.inputs.get('Sheen')
-  if sh is not None:sh.default_value=.28
+  if sh is not None:sh.default_value=.12
   n=cloth.node_tree.nodes;l=cloth.node_tree.links;tc=n.new('ShaderNodeTexCoord');wave=n.new('ShaderNodeTexWave');wave.wave_type='BANDS';wave.bands_direction='X';wave.inputs['Scale'].default_value=480
   wave2=n.new('ShaderNodeTexWave');wave2.wave_type='BANDS';wave2.bands_direction='Y';wave2.inputs['Scale'].default_value=480
   for w in (wave,wave2):l.new(tc.outputs['Object'],w.inputs['Vector']);w.inputs['Distortion'].default_value=.1
-  mix=n.new('ShaderNodeMath');mix.operation='MULTIPLY';l.new(wave.outputs['Color'],mix.inputs[0]);l.new(wave2.outputs['Color'],mix.inputs[1]);b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.25;b.inputs['Distance'].default_value=.00012;l.new(mix.outputs[0],b.inputs['Height']);l.new(b.outputs[0],p.inputs['Normal'])
-  seam=material('ELASTRON piping',(.19,.035,.025),.72)
+  mix=n.new('ShaderNodeMath');mix.operation='MULTIPLY';l.new(wave.outputs['Color'],mix.inputs[0]);l.new(wave2.outputs['Color'],mix.inputs[1]);b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.25;b.inputs['Distance'].default_value=.00023;l.new(mix.outputs[0],b.inputs['Height']);l.new(b.outputs[0],p.inputs['Normal'])
+  seam=material('ELASTRON piping',(.26,.095,.055),.78)
   box('Recessed mineral plinth',(0,0,.075),(2.28,.65,.15),L,.04)
   box('Floating sculpted seat support',(0,0,.235),(2.4,.74,.15),I,.065)
   box('Bronze shadow line',(0,0,.157),(2.35,.70,.018),B,.006)
@@ -251,6 +269,12 @@ def build(id,M):
   for z in (-.46,.46):
    add(annular('Stationary polished bearing crown',[(.92,-.06),(.92,.06),(1.60,.06),(1.64,.025),(1.64,-.025),(1.60,-.06)],S,location=(0,0,z)),stationary)
    add(annular('Bronzium crown inlay',[(1.48,-.012),(1.48,.012),(1.57,.012),(1.57,-.012)],B,location=(0,0,z+(.065 if z>0 else -.065))),stationary)
+  for z in (-.46,.46):
+   for i in range(24):
+    a=math.tau*i/24;span=math.tau/24
+    add(sector('Stationary crown sculpted ceramic cassette',1.04,1.44,z-.052,z+.052,a+.012,a+span-.012,I,48),stationary)
+    for r in (1.01,1.53):
+     t=a+span/2;add(cyl('Crown recessed service fastener',(r*math.cos(t),r*math.sin(t),z+math.copysign(.065,z)),.014,.016,B,'Z',48),stationary)
   for i in range(24):
    a=math.tau*i/24;span=math.tau/24
    add(sector('Independent inertial sector',1.04,1.43,-.29,.29,a+.004,a+span-.004,S),moving)
@@ -265,8 +289,14 @@ def build(id,M):
    for z in (-.35,.35):add(sphere('Optical inspection lens',(x,y,z),(.045,.045,.025),G),stationary)
   for j,c in enumerate([(.38,.025,1),(.025,.20,1),(.02,.85,1),(.06,1,.20),(1,.64,.035),(1,.04,.02)]):
    m=material('Discrete spectral channel '+str(j),c,.22)
-   p=m.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(*c,1);p.inputs['Emission Strength'].default_value=1.3
+   p=m.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(*c,1);p.inputs['Emission Strength'].default_value=.85
    add(torus('Optical spectral guide '+str(j),(0,0,-.15+j*.06),1.455,.007,m),moving)
+  # Local optical windows give the spectral channels a visible functional interface.
+  for i in range(8):
+   a=math.tau*i/8
+   for j in range(6):
+    mm=bpy.data.materials.get('Discrete spectral channel '+str(j))
+    o=box('Spectral diagnostic aperture',(1.638*math.cos(a),1.638*math.sin(a),-.15+j*.06),(.008,.045,.013),mm,.002);o.rotation_euler.z=a;stationary.append(o)
   root=bpy.data.objects.new('ROTOR moving assembly',None);bpy.context.scene.collection.objects.link(root)
   for o in moving:o.parent=root
   root.rotation_euler.z=0;root.keyframe_insert(data_path='rotation_euler',frame=1,index=2);root.rotation_euler.z=math.tau/60;root.keyframe_insert(data_path='rotation_euler',frame=241,index=2)
@@ -282,16 +312,17 @@ for id in families[family]:
  scene=bpy.context.scene;dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update()
  parts=[];coords=[]
  for o in list(scene.objects):
-  if o.type not in ('MESH','CURVE','FONT') or o.hide_render:continue
+  if o.type not in ('MESH','CURVE','FONT') or o.hide_render or o.get('visual_only'):continue
   ev=o.evaluated_get(dg);me=ev.to_mesh();me.calc_loop_triangles()
   verts=[o.matrix_world@v.co for v in me.vertices];coords+=verts
   parts.append({'name':o.name,'triangles':len(me.loop_triangles),'finite':all(math.isfinite(c) for v in verts for c in v)})
   ev.to_mesh_clear()
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R4' if family=='architecture' else 'R3','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ if id=='CTL-GAUGE-001':center.z=.065;extent=.21
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R5' if family=='architecture' else 'R4','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
  folder=out/id;folder.mkdir(exist_ok=True);(folder/'report.json').write_text(json.dumps(report,indent=2))
- scene.render.engine='CYCLES';scene.cycles.samples=256;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
+ scene.render.engine='CYCLES';scene.cycles.samples=384;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
  for p,power,size in [((3,-4,5),1200,4),((-4,1,3),900,3),((1,4,2),650,3)]:
   d=bpy.data.lights.new('Softbox','AREA');d.energy=power*extent**2;d.size=size*extent;o=bpy.data.objects.new('Softbox',d);scene.collection.objects.link(o);o.location=center+Vector(p)*extent;o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
  d=bpy.data.cameras.new('Review camera');cam=bpy.data.objects.new('Review camera',d);scene.collection.objects.link(cam);scene.camera=cam;d.type='ORTHO';d.ortho_scale=extent*2.08
