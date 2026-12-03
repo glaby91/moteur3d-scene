@@ -1,0 +1,116 @@
+{
+  "status": "fictional materials design canon; properties not demonstrated",
+  "serviceLifeTargetYears": 1000,
+  "policy": "Every engineered material in HYDRA derives from real chemical elements with fictional nanoscale architecture; biological materials remain living systems.",
+  "materials": [
+    {
+      "id": "CSE-INOX-D",
+      "elements": [
+        "Fe",
+        "Cr",
+        "Ni",
+        "C"
+      ],
+      "nanostructure": "diamond-inspired nanolattice",
+      "appearance": "metallic silver, satin anisotropy",
+      "use": "structural and moving assemblies",
+      "properties": "fictional targets, no certified numerical ratings"
+    },
+    {
+      "id": "CSE-VITRION",
+      "elements": [
+        "Si",
+        "O",
+        "Al"
+      ],
+      "nanostructure": "ordered optical nanostructure",
+      "appearance": "clear dielectric, discrete spectral lines",
+      "use": "containment glazing and optics",
+      "properties": "fictional targets, no certified numerical ratings"
+    },
+    {
+      "id": "CSE-CERAM-X",
+      "elements": [
+        "Al",
+        "Zr",
+        "Si",
+        "O"
+      ],
+      "nanostructure": "hierarchical crack-arresting ceramic",
+      "appearance": "ivory satin",
+      "use": "cladding and insulation",
+      "properties": "fictional targets, no certified numerical ratings"
+    },
+    {
+      "id": "CSE-BRONZIUM",
+      "elements": [
+        "Cu",
+        "Sn"
+      ],
+      "nanostructure": "fictional stabilized nanograins",
+      "appearance": "warm brushed bronze",
+      "use": "trim and fittings",
+      "properties": "fictional targets, no certified numerical ratings"
+    },
+    {
+      "id": "CSE-LITHON",
+      "elements": [
+        "Ca",
+        "Si",
+        "Al",
+        "O"
+      ],
+      "nanostructure": "fictional self-repairing mineral matrix",
+      "appearance": "pale stone microtexture",
+      "use": "foundations and architecture",
+      "properties": "fictional targets, no certified numerical ratings"
+    },
+    {
+      "id": "CSE-ELASTRON",
+      "elements": [
+        "C",
+        "Si",
+        "O",
+        "H"
+      ],
+      "nanostructure": "fictional regenerative polymer network",
+      "appearance": "dark flexible matte",
+      "use": "seals and flexible insulation",
+      "properties": "fictional targets, no certified numerical ratings"
+    },
+    {
+      "id": "CSE-CUPRION",
+      "elements": [
+        "Cu",
+        "Ag"
+      ],
+      "nanostructure": "fictional stable conductive nanostructure",
+      "appearance": "copper metallic",
+      "use": "electrical conductors",
+      "properties": "fictional targets, no certified numerical ratings"
+    },
+    {
+      "id": "CSE-ALUMION",
+      "elements": [
+        "Al",
+        "Mg",
+        "Si"
+      ],
+      "nanostructure": "fictional hierarchical lightweight alloy",
+      "appearance": "satin aluminium",
+      "use": "panels and housings",
+      "properties": "fictional targets, no certified numerical ratings"
+    }
+  ],
+  "assetDocumentation": [
+    "material ID",
+    "base elements",
+    "fictional nanoscale structure",
+    "functional rationale",
+    "PBR maps and scale",
+    "aging appearance",
+    "interfaces and compatibility"
+  ],
+  "optics": "Discrete visible spectral bands as artistic signature, not rainbow emission everywhere; separate from actual radiation.",
+  "validation": "Visual and geometric validation only; no real material synthesis or lifetime certification."
+}
