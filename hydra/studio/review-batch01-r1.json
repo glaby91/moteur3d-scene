@@ -1,0 +1,65 @@
+{
+  "revision": "R1 visual inspection",
+  "sourceRun": 47150949291,
+  "inspectedViews": 15,
+  "decision": "all five candidates require correction; no final assembly",
+  "findings": [
+    {
+      "id": "CTL-BUTTON-001",
+      "score": 5,
+      "corrections": [
+        "actual thread geometry",
+        "recessed screw slots",
+        "engraved label",
+        "contact housing and terminals",
+        "cap finish"
+      ],
+      "status": "REWORK"
+    },
+    {
+      "id": "CTL-GAUGE-001",
+      "score": 5,
+      "corrections": [
+        "threaded process port with hex wrench flats",
+        "recess lens into bezel",
+        "case seam and fasteners",
+        "dial scale and needle detail"
+      ],
+      "status": "REWORK"
+    },
+    {
+      "id": "FUR-BENCH-001",
+      "score": 3,
+      "corrections": [
+        "replace plastic appearance with dedicated upholstery material",
+        "sculpted cushion profile and seams",
+        "back inclination",
+        "mounting and armrest details"
+      ],
+      "status": "REWORK"
+    },
+    {
+      "id": "MEC-ROTOR-001",
+      "score": 2,
+      "corrections": [
+        "redesign annular segmented mass and hub",
+        "separate stationary supports and moving parts",
+        "credible fastening and interfaces",
+        "restrained spectral optics"
+      ],
+      "status": "REWORK"
+    },
+    {
+      "id": "PIPE-ELBOW-001",
+      "score": 6,
+      "corrections": [
+        "machined end bevels",
+        "directional metal microtexture",
+        "identification",
+        "confirm open bore and mating surfaces"
+      ],
+      "status": "REWORK"
+    }
+  ],
+  "architecture": "retry requested separately; not inspected"
+}
