@@ -1,6 +1,6 @@
 {
   "project": "CSE HYDRA-00-ALPHA",
-  "revision": "R2",
+  "revision": "R3",
   "scope": "Initial expandable inventory, not exhaustive scene bill of materials",
   "existing": [
     {
@@ -85,7 +85,7 @@
       "systemId": "ARC",
       "name": "Panneau mural modulaire",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Habillage monumental démontable",
       "dimensionsMm": {
         "x": 1200,
@@ -122,14 +122,16 @@
           4500
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Ceramic pilasters, reduced bronze"
     },
     {
       "id": "ARC-FLOOR-001",
       "systemId": "ARC",
       "name": "Dalle de sol",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Continuité du dallage",
       "dimensionsMm": {
         "x": 1200,
@@ -164,14 +166,16 @@
           80
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "ARC-DOOR-001",
       "systemId": "ARC",
       "name": "Porte de galerie",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Accès piéton",
       "dimensionsMm": {
         "x": 1600,
@@ -209,14 +213,16 @@
           2600
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "ARC-STAIR-001",
       "systemId": "ARC",
       "name": "Volée escalier",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Circulation verticale",
       "dimensionsMm": {
         "x": 1500,
@@ -242,14 +248,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "ARC-ARCH-001",
       "systemId": "ARC",
       "name": "Arc monumental",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Encadrement architectural",
       "dimensionsMm": {
         "x": 3600,
@@ -275,14 +283,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "CLG-PUMP-001",
       "systemId": "CLG",
       "name": "Pompe centrifuge",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Circulation du refroidissement",
       "dimensionsMm": {
         "x": 1800,
@@ -322,14 +332,16 @@
           1235
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "CLG-VALVE-001",
       "systemId": "CLG",
       "name": "Vanne d’isolement",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Isolement visuel du réseau",
       "dimensionsMm": {
         "x": 650,
@@ -367,14 +379,16 @@
           762.5
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "CLG-TANK-001",
       "systemId": "CLG",
       "name": "Réservoir tampon",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Réserve du circuit auxiliaire",
       "dimensionsMm": {
         "x": 1800,
@@ -412,14 +426,16 @@
           2395
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "CLG-HX-001",
       "systemId": "CLG",
       "name": "Échangeur à plaques",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Échange thermique auxiliaire",
       "dimensionsMm": {
         "x": 1200,
@@ -456,14 +472,16 @@
           1700
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "CLG-TEE-001",
       "systemId": "CLG",
       "name": "Té de raccordement",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Division du réseau",
       "dimensionsMm": {
         "x": 900,
@@ -486,14 +504,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "CLG-RED-001",
       "systemId": "CLG",
       "name": "Réducteur concentrique",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Transition de diamètre",
       "dimensionsMm": {
         "x": 500,
@@ -516,14 +536,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "CLG-SUPPORT-001",
       "systemId": "CLG",
       "name": "Support de tuyauterie",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Support démontable",
       "dimensionsMm": {
         "x": 600,
@@ -549,14 +571,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "PWR-CAB-001",
       "systemId": "PWR",
       "name": "Armoire électrique",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Distribution auxiliaire",
       "dimensionsMm": {
         "x": 1000,
@@ -594,14 +618,16 @@
           2100
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "PWR-TRAY-001",
       "systemId": "PWR",
       "name": "Chemin de câbles",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Acheminement des câbles",
       "dimensionsMm": {
         "x": 2000,
@@ -626,14 +652,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "PWR-ISO-001",
       "systemId": "PWR",
       "name": "Sectionneur local",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Isolation électrique visuelle",
       "dimensionsMm": {
         "x": 300,
@@ -659,14 +687,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "CTL-CONSOLE-001",
       "systemId": "CTL",
       "name": "Console de supervision",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Supervision holographique",
       "dimensionsMm": {
         "x": 1800,
@@ -704,14 +734,16 @@
           1141.54
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Deck adjustment and floating chart"
     },
     {
       "id": "CTL-JBOX-001",
       "systemId": "CTL",
       "name": "Boîte de jonction",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Jonction de données",
       "dimensionsMm": {
         "x": 300,
@@ -736,14 +768,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "BIO-PLANTER-001",
       "systemId": "BIO",
       "name": "Jardinière monumentale",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Support végétal",
       "dimensionsMm": {
         "x": 1400,
@@ -779,14 +813,16 @@
           650
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "BIO-FILTER-001",
       "systemId": "BIO",
       "name": "Filtre irrigation",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Filtration décorative indépendante",
       "dimensionsMm": {
         "x": 500,
@@ -812,14 +848,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "FUR-TABLE-001",
       "systemId": "FUR",
       "name": "Table de contrôle",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Poste de travail",
       "dimensionsMm": {
         "x": 1600,
@@ -855,14 +893,16 @@
           760
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Sculpted oval worktop and twin curved pedestals"
     },
     {
       "id": "FUR-CHAIR-001",
       "systemId": "FUR",
       "name": "Siège opérateur",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Assise ergonomique",
       "dimensionsMm": {
         "x": 650,
@@ -889,14 +929,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Profiled seat and back, new pedestal and armrests"
     },
     {
       "id": "VENT-GRILLE-001",
       "systemId": "VENT",
       "name": "Grille de ventilation",
       "revision": "R1",
-      "status": "R2_REQUESTED_R1_REVIEWED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Diffusion d’air",
       "dimensionsMm": {
         "x": 800,
@@ -931,14 +973,16 @@
           400
         ],
         "run": 47217659719
-      }
+      },
+      "requestedRevision": "R4",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "VENT-DUCT-001",
       "systemId": "VENT",
       "name": "Gaine rectangulaire",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Distribution d’air",
       "dimensionsMm": {
         "x": 1600,
@@ -962,14 +1006,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "SEC-SAS-001",
       "systemId": "SEC",
       "name": "Module de sas",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Séparation des zones",
       "dimensionsMm": {
         "x": 2400,
@@ -996,14 +1042,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "DEC-MOSAIC-001",
       "systemId": "DEC",
       "name": "Panneau mosaïque",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Décoration monumentale",
       "dimensionsMm": {
         "x": 2400,
@@ -1029,14 +1077,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "AET-CORE-001",
       "systemId": "AET",
       "name": "Cœur Aeternium fictif",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Représentation fictive abstraite",
       "dimensionsMm": {
         "x": 3200,
@@ -1062,14 +1112,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Abstract decorative ceramic casing"
     },
     {
       "id": "AET-CONV-001",
       "systemId": "AET",
       "name": "Convertisseur fictif",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Conversion énergétique fictive",
       "dimensionsMm": {
         "x": 2200,
@@ -1097,14 +1149,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "BIO-PLANT-001",
       "systemId": "BIO",
       "name": "Ficus architectural",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Végétation décorative",
       "dimensionsMm": {
         "x": 1600,
@@ -1128,14 +1182,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Irregular trunk, tapered branches, 1680 curved leaves"
     },
     {
       "id": "ARC-LIFT-001",
       "systemId": "ARC",
       "name": "Ascenseur panoramique",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Circulation verticale",
       "dimensionsMm": {
         "x": 2400,
@@ -1162,14 +1218,16 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     },
     {
       "id": "ARC-RAIL-001",
       "systemId": "ARC",
       "name": "Garde-corps",
       "revision": "R1",
-      "status": "R1_FABRICATION_REQUESTED",
+      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
       "function": "Protection visuelle des circulations",
       "dimensionsMm": {
         "x": 2000,
@@ -1195,7 +1253,9 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "requestedRevision": "R3",
+      "latestChange": "Regression render; no new geometry correction in this campaign"
     }
   ],
   "batch01": [
@@ -1242,5 +1302,12 @@
     "BIO-PLANT-001",
     "ARC-LIFT-001",
     "ARC-RAIL-001"
-  ]
+  ],
+  "latestCampaign": {
+    "batch01": "a880992c98b7e3a04b4a655ec7e1461428f14e75",
+    "batch02": "a5a18a7eca3d775066070f493022db38ec8a661c",
+    "pc01": "45af797b9e212139736a975eca52a97719c9699e",
+    "luminaP01": "4fed2fbf6863844f2558515888db4cc230e28e32",
+    "scope": "Six atlas assets modified; two independent optical references modified; remaining assets rerendered for regression; no artistic acceptance."
+  }
 }
