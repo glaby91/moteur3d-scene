@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "status": "User approved both visual directions; exact geometry pending review",
   "family": "CSE LUMINA-HOLO",
   "replaces": "ARC-LAMP-001 traditional wall lantern",
@@ -16,11 +16,14 @@
     {
       "id": "CSE-LUMINA-C01",
       "name": "Suspended crystal",
-      "proposedDimensionsMm": {
-        "height": 850,
-        "diameter": 420
+      "proposedDimensionsMm": null,
+      "design": "User-selected image reference: four irregular faceted transparent cyan luminous crystals suspended at different heights over a low rectangular black projector pedestal; internal branching luminous filaments, glowing edges, variable transparency; no visible mechanical supports in fictional scene.",
+      "reference": {
+        "filename": "image(20261203-201203).png",
+        "status": "User supplied visual reference; image itself not uploaded to repository",
+        "crystalCount": 4
       },
-      "design": "Faceted luminous VITRION crystal visually suspended above independent optical projector pedestal, noble metal and ceramic trim, warm white diffuse light"
+      "animationProposal": "Slow independent rotation and gentle brightness modulation"
     }
   ],
   "features": [
