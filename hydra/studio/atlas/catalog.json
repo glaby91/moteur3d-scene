@@ -1,6 +1,6 @@
 {
   "project": "CSE HYDRA-00-ALPHA",
-  "revision": "R1",
+  "revision": "R2",
   "scope": "Initial expandable inventory, not exhaustive scene bill of materials",
   "existing": [
     {
@@ -85,7 +85,7 @@
       "systemId": "ARC",
       "name": "Panneau mural modulaire",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Habillage monumental démontable",
       "dimensionsMm": {
         "x": 1200,
@@ -112,14 +112,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 5.5,
+        "actualSizeMm": [
+          1200,
+          224,
+          4500
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "ARC-FLOOR-001",
       "systemId": "ARC",
       "name": "Dalle de sol",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Continuité du dallage",
       "dimensionsMm": {
         "x": 1200,
@@ -144,14 +154,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 7,
+        "actualSizeMm": [
+          1200,
+          1200,
+          80
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "ARC-DOOR-001",
       "systemId": "ARC",
       "name": "Porte de galerie",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Accès piéton",
       "dimensionsMm": {
         "x": 1600,
@@ -179,14 +199,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 6.5,
+        "actualSizeMm": [
+          1600,
+          240,
+          2600
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "ARC-STAIR-001",
       "systemId": "ARC",
       "name": "Volée escalier",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Circulation verticale",
       "dimensionsMm": {
         "x": 1500,
@@ -219,7 +249,7 @@
       "systemId": "ARC",
       "name": "Arc monumental",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Encadrement architectural",
       "dimensionsMm": {
         "x": 3600,
@@ -252,7 +282,7 @@
       "systemId": "CLG",
       "name": "Pompe centrifuge",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Circulation du refroidissement",
       "dimensionsMm": {
         "x": 1800,
@@ -282,14 +312,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 6,
+        "actualSizeMm": [
+          1800,
+          950,
+          1235
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "CLG-VALVE-001",
       "systemId": "CLG",
       "name": "Vanne d’isolement",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Isolement visuel du réseau",
       "dimensionsMm": {
         "x": 650,
@@ -317,14 +357,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 6,
+        "actualSizeMm": [
+          650,
+          460,
+          762.5
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "CLG-TANK-001",
       "systemId": "CLG",
       "name": "Réservoir tampon",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Réserve du circuit auxiliaire",
       "dimensionsMm": {
         "x": 1800,
@@ -352,14 +402,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 6.5,
+        "actualSizeMm": [
+          1800,
+          1800,
+          2395
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "CLG-HX-001",
       "systemId": "CLG",
       "name": "Échangeur à plaques",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Échange thermique auxiliaire",
       "dimensionsMm": {
         "x": 1200,
@@ -386,14 +446,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 6,
+        "actualSizeMm": [
+          1200,
+          850,
+          1700
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "CLG-TEE-001",
       "systemId": "CLG",
       "name": "Té de raccordement",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Division du réseau",
       "dimensionsMm": {
         "x": 900,
@@ -423,7 +493,7 @@
       "systemId": "CLG",
       "name": "Réducteur concentrique",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Transition de diamètre",
       "dimensionsMm": {
         "x": 500,
@@ -453,7 +523,7 @@
       "systemId": "CLG",
       "name": "Support de tuyauterie",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Support démontable",
       "dimensionsMm": {
         "x": 600,
@@ -486,7 +556,7 @@
       "systemId": "PWR",
       "name": "Armoire électrique",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Distribution auxiliaire",
       "dimensionsMm": {
         "x": 1000,
@@ -514,14 +584,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 6,
+        "actualSizeMm": [
+          1000,
+          600,
+          2100
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "PWR-TRAY-001",
       "systemId": "PWR",
       "name": "Chemin de câbles",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Acheminement des câbles",
       "dimensionsMm": {
         "x": 2000,
@@ -553,7 +633,7 @@
       "systemId": "PWR",
       "name": "Sectionneur local",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Isolation électrique visuelle",
       "dimensionsMm": {
         "x": 300,
@@ -586,7 +666,7 @@
       "systemId": "CTL",
       "name": "Console de supervision",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Supervision holographique",
       "dimensionsMm": {
         "x": 1800,
@@ -614,14 +694,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 4,
+        "actualSizeMm": [
+          1800,
+          852,
+          1141.54
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "CTL-JBOX-001",
       "systemId": "CTL",
       "name": "Boîte de jonction",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Jonction de données",
       "dimensionsMm": {
         "x": 300,
@@ -653,7 +743,7 @@
       "systemId": "BIO",
       "name": "Jardinière monumentale",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Support végétal",
       "dimensionsMm": {
         "x": 1400,
@@ -679,14 +769,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 6,
+        "actualSizeMm": [
+          1400,
+          600,
+          650
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "BIO-FILTER-001",
       "systemId": "BIO",
       "name": "Filtre irrigation",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Filtration décorative indépendante",
       "dimensionsMm": {
         "x": 500,
@@ -719,7 +819,7 @@
       "systemId": "FUR",
       "name": "Table de contrôle",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Poste de travail",
       "dimensionsMm": {
         "x": 1600,
@@ -745,14 +845,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 5,
+        "actualSizeMm": [
+          1600,
+          800,
+          760
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "FUR-CHAIR-001",
       "systemId": "FUR",
       "name": "Siège opérateur",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Assise ergonomique",
       "dimensionsMm": {
         "x": 650,
@@ -786,7 +896,7 @@
       "systemId": "VENT",
       "name": "Grille de ventilation",
       "revision": "R1",
-      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "status": "R2_REQUESTED_R1_REVIEWED",
       "function": "Diffusion d’air",
       "dimensionsMm": {
         "x": 800,
@@ -811,14 +921,24 @@
       "alternatives": "Pending individual artistic review",
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
-      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement",
+      "latestReviewed": {
+        "revision": "R1",
+        "scoreSubjective": 7,
+        "actualSizeMm": [
+          800,
+          120,
+          400
+        ],
+        "run": 47217659719
+      }
     },
     {
       "id": "VENT-DUCT-001",
       "systemId": "VENT",
       "name": "Gaine rectangulaire",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Distribution d’air",
       "dimensionsMm": {
         "x": 1600,
@@ -849,7 +969,7 @@
       "systemId": "SEC",
       "name": "Module de sas",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Séparation des zones",
       "dimensionsMm": {
         "x": 2400,
@@ -883,7 +1003,7 @@
       "systemId": "DEC",
       "name": "Panneau mosaïque",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Décoration monumentale",
       "dimensionsMm": {
         "x": 2400,
@@ -916,7 +1036,7 @@
       "systemId": "AET",
       "name": "Cœur Aeternium fictif",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Représentation fictive abstraite",
       "dimensionsMm": {
         "x": 3200,
@@ -949,7 +1069,7 @@
       "systemId": "AET",
       "name": "Convertisseur fictif",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Conversion énergétique fictive",
       "dimensionsMm": {
         "x": 2200,
@@ -984,7 +1104,7 @@
       "systemId": "BIO",
       "name": "Ficus architectural",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Végétation décorative",
       "dimensionsMm": {
         "x": 1600,
@@ -1015,7 +1135,7 @@
       "systemId": "ARC",
       "name": "Ascenseur panoramique",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Circulation verticale",
       "dimensionsMm": {
         "x": 2400,
@@ -1049,7 +1169,7 @@
       "systemId": "ARC",
       "name": "Garde-corps",
       "revision": "R1",
-      "status": "PLANNED",
+      "status": "R1_FABRICATION_REQUESTED",
       "function": "Protection visuelle des circulations",
       "dimensionsMm": {
         "x": 2000,
@@ -1102,5 +1222,25 @@
       1,
       1
     ]
-  }
+  },
+  "batch02": [
+    "ARC-STAIR-001",
+    "ARC-ARCH-001",
+    "CLG-TEE-001",
+    "CLG-RED-001",
+    "CLG-SUPPORT-001",
+    "PWR-TRAY-001",
+    "PWR-ISO-001",
+    "CTL-JBOX-001",
+    "BIO-FILTER-001",
+    "FUR-CHAIR-001",
+    "VENT-DUCT-001",
+    "SEC-SAS-001",
+    "DEC-MOSAIC-001",
+    "AET-CORE-001",
+    "AET-CONV-001",
+    "BIO-PLANT-001",
+    "ARC-LIFT-001",
+    "ARC-RAIL-001"
+  ]
 }
