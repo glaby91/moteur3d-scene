@@ -1,0 +1,20 @@
+name: HYDRA UHD component workshop
+on:
+  push:
+    branches: [feature/hydra-01-master]
+    paths: [hydra/studio/KIT_REQUEST.txt]
+  workflow_dispatch:
+jobs:
+  kit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender
+      - run: python3 -m py_compile hydra/studio/pipe_kit.py
+      - run: blender --background --python-exit-code 1 --python hydra/studio/pipe_kit.py -- "$PWD/kit-output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HYDRA-UHD-pipe-kit
+          path: kit-output/
