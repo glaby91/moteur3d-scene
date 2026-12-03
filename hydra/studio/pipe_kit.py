@@ -10,9 +10,9 @@ def mat(name,c,r,m):
  n=a.node_tree.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=160
  b=a.node_tree.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=.12;b.inputs['Distance'].default_value=.0002
  a.node_tree.links.new(n.outputs['Fac'],b.inputs['Height']);a.node_tree.links.new(b.outputs['Normal'],p.inputs['Normal']);return a
-steel=mat('CSE INOX-D / brushed',(.55,.61,.66),.25,1)
-polished=mat('CSE INOX-D / machined',(.64,.69,.73),.15,1)
-bronze=mat('CSE BRONZIUM / stabilized',(.56,.31,.12),.26,1)
+steel=mat('CSE INOX-D / brushed',(.55,.61,.66),.39,1)
+polished=mat('CSE INOX-D / machined',(.64,.69,.73),.29,1)
+bronze=mat('CSE BRONZIUM / stabilized',(.56,.31,.12),.36,1)
 rubber=mat('CSE ELASTRON',(.035,.04,.045),.49,0)
 red=mat('CSE CERAM-X / red enamel',(.32,.026,.018),.28,.05)
 ivory=mat('CSE CERAM-X / ivory',(.83,.77,.65),.29,0)
@@ -32,6 +32,7 @@ def lathe(name,profile,m,n=512,location=(0,0,0)):
  # Recalculate closed-profile normals to prevent inverted surfaces.
  import bmesh
  bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(o.data);bm.free();o.data.update()
+ for p in o.data.polygons:p.use_smooth=abs(p.normal.z)<.95
  return o
 def cylinder(name,r,h,p,m,n=96):
  bpy.ops.mesh.primitive_cylinder_add(vertices=n,radius=r,depth=h,location=p);o=bpy.context.object;o.name=name;o.data.materials.append(m);b=o.modifiers.new('Machined edges','BEVEL');b.width=min(.002,r/8,h/8);b.segments=4;return o
@@ -72,9 +73,9 @@ for i in range(12):
 for side in (-1,1):
  z0=side*.088;n=1024;kmax=24;v=[];faces=[]
  for i in range(n):
-  a=math.tau*i/n;wave=.00045*math.cos(96*a)
+  a=math.tau*i/n;wave=.00016*math.cos(96*a)
   for j in range(kmax):
-   b=math.tau*j/kmax;r=.157+(.0045+wave)*math.cos(b);z=z0+.006*math.sin(b)
+   b=math.tau*j/kmax;r=.157+(.0038+wave)*math.cos(b);z=z0+.0045*math.sin(b)
    v.append((r*math.cos(a),r*math.sin(a),z))
  for i in range(n):
   for j in range(kmax):faces.append((i*kmax+j,((i+1)%n)*kmax+j,((i+1)%n)*kmax+(j+1)%kmax,i*kmax+(j+1)%kmax))
@@ -89,7 +90,7 @@ def text3d(body,loc,size):
  o=bpy.data.objects.new(body,c);bpy.context.collection.objects.link(o);o.location=loc
  # local x along world Z, local y along world X; local normal along world Y.
  from mathutils import Matrix
- o.rotation_euler=Matrix(((0,1,0),(0,0,1),(1,0,0))).to_euler();c.materials.append(ivory);return o
+ o.rotation_euler=Matrix(((0,-1,0),(0,0,1),(-1,0,0))).to_euler();c.materials.append(ivory);return o
 # Dedicated metallic label plate positioned outside tube tangent; lettering separate.
 plate=mesh('Identification plate',[(x,y,z) for x,y,z in [(-.042,.157,-.62),(.042,.157,-.62),(.042,.157,-.30),(-.042,.157,-.30),(-.042,.165,-.62),(.042,.165,-.62),(.042,.165,-.30),(-.042,.165,-.30)]],[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],bronze)
 b=plate.modifiers.new('Plate edge radius','BEVEL');b.width=.002;b.segments=4
@@ -103,7 +104,7 @@ for i in range(1000):
  q=Vector((.145*math.cos(a),.145*math.sin(a),-.047+.040))
  checks.append((p-q).length)
 assert max(checks)<1e-8
-scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=128;scene.cycles.use_denoising=False
+scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=256;scene.cycles.use_denoising=False
 scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
 def area(p,w,size):
  d=bpy.data.lights.new('Softbox','AREA');d.energy=w;d.shape='DISK';d.size=size;o=bpy.data.objects.new('Softbox',d);scene.collection.objects.link(o);o.location=p;o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()
@@ -114,7 +115,7 @@ dg=bpy.context.evaluated_depsgraph_get();tri=0
 for o in scene.objects:
  if o.type=='MESH' and not o.hide_render:
   ev=o.evaluated_get(dg);m=ev.to_mesh();m.calc_loop_triangles();tri+=len(m.loop_triangles);ev.to_mesh_clear()
-report={'asset':'pipe-flange-assembly-v2','evaluatedTriangles':tri,'distinctMatingSamples':len(checks),'maxMatingErrorM':max(checks),'scope':'gasket face alignment only; not full mechanical or artistic validation','changes':['helical thread meshes','open nut bores','rippled weld rings','CSE material finishes','identification plate and bands','reframed orthographic review'],'sourceReferences':['https://www.zelentech.co/fr/tools/cad/','https://polyhaven.com/license'],'provenance':'original stylized dimensions; no external CAD imported yet'}
+report={'asset':'pipe-flange-assembly-v3','evaluatedTriangles':tri,'distinctMatingSamples':len(checks),'maxMatingErrorM':max(checks),'scope':'gasket face alignment only; not full mechanical or artistic validation','changes':['helical thread meshes','open nut bores','rippled weld rings','CSE material finishes','identification plate and bands','reframed orthographic review'],'sourceReferences':['https://www.zelentech.co/fr/tools/cad/','https://polyhaven.com/license'],'provenance':'original stylized dimensions; no external CAD imported yet'}
 (out/'report.json').write_text(json.dumps(report,indent=2))
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'pipe-kit-UHD.blend'));scene.render.filepath=str(out/'assembly.png');bpy.ops.render.render(write_still=True)
 # Additional camera views of the exact same model.
