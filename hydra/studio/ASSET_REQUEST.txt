@@ -5,3 +5,5 @@ R2: seven corrected candidates, independent views and updated dimensions.
 R3/R4: sculpted upholstery, fictional segmented optical rotor, architectural refinement and four real views per asset.
 
 R4/R5 smart holographic pressure sensor, revised crown details, cloth and mineral materials.
+
+R5/R6: user bench score 3/10; complete new backless mineral design; improved surface detail and precision normals. 512 samples.
