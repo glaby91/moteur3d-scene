@@ -1,0 +1,1 @@
+PC-01 only. R5 reference; 100 automated report checks; three Blender review views. No automatic propagation.
