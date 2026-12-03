@@ -1,6 +1,6 @@
 {
   "id": "CSE-PHOTON-CAP",
-  "status": "concept revision 2; geometry and drawings not yet manufactured",
+  "status": "Approved spectral concept; individual UHD models and drawings pending",
   "purpose": "Buffer temporary surplus electrical energy and return it to the fictional grid on demand",
   "states": [
     "charging",
@@ -19,7 +19,7 @@
       "CSE-LITHON"
     ],
     "style": "Monumental luminous Soviet-inspired architectural equipment, open visual proportions, no invented logo",
-    "animation": "Abstract charge state controls brightness, distinct visual response speeds per module; no actual optical storage performance claims"
+    "animation": "Individual angular beam rebounds and central resonance glow; hue fixed per module, intensity varies with normalized charge, pulse rate follows relative response rate."
   },
   "components": [
     "stationary pedestal",
@@ -37,44 +37,69 @@
     "control and monitoring"
   ],
   "validation": "Individual UHD geometry, real Blender renders, dimensioned visual design documentation and user acceptance before scene assembly; no actual optical storage performance claims.",
-  "revision": 2,
+  "revision": 3,
   "topology": "Parallel fictional energy bus with independently controlled modules; graded storage and response classes, no physical optical engineering specification",
   "modules": [
     {
       "id": "PC-01",
       "heightMm": 2000,
       "diameterMm": 1000,
-      "role": "bulk storage"
+      "role": "bulk storage",
+      "resonanceWavelengthNm": 680,
+      "displayColor": "#e52c38",
+      "relativeCapacity": 1,
+      "relativeResponseRate": 0.06
     },
     {
       "id": "PC-02",
       "heightMm": 1600,
       "diameterMm": 800,
-      "role": "energy damping"
+      "role": "energy damping",
+      "resonanceWavelengthNm": 610,
+      "displayColor": "#f28a24",
+      "relativeCapacity": 0.7,
+      "relativeResponseRate": 0.12
     },
     {
       "id": "PC-03",
       "heightMm": 1250,
       "diameterMm": 650,
-      "role": "intermediate regulation"
+      "role": "intermediate regulation",
+      "resonanceWavelengthNm": 570,
+      "displayColor": "#e5cd30",
+      "relativeCapacity": 0.45,
+      "relativeResponseRate": 0.25
     },
     {
       "id": "PC-04",
       "heightMm": 950,
       "diameterMm": 500,
-      "role": "fast compensation"
+      "role": "fast compensation",
+      "resonanceWavelengthNm": 520,
+      "displayColor": "#35ce70",
+      "relativeCapacity": 0.25,
+      "relativeResponseRate": 0.45
     },
     {
       "id": "PC-05",
       "heightMm": 700,
       "diameterMm": 400,
-      "role": "fluctuation filtering"
+      "role": "fluctuation filtering",
+      "resonanceWavelengthNm": 470,
+      "displayColor": "#3988ff",
+      "relativeCapacity": 0.12,
+      "relativeResponseRate": 0.7
     },
     {
       "id": "PC-06",
       "heightMm": 500,
       "diameterMm": 300,
-      "role": "fastest simulated correction"
+      "role": "fastest simulated correction",
+      "resonanceWavelengthNm": 405,
+      "displayColor": "#904dff",
+      "relativeCapacity": 0.06,
+      "relativeResponseRate": 1
     }
-  ]
+  ],
+  "spectralConvention": "Fictional mapping between equivalent capacitance class and visible resonance wavelength; normalized capacity and response values are artistic simulation parameters, not measured farads or physical optical performance."
 }
