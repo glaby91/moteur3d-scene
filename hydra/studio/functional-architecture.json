@@ -3,15 +3,15 @@
   "fictionalCore": true,
   "coordinateSystem": "Y-up metres",
   "levels": [
-    -4,
-    -9,
-    -14,
-    -21
+    -6,
+    -13.5,
+    -21,
+    -31.5
   ],
   "envelope": [
-    80,
-    22,
-    45
+    120,
+    33,
+    67.5
   ],
   "rules": [
     "Every asset must have a functional purpose and a parent system.",
@@ -19,7 +19,8 @@
     "Separate fictional energy from conventional auxiliary systems.",
     "No unverified ratings, certification claims or automatic artistic approval.",
     "Dimensions and materials in structured asset records override illustrative concept boards.",
-    "Check access, maintenance envelope and assembly sequence before placement."
+    "Check access, maintenance envelope and assembly sequence before placement.",
+    "Apply monumental-layout-r2.json; preserve original asset dimensions and interfaces."
   ],
   "systems": [
     {
@@ -106,5 +107,18 @@
     "designRationale",
     "alternatives",
     "validationEvidence"
-  ]
+  ],
+  "baselineEnvelope": [
+    80,
+    22,
+    45
+  ],
+  "baselineLevels": [
+    -4,
+    -9,
+    -14,
+    -21
+  ],
+  "layoutRevision": 2,
+  "layoutStatus": "Provisional enlarged master envelope; not yet assembled"
 }
