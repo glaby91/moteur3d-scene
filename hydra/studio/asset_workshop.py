@@ -77,7 +77,19 @@ def hollow_elbow(m):
  d=bpy.data.meshes.new('Elbow hollow wall');d.from_pydata(v,[],f);d.update();o=bpy.data.objects.new('Elbow hollow wall',d);bpy.context.collection.objects.link(o);d.materials.append(m)
  import bmesh
  bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
- for p in d.polygons:p.use_smooth=True
+ # Explicit analytical normals for the two toroidal surfaces; flat end caps.
+ normals=[]
+ for p in d.polygons:
+  is_cap=all((d.vertices[i].co.y<1e-7 for i in p.vertices)) or all((d.vertices[i].co.x<1e-7 for i in p.vertices))
+  p.use_smooth=not is_cap
+  for li in p.loop_indices:
+   co=d.vertices[d.loops[li].vertex_index].co
+   if is_cap:normal=p.normal.copy()
+   else:
+    a=math.atan2(co.y,co.x);rad=Vector((math.cos(a),math.sin(a),0));normal=(co-.45*rad).normalized()
+    if (co-.45*rad).length<.151:normal=-normal
+   normals.append(tuple(normal))
+ d.normals_split_custom_set(normals)
 def annular(name,profile,m,segments=512,location=(0,0,0),axis='Z'):
  v=[(r*math.cos(math.tau*i/segments),r*math.sin(math.tau*i/segments),z) for r,z in profile for i in range(segments)]
  f=[(j*segments+i,j*segments+(i+1)%segments,((j+1)%len(profile))*segments+(i+1)%segments,((j+1)%len(profile))*segments+i) for j in range(len(profile)) for i in range(segments)]
@@ -140,7 +152,10 @@ def cushion(name,center,size,m):
 def build(id,M):
  S,B,R,I,E,G,L,A=M
  if id=='PIPE-ELBOW-001':
-  hollow_elbow(S)
+  clean=material('INOX-D diagnostic smooth',(.55,.61,.66),.30,1)
+  for node in list(clean.node_tree.nodes):
+   if node.type=='BUMP':clean.node_tree.nodes.remove(node)
+  hollow_elbow(clean)
   for loc,axis in [((.45,0,0),'Y'),((0,.45,0),'X')]:
    annular('Machined end collar',[(.145,-.009),(.145,.009),(.155,.009),(.159,.005),(.159,-.005),(.155,-.009)],S,location=loc,axis=axis)
   return '90 degree hollow elbow; visual bore 290 mm',{'bendRadiusM':.45,'insideDiameterM':.29,'outsideDiameterM':.314},[{'position':[.45,0,0],'direction':[0,-1,0]},{'position':[0,.45,0],'direction':[-1,0,0]}]
@@ -262,6 +277,12 @@ def build(id,M):
    sweep('Sculpted bronze capital rib',pts,.024,B)
    pts2=[(r*math.cos(a),r*math.sin(a),z) for r,z in [(.546,3.80),(.58,3.94),(.63,4.08)]]
    sweep('Recessed luminous capital inlay',pts2,.006,glow)
+  # Visible shallow sculptural fan reliefs, following the capital surface.
+  for i in range(8):
+   a=math.tau*i/8
+   for j in range(5):
+    q=a+(j-2)*.045
+    sweep('Capital fan relief',[(.55*math.cos(a),.55*math.sin(a),3.90),(.60*math.cos(q),.60*math.sin(q),4.04),(.65*math.cos(q),.65*math.sin(q),4.16)],.009,B)
   box('Crown abacus lower',(0,0,4.375),(1.36,1.36,.07),I,.018)
   box('Crown abacus bronze trim',(0,0,4.425),(1.40,1.40,.03),B,.006)
   box('Crown final bearing plate',(0,0,4.47),(1.45,1.45,.06),I,.012)
@@ -307,10 +328,14 @@ def build(id,M):
    bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
    for q in d.polygons:q.use_smooth=len(q.vertices)==4
    foot=oval_shell('Integrated bronze footing',[(.18,.25,0),(.19,.26,.006),(.18,.25,.018)],B);foot.location.x=sign*.79
-  # Fine mineral veins, distinct from broad colour variation.
-  wave=n.new('ShaderNodeTexWave');wave.wave_type='BANDS';wave.bands_direction='DIAGONAL';wave.inputs['Scale'].default_value=3.5;wave.inputs['Distortion'].default_value=7;wave.inputs['Detail'].default_value=5;l.new(tc.outputs['Object'],wave.inputs['Vector'])
-  vr=n.new('ShaderNodeValToRGB');vr.color_ramp.elements[0].position=.86;vr.color_ramp.elements[0].color=(0,0,0,1);vr.color_ramp.elements[1].position=.98;vr.color_ramp.elements[1].color=(1,1,1,1);l.new(wave.outputs['Color'],vr.inputs[0])
-  mix=n.new('ShaderNodeMixRGB');mix.blend_type='MIX';mix.inputs[2].default_value=(.32,.42,.33,1);l.new(vr.outputs[0],mix.inputs[0]);l.new(ramp.outputs[0],mix.inputs[1]);l.new(mix.outputs[0],p.inputs['Base Color'])
+  # Nonperiodic mineral vein network: warped Voronoi distance-to-edge, broken by a second noise field.
+  warp=n.new('ShaderNodeTexNoise');warp.inputs['Scale'].default_value=4.8;warp.inputs['Detail'].default_value=5;l.new(tc.outputs['Object'],warp.inputs['Vector'])
+  sc=n.new('ShaderNodeVectorMath');sc.operation='SCALE';sc.inputs['Scale'].default_value=.18;l.new(warp.outputs['Color'],sc.inputs[0])
+  add=n.new('ShaderNodeVectorMath');add.operation='ADD';l.new(tc.outputs['Object'],add.inputs[0]);l.new(sc.outputs[0],add.inputs[1])
+  vein=n.new('ShaderNodeTexVoronoi');vein.feature='DISTANCE_TO_EDGE';vein.inputs['Scale'].default_value=6;l.new(add.outputs[0],vein.inputs['Vector'])
+  vr=n.new('ShaderNodeValToRGB');vr.color_ramp.elements[0].position=.008;vr.color_ramp.elements[0].color=(.65,.65,.65,1);vr.color_ramp.elements[1].position=.035;vr.color_ramp.elements[1].color=(0,0,0,1);l.new(vein.outputs['Distance'],vr.inputs[0])
+  mask=n.new('ShaderNodeMath');mask.operation='MULTIPLY';l.new(vr.outputs[0],mask.inputs[0]);l.new(warp.outputs['Fac'],mask.inputs[1])
+  mix=n.new('ShaderNodeMixRGB');mix.blend_type='MIX';mix.inputs[2].default_value=(.19,.25,.20,1);l.new(mask.outputs[0],mix.inputs[0]);l.new(ramp.outputs[0],mix.inputs[1]);l.new(mix.outputs[0],p.inputs['Base Color'])
   return 'Backless carved oval mineral bench; curved sculptural piers and integrated bronze footings',{'widthM':2.4,'depthM':.76,'seatHeightM':.475},[{'type':'floor','position':[-.72,0,0]},{'type':'floor','position':[.72,0,0]}]
  if id=='MEC-ROTOR-001':
   # Entirely fictional optical/mechanical display. No isotope or nuclear engineering model.
@@ -378,7 +403,7 @@ for id in families[family]:
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
  if id=='CTL-GAUGE-001':center.z=.09;extent=.31
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R7' if family=='architecture' else 'R6' if family in ('machines','instruments','furniture') else 'R5','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R8','furniture':'R7','networks':'R6','machines':'R6','instruments':'R6'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
  if id=='CTL-BUTTON-001':
   root=bpy.data.objects.get('Button moving group');scene.frame_set(1);a=root.location.z;scene.frame_set(25);b=root.location.z;scene.frame_set(1);report['animatedTravelM']=abs(b-a);assert abs(report['animatedTravelM']-.0035)<1e-7
   report['travelLimitations']='Verified transform displacement only; no spring compression, interference or electrical continuity validation.'
