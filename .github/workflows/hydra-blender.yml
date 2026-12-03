@@ -1,0 +1,21 @@
+name: HYDRA Blender visual review
+on:
+  push:
+    branches: [feature/hydra-01-master]
+    paths: [hydra/BLENDER_REQUEST.txt]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender
+      - run: blender --background --python-exit-code 1 --python hydra/blender_review.py -- "$PWD/blender-output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HYDRA-Blender-review
+          path: blender-output/
+          compression-level: 1
