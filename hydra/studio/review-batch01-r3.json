@@ -1,0 +1,72 @@
+{
+  "revision": "2026-12-03 R3 visual inspection",
+  "runs": [
+    47179822357,
+    47179831284
+  ],
+  "reviewedImages": 21,
+  "assets": [
+    {
+      "id": "MEC-ROTOR-001",
+      "revision": "R3",
+      "triangles": 1154816,
+      "parts": 250,
+      "score": 5.5,
+      "status": "REWORK",
+      "findings": "Plain crown surfaces, decorative-looking spectral rings; improve functional visual detail"
+    },
+    {
+      "id": "FUR-BENCH-001",
+      "revision": "R3",
+      "triangles": 448824,
+      "parts": 142,
+      "score": 6,
+      "status": "REWORK",
+      "findings": "Rubber-like upholstery, weak seams and plastic-like mineral base"
+    },
+    {
+      "id": "CTL-BUTTON-001",
+      "revision": "R3",
+      "triangles": 162524,
+      "parts": 19,
+      "score": 8,
+      "status": "REVIEW_CANDIDATE",
+      "findings": "Verify travel, internal contacts and exploded view"
+    },
+    {
+      "id": "CTL-GAUGE-001",
+      "revision": "R3",
+      "triangles": 121244,
+      "parts": 57,
+      "score": 6,
+      "status": "REWORK",
+      "findings": "Visible axial separation of bezel and body; closed-looking process connector"
+    },
+    {
+      "id": "PIPE-ELBOW-001",
+      "revision": "R3",
+      "triangles": 275456,
+      "parts": 3,
+      "score": 8,
+      "status": "REVIEW_CANDIDATE",
+      "findings": "Verify mating interfaces with accepted R4 pipe"
+    }
+  ],
+  "materials": {
+    "revision": "R3",
+    "status": "REWORK",
+    "findings": [
+      "VITRION sphere remains noisy, thin coupon transmits contrast",
+      "LITHON still resembles CERAM-X",
+      "INOX-D and ALUMION differentiation insufficient",
+      "BRONZIUM and CUPRION recognizable",
+      "ELASTRON matte but too uniform",
+      "Spectral swatches are emissive RGB, not physical dispersion"
+    ]
+  },
+  "limits": "Actual rendered image review and report dimensions only; no evaluated mesh collision audit or industrial certification. No user acceptance added.",
+  "pending": [
+    "Architecture R4",
+    "PHOTON-CAP"
+  ]
+}
