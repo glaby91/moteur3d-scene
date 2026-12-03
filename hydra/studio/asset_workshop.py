@@ -15,7 +15,7 @@ def material(name,color,rough,metal=0,trans=0):
 def reset():
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 def mats():
- return [material(*p) for p in [('INOX-D',(.55,.61,.66),.38,1),('BRONZIUM',(.56,.31,.12),.36,1),('CERAM-X rouge',(.32,.026,.018),.28),('CERAM-X ivoire',(.83,.77,.65),.29),('ELASTRON',(.035,.04,.045),.49),('VITRION',(.95,.98,1),.065,0,1),('LITHON',(.52,.49,.43),.64),('ALUMION',(.65,.69,.73),.48,1)]]
+ return [material(*p) for p in [('INOX-D',(.55,.61,.66),.39,1),('BRONZIUM',(.56,.31,.12),.36,1),('CERAM-X rouge',(.20,.012,.008),.38),('CERAM-X ivoire',(.83,.77,.65),.29),('ELASTRON',(.035,.04,.045),.49),('VITRION',(.95,.98,1),.065,0,1),('LITHON',(.52,.49,.43),.64),('ALUMION',(.65,.69,.73),.48,1)]]
 def finish(o,n,m):
  o.name=n;o.data.materials.append(m);return o
 def box(n,p,s,m,r=.01):
@@ -92,6 +92,38 @@ def helix(name,center,r,pitch,turns,wire,m,axis='Z'):
 def slot_screw(n,p,r,m):
  o=cyl(n,p,r,r*.65,m,'Z',64);tool=box('Slot cutter',(p[0],p[1],p[2]+r*.30),(r*1.6,r*.35,r*.45),m,.00005)
  tool.modifiers.clear();mod=o.modifiers.new('Recessed drive','BOOLEAN');mod.operation='DIFFERENCE';mod.object=tool;tool.hide_render=True;tool.hide_set(True);return o
+def sector(name,r0,r1,z0,z1,a0,a1,m,n=96):
+ v=[];faces=[]
+ for i in range(n+1):
+  a=a0+(a1-a0)*i/n
+  for r,z in [(r0,z0),(r1,z0),(r1,z1),(r0,z1)]:v.append((r*math.cos(a),r*math.sin(a),z))
+ for i in range(n):
+  for j in range(4):faces.append((4*i+j,4*i+(j+1)%4,4*(i+1)+(j+1)%4,4*(i+1)+j))
+ faces.extend([(3,2,1,0),tuple(4*n+j for j in range(4))])
+ d=bpy.data.meshes.new(name);d.from_pydata(v,[],faces);d.update();o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);d.materials.append(m)
+ import bmesh
+ bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
+ bevel=o.modifiers.new('Precision edge finish','BEVEL');bevel.width=min(.008,(r1-r0)/10,(z1-z0)/10);bevel.segments=5
+ return o
+def cushion(name,center,size,m):
+ # Rounded superellipsoid: separate mesh, soft crown rather than a beveled hard box.
+ v=[];faces=[];N=96;K=192
+ def sp(x,p):return math.copysign(abs(x)**p,x)
+ for i in range(1,N):
+  t=math.pi*i/N
+  for j in range(K):
+   a=math.tau*j/K
+   v.append((size[0]/2*sp(math.sin(t),.32)*sp(math.cos(a),.28),size[1]/2*sp(math.sin(t),.32)*sp(math.sin(a),.28),size[2]/2*sp(math.cos(t),.48)))
+ for i in range(N-2):
+  for j in range(K):faces.append((i*K+j,i*K+(j+1)%K,(i+1)*K+(j+1)%K,(i+1)*K+j))
+ v.extend([(0,0,size[2]/2),(0,0,-size[2]/2)])
+ for j in range(K):
+  faces.append((len(v)-2,(j+1)%K,j));faces.append((len(v)-1,(N-2)*K+j,(N-2)*K+(j+1)%K))
+ d=bpy.data.meshes.new(name);d.from_pydata(v,[],faces);d.update();o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.location=center;d.materials.append(m)
+ import bmesh
+ bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
+ for p in d.polygons:p.use_smooth=True
+ return o
 def build(id,M):
  S,B,R,I,E,G,L,A=M
  if id=='PIPE-ELBOW-001':
@@ -129,11 +161,11 @@ def build(id,M):
  if id=='ARC-LAMP-001':
   # Art Deco wall lantern, 200 x 845 mm, separately manufactured chassis and optical elements.
   opal=material('VITRION ribbed opal',(.96,.87,.72),.24,0,.32)
-  p=opal.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(1,.76,.44,1);p.inputs['Emission Strength'].default_value=1.6
+  p=opal.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(1,.76,.44,1);p.inputs['Emission Strength'].default_value=.45
   box('Recessed mounting chassis',(0,0,0),(.164,.045,.78),A,.012)
   for z in (-.375,.375):
    for j in range(4):
-    box('Stepped bronze crown',(0,-.045,z+math.copysign(j*.012,z)),(.200-j*.009,.146-j*.012,.012),B,.004)
+    box('Stepped bronze crown',(0,-.045,z+math.copysign(j*.0138333333,z)),(.200-j*.009,.146-j*.012,.012),B,.004)
   # Individual optical rods form a fluted luminous face with a recessed central light chamber.
   box('Opal inner light chamber',(0,-.047,0),(.145,.055,.70),opal,.012)
   for j in range(11):
@@ -169,12 +201,12 @@ def build(id,M):
     panel('Panel end frieze',.50,0,z,.025,.31,.095,B,.006)
     for k in range(5):
      o=panel('Frieze ivory lozenge',.516,(k-2)*.051,z,.009,.025,.025,I,.003);o.rotation_euler= (Matrix.Rotation(a,4,'Z')@Matrix.Rotation(math.pi/4,4,'X')).to_euler()
-  for z,h,r,m in [(3.57,.10,.54,I),(3.65,.06,.57,B),(3.72,.08,.59,I),(4.23,.10,.72,I),(4.31,.06,.74,B)]:
+  for z,h,r,m in [(3.57,.10,.54,I),(3.65,.06,.57,B),(3.72,.08,.59,I),(4.23,.10,.72,I),(4.31,.06,.725,B)]:
    octring('Continuous capital molding',z,h,r,m)
   # Closed flared capital: profiles are modeled, not a few floating ornamental rods.
   annular('Sculpted flared capital body',[(.20,3.73),(.20,4.24),(.67,4.24),(.64,4.15),(.58,4.04),(.54,3.94),(.51,3.84),(.50,3.73)],I,segments=256)
   glow=material('VITRION concealed warm strip',(.95,.83,.57),.3)
-  p=glow.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(1,.72,.35,1);p.inputs['Emission Strength'].default_value=1.4
+  p=glow.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(1,.72,.35,1);p.inputs['Emission Strength'].default_value=.65
   for i in range(16):
    a=math.tau*i/16
    pts=[(r*math.cos(a),r*math.sin(a),z) for r,z in [(.518,3.76),(.55,3.91),(.60,4.06),(.677,4.20)]]
@@ -186,34 +218,63 @@ def build(id,M):
   box('Crown final bearing plate',(0,0,4.47),(1.45,1.45,.06),I,.012)
   return 'Soviet-inspired Art Deco column with independent ceramic facade panels, carved flared capital and integrated light',{'heightM':4.5,'baseWidthM':1.2,'crownWidthM':1.45},[{'type':'floor','position':[0,0,0]},{'type':'ceiling','position':[0,0,4.5]}]
  if id=='FUR-BENCH-001':
-  box('Stone base',(0,0,.16),(2.4,.74,.32),L,.07);box('Bronze trim',(0,0,.32),(2.4,.75,.035),B,.01)
-  cloth=material('CSE ELASTRON woven upholstery',(.18,.024,.018),.72);seam=material('CSE upholstery thread',(.36,.09,.055),.78)
-  for i in range(4):
-   x=(i-1.5)*.57
-   seat=box('Seat cushion',(x,-.04,.41),(.56,.66,.15),cloth,.07)
-   back=box('Inclined back cushion',(x,.30,.72),(.56,.16,.53),cloth,.07);back.rotation_euler.x=-.12
-   for dx in (-.25,.25):sweep('Seat piping',[(x+dx,-.33,.435),(x+dx,-.29,.474),(x+dx,.20,.474),(x+dx,.26,.435)],.002,seam)
-   for k in range(26):
-    box('Upholstery stitch',(x-.25+k*.019,-.335,.44),(.009,.0014,.0014),seam,.0002)
-  for x in (-1.174,1.174):
-   sweep('Arm rest',[(x,-.28,.45),(x,-.26,.68),(x,.23,.70),(x,.31,.46)],.024,B)
-   for y in (-.28,.28):box('Arm anchor',(x,y,.36),(.045,.065,.035),S,.005)
-  return 'Public salon bench',{'widthM':2.4,'seatHeightM':.485},[{'type':'floor','position':[0,0,0]}]
+  cloth=material('CSE ELASTRON woven oxblood',(.105,.012,.009),.79)
+  p=cloth.node_tree.nodes.get('Principled BSDF');sh=p.inputs.get('Sheen Weight') or p.inputs.get('Sheen')
+  if sh is not None:sh.default_value=.28
+  n=cloth.node_tree.nodes;l=cloth.node_tree.links;tc=n.new('ShaderNodeTexCoord');wave=n.new('ShaderNodeTexWave');wave.wave_type='BANDS';wave.bands_direction='X';wave.inputs['Scale'].default_value=480
+  wave2=n.new('ShaderNodeTexWave');wave2.wave_type='BANDS';wave2.bands_direction='Y';wave2.inputs['Scale'].default_value=480
+  for w in (wave,wave2):l.new(tc.outputs['Object'],w.inputs['Vector']);w.inputs['Distortion'].default_value=.1
+  mix=n.new('ShaderNodeMath');mix.operation='MULTIPLY';l.new(wave.outputs['Color'],mix.inputs[0]);l.new(wave2.outputs['Color'],mix.inputs[1]);b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.25;b.inputs['Distance'].default_value=.00012;l.new(mix.outputs[0],b.inputs['Height']);l.new(b.outputs[0],p.inputs['Normal'])
+  seam=material('ELASTRON piping',(.19,.035,.025),.72)
+  box('Recessed mineral plinth',(0,0,.075),(2.28,.65,.15),L,.04)
+  box('Floating sculpted seat support',(0,0,.235),(2.4,.74,.15),I,.065)
+  box('Bronze shadow line',(0,0,.157),(2.35,.70,.018),B,.006)
+  for x in (-1.12,1.12):
+   box('Sculpted end cheek',(x,.12,.43),(.12,.67,.40),B,.045)
+   cushion('Soft arm pad',(x,-.01,.65),(.13,.49,.075),cloth)
+  for i in range(3):
+   x=(i-1)*.745
+   cushion('Tensioned seat cushion',(x,-.045,.394),(.735,.66,.182),cloth)
+   back=cushion('Tensioned lumbar back',(x,.295,.737),(.735,.19,.52),cloth);back.rotation_euler.x=-.14
+   for side in (-1,1):
+    sweep('Continuous seat piping',[(x+side*.35,-.32,.405),(x+side*.36,-.24,.46),(x+side*.36,.16,.46),(x+side*.35,.25,.405)],.0025,seam)
+   for k in range(40):
+    box('Fine front seam stitch',(x-.32+k*.016,-.366,.407),(.008,.002,.0017),seam,.0004)
+  for x in (-.9,0,.9):box('Independent concealed back mount',(x,.37,.49),(.07,.08,.32),S,.012)
+  return 'Three-seat monumental salon bench with woven upholstery, sculpted cushions and mineral plinth',{'widthM':2.4,'seatHeightM':.485},[{'type':'floor','position':[0,0,0]}]
  if id=='MEC-ROTOR-001':
-  # Closed annular mass with separate visual sectors, stationary pedestal and bearing housings.
-  annular('Annular flywheel mass',[(.86,-.27),(.84,-.23),(.84,.23),(.86,.27),(1.37,.27),(1.41,.23),(1.41,-.23),(1.37,-.27)],S)
-  annular('Inner structural web',[(.28,-.12),(.28,.12),(.86,.12),(.86,-.12)],A)
-  for z in (-.30,.30):
-   annular('Removable face cladding',[(.87,-.025),(.87,.025),(1.37,.025),(1.37,-.025)],B,location=(0,0,z))
-   for i in range(24):
-    a=math.tau*i/24
-    o=box('Segment seam',(1.12*math.cos(a),1.12*math.sin(a),z+(.026 if z>0 else -.026)),(.47,.008,.003),E,.001);o.rotation_euler.z=a
-    for radius in (.94,1.30):cyl('Face fastener',(radius*math.cos(a),radius*math.sin(a),z+(.040 if z>0 else -.040)),.018,.025,S,'Z',12)
-  annular('Central bearing sleeve',[(.18,-.46),(.18,.46),(.28,.46),(.28,-.46)],S)
-  cyl('Abstract shaft',(0,0,0),.17,1.0,A)
-  for z in (-.39,.39):annular('Stationary bearing housing',[(.285,-.045),(.285,.045),(.39,.045),(.39,-.045)],S,location=(0,0,z))
-  for z in (-.18,.18):torus('Optical position marker track',(0,0,z),1.415,.007,G)
-  return 'Fictional slow-inertia rotor visual study; separate rim, web, shaft and bearing interfaces',{'outerDiameterM':2.844,'heightM':1.0},[{'type':'fictional shaft interface','position':[0,0,.5]},{'type':'fictional shaft interface','position':[0,0,-.5]}]
+  # Entirely fictional optical/mechanical display. No isotope or nuclear engineering model.
+  # Open central aperture, separate stationary architecture and slowly animated annular mass.
+  stationary=[]
+  moving=[]
+  def add(obj,group):group.append(obj);return obj
+  for z in (-.46,.46):
+   add(annular('Stationary polished bearing crown',[(.92,-.06),(.92,.06),(1.60,.06),(1.64,.025),(1.64,-.025),(1.60,-.06)],S,location=(0,0,z)),stationary)
+   add(annular('Bronzium crown inlay',[(1.48,-.012),(1.48,.012),(1.57,.012),(1.57,-.012)],B,location=(0,0,z+(.065 if z>0 else -.065))),stationary)
+  for i in range(24):
+   a=math.tau*i/24;span=math.tau/24
+   add(sector('Independent inertial sector',1.04,1.43,-.29,.29,a+.004,a+span-.004,S),moving)
+   for z in (-.30,.30):
+    add(sector('Ceramic sector face',1.09,1.39,z-.018,z+.018,a+.012,a+span-.012,I),moving)
+    add(sector('Bronze sector trim',1.39,1.435,z-.024,z+.024,a+.008,a+span-.008,B),moving)
+    for r in (1.13,1.34):
+     t=a+span/2;add(cyl('Captive sector fastener',(r*math.cos(t),r*math.sin(t),z+math.copysign(.028,z)),.018,.02,S,'Z',64),moving)
+  for i in range(8):
+   a=math.tau*i/8;x=1.57*math.cos(a);y=1.57*math.sin(a)
+   o=box('Stationary sculptural bridge',(x,y,0),(.14,.20,.82),A,.035);o.rotation_euler.z=a;stationary.append(o)
+   for z in (-.35,.35):add(sphere('Optical inspection lens',(x,y,z),(.045,.045,.025),G),stationary)
+  for j,c in enumerate([(.38,.025,1),(.025,.20,1),(.02,.85,1),(.06,1,.20),(1,.64,.035),(1,.04,.02)]):
+   m=material('Discrete spectral channel '+str(j),c,.22)
+   p=m.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(*c,1);p.inputs['Emission Strength'].default_value=1.3
+   add(torus('Optical spectral guide '+str(j),(0,0,-.15+j*.06),1.455,.007,m),moving)
+  root=bpy.data.objects.new('ROTOR moving assembly',None);bpy.context.scene.collection.objects.link(root)
+  for o in moving:o.parent=root
+  root.rotation_euler.z=0;root.keyframe_insert(data_path='rotation_euler',frame=1,index=2);root.rotation_euler.z=math.tau/60;root.keyframe_insert(data_path='rotation_euler',frame=241,index=2)
+  if root.animation_data and root.animation_data.action:
+   for fc in root.animation_data.action.fcurves:
+    for k in fc.keyframe_points:k.interpolation='LINEAR'
+  bpy.context.scene.frame_set(1)
+  return 'Fictional open annular slow-inertia converter visual assembly, independent fixed crowns and moving segments; spectral RGB guides are artistic',{'outerDiameterM':3.28,'heightM':1.074,'clearApertureM':1.84},[{'type':'stationary support','position':[0,0,-.52]},{'type':'fictional optical interface','position':[0,0,0]}]
  raise ValueError(id)
 families={'networks':['PIPE-ELBOW-001'],'instruments':['CTL-BUTTON-001','CTL-GAUGE-001'],'architecture':['ARC-LAMP-001','ARC-COLUMN-001'],'furniture':['FUR-BENCH-001'],'machines':['MEC-ROTOR-001']}
 for id in families[family]:
@@ -228,14 +289,14 @@ for id in families[family]:
   ev.to_mesh_clear()
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R3' if family=='architecture' else 'R2','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R4' if family=='architecture' else 'R3','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
  folder=out/id;folder.mkdir(exist_ok=True);(folder/'report.json').write_text(json.dumps(report,indent=2))
- scene.render.engine='CYCLES';scene.cycles.samples=160;scene.cycles.use_denoising=False;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
+ scene.render.engine='CYCLES';scene.cycles.samples=256;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
  for p,power,size in [((3,-4,5),1200,4),((-4,1,3),900,3),((1,4,2),650,3)]:
   d=bpy.data.lights.new('Softbox','AREA');d.energy=power*extent**2;d.size=size*extent;o=bpy.data.objects.new('Softbox',d);scene.collection.objects.link(o);o.location=center+Vector(p)*extent;o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
  d=bpy.data.cameras.new('Review camera');cam=bpy.data.objects.new('Review camera',d);scene.collection.objects.link(cam);scene.camera=cam;d.type='ORTHO';d.ortho_scale=extent*2.08
- for j,(name,vec) in enumerate([('perspective',(2,-3,2)),('front',(0,-4,0)),('top',(0,0,4))]):
-  cam.location=center+Vector(vec)*extent;cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler()
+ for j,(name,vec) in enumerate([('perspective',(2,-3,2)),('front',(0,-4,0)),('top',(0,0,4)),('detail',(2,-3,1))]):
+  cam.location=center+Vector(vec)*extent;d.ortho_scale=extent*(1.15 if name=='detail' else 2.08);cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler()
   if j==0:bpy.ops.wm.save_as_mainfile(filepath=str(folder/(id+'.blend')))
   scene.render.filepath=str(folder/(name+'.png'));bpy.ops.render.render(write_still=True)
  print(id,report['triangles'],flush=True)
