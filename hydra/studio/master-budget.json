@@ -2,44 +2,44 @@
   "title": "CSE HYDRA-00-ALPHA",
   "units": "m",
   "up": "Y",
-  "maxTriangles": 20000000,
+  "maxTriangles": null,
   "accounting": "evaluated triangles times placed instances, including imported meshes; no automatic decimation",
   "families": [
     {
       "id": "architecture",
-      "maxTriangles": 3500000
+      "indicativeTriangles": 17500000
     },
     {
       "id": "core",
-      "maxTriangles": 2200000
+      "indicativeTriangles": 11000000
     },
     {
       "id": "networks",
-      "maxTriangles": 3500000
+      "indicativeTriangles": 17500000
     },
     {
       "id": "machines",
-      "maxTriangles": 4000000
+      "indicativeTriangles": 20000000
     },
     {
       "id": "furniture",
-      "maxTriangles": 1600000
+      "indicativeTriangles": 8000000
     },
     {
       "id": "vegetation",
-      "maxTriangles": 2000000
+      "indicativeTriangles": 10000000
     },
     {
       "id": "art",
-      "maxTriangles": 1200000
+      "indicativeTriangles": 6000000
     },
     {
       "id": "lighting",
-      "maxTriangles": 500000
+      "indicativeTriangles": 2500000
     },
     {
       "id": "reserve",
-      "maxTriangles": 1500000
+      "indicativeTriangles": 7500000
     }
   ],
   "assets": [
@@ -51,7 +51,7 @@
         "return",
         "support"
       ],
-      "maxTriangles": 1800000
+      "indicativeTriangles": 9000000
     },
     {
       "id": "converter",
@@ -62,8 +62,8 @@
         "foundation",
         "service"
       ],
-      "maxTriangles": 400000,
-      "instances": 6
+      "instances": 6,
+      "indicativeTriangles": 2000000
     },
     {
       "id": "pump",
@@ -73,8 +73,8 @@
         "outlet",
         "foundation"
       ],
-      "maxTriangles": 80000,
-      "instances": 12
+      "instances": 12,
+      "indicativeTriangles": 400000
     },
     {
       "id": "console",
@@ -83,8 +83,8 @@
         "floor",
         "power"
       ],
-      "maxTriangles": 60000,
-      "instances": 12
+      "instances": 12,
+      "indicativeTriangles": 300000
     },
     {
       "id": "planter",
@@ -92,8 +92,8 @@
       "ports": [
         "floor"
       ],
-      "maxTriangles": 80000,
-      "instances": 24
+      "instances": 24,
+      "indicativeTriangles": 400000
     }
   ],
   "external": [
@@ -138,5 +138,13 @@
       "height": 0.3
     }
   ],
-  "source": "Poly Haven CC0; resolve actual files through API; reject missing assets and record provenance"
+  "source": "Poly Haven CC0; resolve actual files through API; reject missing assets and record provenance",
+  "monitoringThresholdTriangles": 100000000,
+  "policy": {
+    "master": "UHD independent editable components; no forced decimation",
+    "optimization": "Only during backend-specific WARP conversion",
+    "geometryToleranceMeters": 0.0005,
+    "textureResolution": "Up to 8192 where justified by visible detail",
+    "budget": "Advisory only"
+  }
 }
