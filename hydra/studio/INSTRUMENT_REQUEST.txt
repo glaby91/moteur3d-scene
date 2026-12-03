@@ -1,1 +1,3 @@
 R6 capteur holographique et bouton STOP. 8 renders, animated travel test, no scene assembly.
+
+R7 straight hologram border and button thread termination; 49 clearance samples.
