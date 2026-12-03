@@ -162,14 +162,14 @@ def build(id,M):
  if id=='CTL-BUTTON-001':
   box('Mounting plate',(0,0,.002),(.042,.042,.004),A,.002)
   cyl('Threaded housing core',(0,0,-.010),.0114,.025,S);helix('Housing thread',(0,0,-.0175),.0115,.0015,11,.00035,S);torus('Retention ring',(0,0,.006),.0145,.002,B)
-  cap=cyl('Red cap',(0,0,.012),.014,.011,R)
+  cap=cyl('Red cap',(0,0,.014),.014,.011,R)
   cap['travel_target_m']=.0035
   moving=[cap]
-  for r in (.003,.006,.009,.012):moving.append(torus('Grip ring',(0,0,.0175),r,.00035,R))
+  for r in (.003,.006,.009,.012):moving.append(torus('Grip ring',(0,0,.0195),r,.00035,R))
   for x,y in product((-.016,.016),repeat=2):slot_screw('Plate screw',(x,y,.005),.0025,S)
   cyl('Thread runout collar',(0,0,-.019),.012,.003,S)
   box('Insulated contact housing',(0,0,-.025),(.022,.019,.012),E,.002)
-  moving.append(cyl('Moving stem',(0,0,-.001),.004,.020,S))
+  moving.append(cyl('Moving stem',(0,0,0),.004,.022,S))
   helix('Return spring',(0,0,-.015),.006,.002,6,.00045,S)
   text('Panel legend','CSE / STOP',(0,-.018,.0041),.003,E)
   for x in (-.005,.005):
@@ -227,6 +227,8 @@ def build(id,M):
   for i in range(7):
    t=math.radians(225-270*i/6)
    holo_line('HOLO gauge tick',[(.041+.018*math.cos(t),-.021,.175+.018*math.sin(t)),(.041+.020*math.cos(t),-.021,.175+.020*math.sin(t))],.00025)
+  for x in (-.065,.065):
+   holo_line('HOLO depth marker',[(x,-.018,.108),(x,-.025,.108),(x,-.025,.118)],.0002)
   holo_line('HOLO chart vertical axis',[(-.056,-.021,.124),(-.056,-.021,.143)],.00025)
   for label,x,z in [('bar',-.047,.145),('t',.058,.122)]:
    o=text('HOLO axis '+label,label,(x,-.021,z),.004,cyan,(math.pi/2,0,0));o['visual_only']=True
@@ -300,6 +302,11 @@ def build(id,M):
     q=a+(j-1)*.075
     pts=[(.573*math.cos(q),.573*math.sin(q),3.97),(.603*math.cos(q+.035),.603*math.sin(q+.035),4.055),(.641*math.cos(q),.641*math.sin(q),4.145)]
     sweep('Capital leaf relief',pts,.012,I)
+  for i in range(8):
+   a=math.tau*i/8
+   for j in range(3):
+    q=a+(j-1)*.09
+    sweep('Raised capital bronze petal',[(.56*math.cos(q),.56*math.sin(q),3.93),(.615*math.cos(q+.025),.615*math.sin(q+.025),4.055),(.665*math.cos(q),.665*math.sin(q),4.17)],.014,B)
   box('Crown abacus lower',(0,0,4.375),(1.36,1.36,.07),I,.018)
   box('Crown abacus bronze trim',(0,0,4.425),(1.40,1.40,.03),B,.006)
   box('Crown final bearing plate',(0,0,4.47),(1.45,1.45,.06),I,.012)
@@ -333,8 +340,8 @@ def build(id,M):
    v=[];faces=[];N=192;K=96
    for j in range(K+1):
     t=j/K;z=.018+.326*t
-    cx=sign*(.79-.19*math.sin(math.pi*t)+.06*t)
-    rx=.18+.16*t*t;ry=.25+.055*t
+    cx=sign*(.72-.16*math.sin(math.pi*t)+.02*t)
+    rx=.17+.10*t*t;ry=.21+.035*t
     for k in range(N):
      angle=math.tau*k/N;v.append((cx+rx*math.cos(angle),ry*math.sin(angle),z))
    for j in range(K):
@@ -344,7 +351,7 @@ def build(id,M):
    import bmesh
    bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
    for q in d.polygons:q.use_smooth=len(q.vertices)==4
-   foot=oval_shell('Integrated bronze footing',[(.18,.25,0),(.19,.26,.006),(.18,.25,.018)],B);foot.location.x=sign*.79
+   foot=oval_shell('Integrated bronze footing',[(.17,.21,0),(.18,.22,.006),(.17,.21,.018)],B);foot.location.x=sign*.72
   # Nonperiodic mineral vein network: warped Voronoi distance-to-edge, broken by a second noise field.
   warp=n.new('ShaderNodeTexNoise');warp.inputs['Scale'].default_value=4.8;warp.inputs['Detail'].default_value=5;l.new(tc.outputs['Object'],warp.inputs['Vector'])
   sc=n.new('ShaderNodeVectorMath');sc.operation='SCALE';sc.inputs['Scale'].default_value=.18;l.new(warp.outputs['Color'],sc.inputs[0])
@@ -409,7 +416,7 @@ def build(id,M):
    o=box('Fixed diagnostic ceramic insert',tuple(rad*1.615+Vector((0,0,.235))),(.018,.12,.08),E,.003);o.rotation_euler.z=a;stationary.append(o)
    for j in range(4):
     o=box('Optical status indicator',tuple(rad*1.626+tan*((j-1.5)*.021)+Vector((0,0,.235))),(.003,.012,.014),diagnostic,.0005);o.rotation_euler.z=a;stationary.append(o)
-  for body,z,size in [('AETERNIUM / CSE',.77,.065),('ROTOR - ETAT NOMINAL',.68,.041),('SPECTRE / 6 CANAUX',.61,.036)]:
+  for body,z,size in [('AETERNIUM / CSE',.91,.085),('ROTOR - ETAT NOMINAL',.79,.055),('SPECTRE / 6 CANAUX',.68,.050)]:
    o=text('HOLO rotor diagnostic',body,(0,-1.30,z),size,diagnostic,(math.pi/2,0,0));o['visual_only']=True
   root=bpy.data.objects.new('ROTOR moving assembly',None);bpy.context.scene.collection.objects.link(root)
   for o in moving:o.parent=root
@@ -434,7 +441,7 @@ for id in families[family]:
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
  if id=='CTL-GAUGE-001':center.z=.09;extent=.31
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R9','furniture':'R8','networks':'R6','machines':'R7','instruments':'R7'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R10','furniture':'R9','networks':'R6','machines':'R8','instruments':'R8'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
  if id=='CTL-BUTTON-001':
   root=bpy.data.objects.get('Button moving group');scene.frame_set(1);a=root.location.z;scene.frame_set(25);b=root.location.z;scene.frame_set(1);report['animatedTravelM']=abs(b-a);assert abs(report['animatedTravelM']-.0035)<1e-7
   # Sample moving cap clearance from mounting plate using evaluated world bounds.
@@ -445,7 +452,7 @@ for id in families[family]:
    plate_max=max((plate.matrix_world@Vector(v)).z for v in plate.bound_box)
    clearances.append(cap_min-plate_max)
   scene.frame_set(1)
-  report['capPlateClearanceM']=min(clearances);report['clearanceSamples']=len(clearances)
+  report['capPlateClearanceM']=min(clearances);report['clearanceSamples']=len(clearances);assert min(clearances)>=.0005,'Insufficient axial cap clearance'
   report['travelLimitations']='Transform displacement and axial cap-to-plate clearance only; no full collision, spring compression or electrical continuity validation.'
  folder=out/id;folder.mkdir(exist_ok=True);(folder/'report.json').write_text(json.dumps(report,indent=2))
  scene.render.engine='CYCLES';scene.cycles.samples=512;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
