@@ -1,0 +1,98 @@
+{
+  "revision": "0.1",
+  "status": "fictional engineering design basis; illustrative not certified",
+  "assumptions": {
+    "netConverterOutputMW": 10,
+    "efficiency": 0.95,
+    "converterCount": 6,
+    "activeConverters": 5,
+    "unitOutputMW": 2,
+    "coolingCapacityKW": 750,
+    "waterCpJkgK": 4180,
+    "waterDensityKgM3": 1000,
+    "deltaTK": 10
+  },
+  "calculations": {
+    "coreInputMW": 10.526315789473685,
+    "converterLossKW": 526.315789473685,
+    "coolingFlowM3h": 64.5933014354067,
+    "coolingMarginKW": 223.68421052631504
+  },
+  "boundary": "10 MW is converter terminal output, before auxiliary consumption; heat rejection requires external sink not yet designed",
+  "systems": [
+    {
+      "id": "AET",
+      "assets": [
+        "AET-CORE",
+        "AET-BUS",
+        "CV-01",
+        "CV-02",
+        "CV-03",
+        "CV-04",
+        "CV-05",
+        "CV-06"
+      ],
+      "note": "fictional conversion interface only; no physical mechanism claimed"
+    },
+    {
+      "id": "CLG",
+      "assets": [
+        "CLG-RES",
+        "CLG-P01",
+        "CLG-P02",
+        "CLG-HX01",
+        "CLG-HX02",
+        "CLG-SUP",
+        "CLG-RET",
+        "CLG-EXP",
+        "CLG-TT",
+        "CLG-FT"
+      ],
+      "note": "two pump positions duty/standby; heat sink interface unresolved"
+    },
+    {
+      "id": "PWR",
+      "assets": [
+        "PWR-SW",
+        "PWR-TRAY",
+        "PWR-ISO"
+      ],
+      "note": "auxiliary distribution; no electrical rating yet"
+    },
+    {
+      "id": "CTL",
+      "assets": [
+        "CTL-PLC",
+        "CTL-HMI",
+        "CTL-JB"
+      ],
+      "note": "measurement and supervision; interlocks conceptual"
+    },
+    {
+      "id": "BIO",
+      "assets": [
+        "BIO-RES",
+        "BIO-P01",
+        "BIO-F01",
+        "BIO-PLANTER",
+        "BIO-RETURN"
+      ],
+      "note": "independent water system"
+    }
+  ],
+  "states": [
+    "idle",
+    "startup",
+    "normal",
+    "reduced demand",
+    "controlled shutdown",
+    "auxiliary fault"
+  ],
+  "acceptance": [
+    "energy balance closed within numerical tolerance",
+    "cooling load below selected capacity",
+    "each physical asset assigned to a system",
+    "each route endpoint documented",
+    "no unverified equipment performance claims"
+  ]
+}
