@@ -24,7 +24,9 @@ for key,(color,rough,metal,trans) in PALETTE.items():
     materials[key]=m
 # Merge by material for Blender review performance only; no triangle removal.
 groups={}
-for m in build():
+source_meshes=build()
+print('BLENDER SOURCE OBJECTS',len(source_meshes),'TRIANGLES',sum(len(m.f) for m in source_meshes),flush=True)
+for m in source_meshes:
     v,f=groups.setdefault(m.mat,([],[]));offset=len(v)
     v.extend(xyz(p) for p in m.v);f.extend(tuple(offset+i for i in face) for face in m.f)
 for name,(v,f) in groups.items():
@@ -47,7 +49,28 @@ scene.render.engine='CYCLES';scene.cycles.samples=24;scene.cycles.use_denoising=
 scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
 scene.world.color=(.03,.03,.03)
 d=bpy.data.cameras.new('Review');cam=bpy.data.objects.new('Review',d);bpy.context.collection.objects.link(cam);scene.camera=cam;d.lens=25
-views=[('arrival',(0,-2.3,-12),(0,-9,0)),('observatory',(12,-7.3,0),(0,-12,0)),('lower',(0,-19.3,-9),(0,-12,0))]
+views=[
+('01_arrival',(0,-2.3,-12),(0,-9,0)),
+('02_observatory',(12,-7.3,0),(0,-12,0)),
+('03_lower',(0,-19.3,-9),(0,-12,0)),
+('04_east_gallery',(27,-2.3,0),(37,-2.3,0)),
+('05_west_gallery',(-27,-2.3,0),(-37,-2.3,0)),
+('06_east_service',(36,-2.3,-8),(36,-2.3,-18)),
+('07_west_service',(-36,-2.3,8),(-36,-2.3,18)),
+('08_control_east',(29,-7.3,11),(29,-7.3,13)),
+('09_control_west',(-29,-7.3,-11),(-29,-7.3,-9)),
+('10_distribution_east',(29,-12.3,17),(29,-12.3,19)),
+('11_distribution_west',(-29,-12.3,-17),(-29,-12.3,-15)),
+('12_workshop_east',(29,-2.3,17),(29,-2.3,19)),
+('13_workshop_west',(-29,-2.3,-17),(-29,-2.3,-15)),
+('14_pumps',(23,-19.3,5),(30,-19.5,9)),
+('15_cabinets',(-30,-19.3,13),(-34,-19.3,17)),
+('16_networks',(35,-19.3,-5),(37,-16,-15)),
+('17_ceiling',(18,-2.8,0),(10,-1.6,12)),
+('18_stairs',(30,-12.3,-6),(31,-9,-10)),
+('19_mosaic',(0,-7.3,18),(0,-8,21)),
+('20_collector',(15,-19.3,0),(12,-19,5))]
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'HYDRA-R7.blend'))
 for name,eye,target in views:
     cam.location=xyz(eye);cam.rotation_euler=(Vector(xyz(target))-cam.location).to_track_quat('-Z','Y').to_euler()
     scene.render.filepath=str(out/(name+'.png'));bpy.ops.render.render(write_still=True)
