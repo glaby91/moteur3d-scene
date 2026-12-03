@@ -1,3 +1,5 @@
 18 provisional visual prototypes; measured reports and 54 views; no final assembly.
 
 R2 geometry and artistic corrections; all 18 references re-rendered for regression.
+
+R3 profiled seating, irregular tree branching and abstract architectural core casing. Verify geometry and render.
