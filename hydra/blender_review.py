@@ -23,15 +23,18 @@ for key,(color,rough,metal,trans) in PALETTE.items():
         p.inputs['Emission Strength'].default_value=i
     materials[key]=m
 # Merge by material for Blender review performance only; no triangle removal.
-groups={}
 source_meshes=build()
 print('BLENDER SOURCE OBJECTS',len(source_meshes),'TRIANGLES',sum(len(m.f) for m in source_meshes),flush=True)
+# Retain individually editable source objects, organized by functional family.
+collections={}
 for m in source_meshes:
-    v,f=groups.setdefault(m.mat,([],[]));offset=len(v)
-    v.extend(xyz(p) for p in m.v);f.extend(tuple(offset+i for i in face) for face in m.f)
-for name,(v,f) in groups.items():
-    data=bpy.data.meshes.new(name);data.from_pydata(v,[],f);data.update()
-    ob=bpy.data.objects.new(name,data);bpy.context.collection.objects.link(ob);data.materials.append(materials[name])
+    family=m.name.split('_')[0]
+    if family not in collections:
+        c=bpy.data.collections.new('HYDRA / '+family);bpy.context.scene.collection.children.link(c);collections[family]=c
+    data=bpy.data.meshes.new(m.name);data.from_pydata([xyz(p) for p in m.v],[],m.f);data.update()
+    ob=bpy.data.objects.new(m.name,data);collections[family].objects.link(ob);data.materials.append(materials[m.mat])
+    if m.name=='aeternium':
+        for face in data.polygons:face.use_smooth=True
 def light(name,pos,power,color,size):
     d=bpy.data.lights.new(name,'POINT');d.energy=power;d.color=color;d.shadow_soft_size=size
     o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.location=xyz(pos)
@@ -44,6 +47,8 @@ for side in (-1,1):
 for y in (-4,-9,-14):
     for i in range(8):
         a=math.tau*i/8;light('balcony',(12*math.cos(a),y+.3,12*math.sin(a)),350,(1,.84,.62),.2)
+from blender_art_direction import enhance
+print('Blender design objects added:',enhance(materials),flush=True)
 scene=bpy.context.scene
 scene.render.engine='CYCLES';scene.cycles.samples=24;scene.cycles.use_denoising=True
 scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
@@ -70,8 +75,9 @@ views=[
 ('18_stairs',(30,-12.3,-6),(31,-9,-10)),
 ('19_mosaic',(0,-7.3,18),(0,-8,21)),
 ('20_collector',(15,-19.3,0),(12,-19,5))]
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'HYDRA-R7.blend'))
-for name,eye,target in views:
+cam.location=xyz(views[0][1]);cam.rotation_euler=(Vector(xyz(views[0][2]))-cam.location).to_track_quat('-Z','Y').to_euler()
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'CSE-HYDRA-00-ALPHA.blend'))
+for name,eye,target in views[:3]+[views[7],views[9],views[13]]:
     cam.location=xyz(eye);cam.rotation_euler=(Vector(xyz(target))-cam.location).to_track_quat('-Z','Y').to_euler()
     scene.render.filepath=str(out/(name+'.png'));bpy.ops.render.render(write_still=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'HYDRA-review.blend'))
+
