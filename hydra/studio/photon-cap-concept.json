@@ -1,0 +1,39 @@
+{
+  "id": "CSE-PHOTON-CAP",
+  "status": "fictional concept, not manufactured or physically validated",
+  "purpose": "Buffer temporary surplus electrical energy and return it to the fictional grid on demand",
+  "states": [
+    "charging",
+    "holding",
+    "discharging",
+    "standby"
+  ],
+  "energyAccounting": "Abstract stored energy increases with charging input minus losses, decreases with delivered output and losses; no perpetual optical storage or real high-power optical construction specification.",
+  "visual": {
+    "form": "Tall transparent annular optical chambers on sculpted mineral pedestals, separate bronze ribs and concentric mirror-like segments, visible discrete spectral lines, controlled luminous intensity proportional to simulated charge",
+    "materials": [
+      "CSE-VITRION",
+      "CSE-INOX-D",
+      "CSE-BRONZIUM",
+      "CSE-CERAM-X",
+      "CSE-LITHON"
+    ],
+    "style": "Monumental luminous Soviet-inspired architectural equipment, open visual proportions, no invented logo"
+  },
+  "components": [
+    "stationary pedestal",
+    "segmented optical chamber",
+    "decorative reflective facets",
+    "spectral guide rings",
+    "fictional bidirectional conversion interface",
+    "independent cooling connection",
+    "charge indicator",
+    "supervision console"
+  ],
+  "interfaces": [
+    "fictional energy bus",
+    "auxiliary cooling",
+    "control and monitoring"
+  ],
+  "validation": "Individual UHD geometry, real Blender renders, dimensioned visual design documentation and user acceptance before scene assembly; no actual optical storage performance claims."
+}
