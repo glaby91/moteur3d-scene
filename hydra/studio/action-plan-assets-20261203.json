@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-03",
+  "status": "inspection and proposed action plan; no new artistic acceptance",
+  "sources": [
+    {
+      "artifact": 15769077891,
+      "id": "CSE-LUMINA-C01",
+      "revision": "R1",
+      "triangles": 153240,
+      "parts": 15,
+      "score": 5.5,
+      "actions": [
+        "Irregular individual crystal shapes",
+        "Nonradial branching and luminous sheets",
+        "Cyan exposure and local transparency",
+        "Animated intersection checks"
+      ]
+    },
+    {
+      "artifact": 15768024699,
+      "id": "CSE-LUMINA-P01",
+      "revision": "R1",
+      "triangles": 243096,
+      "parts": 71,
+      "score": 4,
+      "actions": [
+        "Replace wire cage with layered translucent luminous volume",
+        "Ascending light motion",
+        "Optical pedestal and surrounding illumination"
+      ]
+    },
+    {
+      "artifact": 15769128132,
+      "id": "MEC-ROTOR-001",
+      "revision": "R5",
+      "triangles": 1518080,
+      "parts": 442,
+      "score": 6,
+      "measuredDiameterMm": 3284,
+      "targetDiameterMm": 3280,
+      "actions": [
+        "Inspect R6 envelope",
+        "Expose crown relief",
+        "Distinguish fixed and moving elements",
+        "Holographic monitoring and rotational clearance"
+      ]
+    },
+    {
+      "artifact": 15770902047,
+      "id": "ARC-COLUMN-001",
+      "revision": "R7",
+      "triangles": 426588,
+      "parts": 175,
+      "score": 7.5,
+      "actions": [
+        "Preserve envelope",
+        "Carved capital and integrated inlays",
+        "Shared ceramic and mineral surface library"
+      ]
+    },
+    {
+      "artifact": 15769152590,
+      "id": "FUR-BENCH-001",
+      "revision": "R5",
+      "triangles": 30576,
+      "parts": 12,
+      "score": 4.5,
+      "actions": [
+        "Replace rectangular feet with sculpted continuous supports",
+        "Mineral veins and integrated bronze",
+        "Review silhouette before detailing"
+      ]
+    }
+  ],
+  "otherAssets": [
+    {
+      "id": "CLG-001",
+      "action": "Preserve accepted R4"
+    },
+    {
+      "id": "PIPE-ELBOW-001",
+      "action": "Inspect R5 normals and mating interfaces"
+    },
+    {
+      "id": "CTL-BUTTON-001",
+      "action": "Inspect R6 animated displacement and interference"
+    },
+    {
+      "id": "CTL-GAUGE-001",
+      "action": "Inspect R6 optics and hologram legibility"
+    },
+    {
+      "id": "PC-01",
+      "action": "R6 reference redesign based on approved photograph; mechanical crowns and optical paths; do not propagate before approval"
+    },
+    {
+      "id": "PC-02..06",
+      "action": "Separate graded models after PC-01 approval; preserve wavelengths and dimensions"
+    },
+    {
+      "id": "ARC-LAMP-001",
+      "action": "Retire"
+    }
+  ],
+  "materials": {
+    "action": "Shared master shader library, multiscale procedural and baked PBR textures up to 8K where justified",
+    "ids": [
+      "INOX-D",
+      "VITRION",
+      "CERAM-X",
+      "BRONZIUM",
+      "LITHON",
+      "ELASTRON",
+      "CUPRION",
+      "ALUMION"
+    ]
+  },
+  "acceptance": {
+    "visual": "user approval required; assistant scores subjective",
+    "geometry": "0.5 mm target for defined nominal interfaces; evaluated bounds and collision tests separately",
+    "render": "real Blender hero/front/detail plus appropriate views",
+    "limitations": "18 new images inspected via contact sheets, reports consulted; no exhaustive collision or animation validation; no assembly or engine changes"
+  },
+  "priorities": [
+    "LUMINA-C01 and P01",
+    "Bench and PHOTON-CAP PC-01",
+    "Shared material library",
+    "Rotor R6 and instruments R6 review",
+    "Column R8 and elbow interface review"
+  ]
+}
