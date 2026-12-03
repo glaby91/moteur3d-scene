@@ -127,30 +127,64 @@ def build(id,M):
   text('Dial unit','CSE / bar',(0,-.017,.027),.006,E)
   return 'Analog pressure indicator; illustrative dial only',{'diameterM':.12},[{'type':'instrument interface','position':[0,-.09,0],'direction':[0,-1,0]}]
  if id=='ARC-LAMP-001':
-  box('Mounting back',(0,0,0),(.20,.055,.82),A,.025)
-  for x in (-.085,.085):box('Bronze frame',(x,-.045,0),(.025,.055,.78),B,.009)
-  opal=material('VITRION opal warm diffuser',(.93,.80,.58),.32,0,.18)
-  p=opal.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(1,.72,.36,1);p.inputs['Emission Strength'].default_value=2.2
-  box('Opal diffuser',(0,-.056,0),(.14,.07,.69),opal,.024)
-  for z in (-.26,-.13,0,.13,.26):box('Diffuser retaining rib',(0,-.093,z),(.15,.009,.009),B,.002)
-  d=bpy.data.lights.new('Warm functional source','AREA');d.energy=12;d.shape='RECTANGLE';d.size=.12;d.size_y=.65;o=bpy.data.objects.new('Warm functional source',d);bpy.context.scene.collection.objects.link(o);o.location=(0,-.102,0);o.rotation_euler=(math.pi/2,0,0)
-  for z in (-.39,.39):box('End cap',(0,-.04,z),(.20,.12,.065),B,.012)
-  for z in (-.33,.33):
-   for x in (-.075,.075):cyl('Mounting screw',(x,-.073,z),.004,.004,S,'Y',48)
-  return 'Vertical architectural light, replaceable diffuser',{'heightM':.845,'widthM':.2},[{'type':'wall mount','position':[0,.0275,0]}]
+  # Art Deco wall lantern, 200 x 845 mm, separately manufactured chassis and optical elements.
+  opal=material('VITRION ribbed opal',(.96,.87,.72),.24,0,.32)
+  p=opal.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(1,.76,.44,1);p.inputs['Emission Strength'].default_value=1.6
+  box('Recessed mounting chassis',(0,0,0),(.164,.045,.78),A,.012)
+  for z in (-.375,.375):
+   for j in range(4):
+    box('Stepped bronze crown',(0,-.045,z+math.copysign(j*.012,z)),(.200-j*.009,.146-j*.012,.012),B,.004)
+  # Individual optical rods form a fluted luminous face with a recessed central light chamber.
+  box('Opal inner light chamber',(0,-.047,0),(.145,.055,.70),opal,.012)
+  for j in range(11):
+   x=(j-5)*.013
+   cyl('Fluted optical rod',(x,-.079+abs(x)*.19,0),.0072,.705,opal,'Z',64)
+  for x in (-.087,.087):
+   box('Sculpted bronze side spine',(x,-.044,0),(.022,.095,.744),B,.007)
+   box('Ivory ceramic inlay',(x,-.093,0),(.009,.004,.69),I,.001)
+   for z in (-.30,.30):cyl('Visible captive fastener',(x,-.099,z),.004,.003,S,'Y',64)
+  for z in (-.335,.335):
+   box('Optical retainer',(0,-.085,z),(.164,.022,.017),B,.004)
+  d=bpy.data.lights.new('Warm architectural source','AREA');d.energy=10;d.shape='RECTANGLE';d.size=.12;d.size_y=.65;o=bpy.data.objects.new('Warm architectural source',d);bpy.context.scene.collection.objects.link(o);o.location=(0,-.101,0);o.rotation_euler=(math.pi/2,0,0)
+  return 'Fluted Art Deco architectural lantern with independent optical rods and bronze chassis',{'heightM':.845,'widthM':.2},[{'type':'wall mount','position':[0,.0275,0]}]
  if id=='ARC-COLUMN-001':
-  box('Foundation plinth',(0,0,.15),(1.2,1.2,.30),L,.04);box('Stepped base',(0,0,.38),(1.04,1.04,.16),I,.04)
-  cyl('Octagonal shaft',(0,0,2.1),.52,3.28,I,'Z',8)
+  # Architectural composition: octagonal core, independent carved ceramic panels, bronze ribs,
+  # continuous sculpted capital and integrated indirect light. Decorative representation only.
+  def octring(n,z,h,r,mat):
+   return annular(n,[(.12,-h/2),(.12,h/2),(r-.018,h/2),(r,h/2-.012),(r,-h/2+.012),(r-.018,-h/2)],mat,segments=8,location=(0,0,z))
+  box('LITHON foundation plinth',(0,0,.12),(1.2,1.2,.24),L,.025)
+  for z,h,w,m in [(.275,.07,1.14,B),(.345,.07,1.08,I),(.405,.05,1.02,B),(.47,.08,.98,I)]:
+   box('Stepped base molding',(0,0,z),(w,w,h),m,.014)
+  cyl('Octagonal structural core',(0,0,2.035),.44,3.05,L,'Z',8)
+  # Eight independent facing panels with recessed central flutes, framed in metal.
   for i in range(8):
-   a=math.tau*i/8;x=.49*math.cos(a);y=.49*math.sin(a)
-   o=box('Vertical bronze flute',(x,y,2.1),(.075,.055,3.25),B,.014);o.rotation_euler.z=a
-   sweep('Sculptural capital rib',[(x,y,3.66),(.58*math.cos(a),.58*math.sin(a),3.97),(.60*math.cos(a),.60*math.sin(a),4.23)],.055,B)
-  box('Capital lower molding',(0,0,3.72),(1.10,1.10,.10),I,.025)
-  box('Capital intermediate molding',(0,0,4.28),(1.32,1.32,.08),B,.018)
-  box('Capital crown',(0,0,4.40),(1.45,1.45,.20),I,.04)
-  for z in (.32,.48,3.65):
-   box('Stepped architectural molding',(0,0,z),(1.08,1.08,.055),B,.014)
-  return 'Monumental modular column; decorative structural representation',{'heightM':4.5,'baseWidthM':1.2},[{'type':'floor','position':[0,0,0]},{'type':'ceiling','position':[0,0,4.5]}]
+   a=math.tau*i/8;rad=Vector((math.cos(a),math.sin(a),0));tan=Vector((-math.sin(a),math.cos(a),0))
+   def panel(n,r,t,z,depth,width,height,m,bevel=.008):
+    p=rad*r+tan*t+Vector((0,0,z));o=box(n,tuple(p),(depth,width,height),m,bevel);o.rotation_euler.z=a;return o
+   panel('Ceramic shaft facing',.441,0,2.04,.10,.342,2.98,I)
+   panel('Recessed central flute',.496,0,2.04,.013,.105,2.78,L,.004)
+   for t in (-.132,.132):
+    panel('Bronze longitudinal inlay',.499,t,2.04,.022,.018,2.90,B,.004)
+   for z in (.64,3.43):
+    panel('Panel end frieze',.50,0,z,.025,.31,.095,B,.006)
+    for k in range(5):
+     o=panel('Frieze ivory lozenge',.516,(k-2)*.051,z,.009,.025,.025,I,.003);o.rotation_euler= (Matrix.Rotation(a,4,'Z')@Matrix.Rotation(math.pi/4,4,'X')).to_euler()
+  for z,h,r,m in [(3.57,.10,.54,I),(3.65,.06,.57,B),(3.72,.08,.59,I),(4.23,.10,.72,I),(4.31,.06,.74,B)]:
+   octring('Continuous capital molding',z,h,r,m)
+  # Closed flared capital: profiles are modeled, not a few floating ornamental rods.
+  annular('Sculpted flared capital body',[(.20,3.73),(.20,4.24),(.67,4.24),(.64,4.15),(.58,4.04),(.54,3.94),(.51,3.84),(.50,3.73)],I,segments=256)
+  glow=material('VITRION concealed warm strip',(.95,.83,.57),.3)
+  p=glow.node_tree.nodes.get('Principled BSDF');(p.inputs.get('Emission Color') or p.inputs.get('Emission')).default_value=(1,.72,.35,1);p.inputs['Emission Strength'].default_value=1.4
+  for i in range(16):
+   a=math.tau*i/16
+   pts=[(r*math.cos(a),r*math.sin(a),z) for r,z in [(.518,3.76),(.55,3.91),(.60,4.06),(.677,4.20)]]
+   sweep('Sculpted bronze capital rib',pts,.024,B)
+   pts2=[(r*math.cos(a),r*math.sin(a),z) for r,z in [(.546,3.80),(.58,3.94),(.63,4.08)]]
+   sweep('Recessed luminous capital inlay',pts2,.006,glow)
+  box('Crown abacus lower',(0,0,4.375),(1.36,1.36,.07),I,.018)
+  box('Crown abacus bronze trim',(0,0,4.425),(1.40,1.40,.03),B,.006)
+  box('Crown final bearing plate',(0,0,4.47),(1.45,1.45,.06),I,.012)
+  return 'Soviet-inspired Art Deco column with independent ceramic facade panels, carved flared capital and integrated light',{'heightM':4.5,'baseWidthM':1.2,'crownWidthM':1.45},[{'type':'floor','position':[0,0,0]},{'type':'ceiling','position':[0,0,4.5]}]
  if id=='FUR-BENCH-001':
   box('Stone base',(0,0,.16),(2.4,.74,.32),L,.07);box('Bronze trim',(0,0,.32),(2.4,.75,.035),B,.01)
   cloth=material('CSE ELASTRON woven upholstery',(.18,.024,.018),.72);seam=material('CSE upholstery thread',(.36,.09,.055),.78)
@@ -194,7 +228,7 @@ for id in families[family]:
   ev.to_mesh_clear()
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R2','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R3' if family=='architecture' else 'R2','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
  folder=out/id;folder.mkdir(exist_ok=True);(folder/'report.json').write_text(json.dumps(report,indent=2))
  scene.render.engine='CYCLES';scene.cycles.samples=160;scene.cycles.use_denoising=False;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
  for p,power,size in [((3,-4,5),1200,4),((-4,1,3),900,3),((1,4,2),650,3)]:
