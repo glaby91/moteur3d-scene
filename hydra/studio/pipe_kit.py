@@ -20,10 +20,10 @@ def lathe(name,profile,m,n=512,location=(0,0,0)):
  for p in o.data.polygons:p.use_smooth=True
  return o
 def cylinder(name,r,h,p,m,n=96):
- bpy.ops.mesh.primitive_cylinder_add(vertices=n,radius=r,depth=h,location=p);o=bpy.context.object;o.name=name;o.data.materials.append(m);b=o.modifiers.new('Machined edges','BEVEL');b.width=min(.002,r/8,h/8);b.segments=4;o.modifiers.new('Weighted normals','WEIGHTED_NORMAL');return o
+ bpy.ops.mesh.primitive_cylinder_add(vertices=n,radius=r,depth=h,location=p);o=bpy.context.object;o.name=name;o.data.materials.append(m);b=o.modifiers.new('Machined edges','BEVEL');b.width=min(.002,r/8,h/8);b.segments=4;return o
 def flange(name,z):
  # Perforated annular flange; Boolean holes remain editable.
- o=lathe(name,[(.155,-.035),(.158,-.040),(.245,-.040),(.25,-.035),(.25,.035),(.245,.040),(.158,.040),(.155,.035)],steel,location=(0,0,z))
+ o=lathe(name,[(.145,-.035),(.148,-.040),(.245,-.040),(.25,-.035),(.25,.035),(.245,.040),(.148,.040),(.145,.035)],steel,location=(0,0,z))
  for i in range(12):
   a=math.tau*i/12;c=cylinder('Bolt hole tool',.014,.14,(.211*math.cos(a),.211*math.sin(a),z),steel,48)
   c.modifiers.clear();mod=o.modifiers.new('Drilled hole %02d'%i,'BOOLEAN');mod.operation='DIFFERENCE';mod.object=c
@@ -33,7 +33,7 @@ def tube(name,z0,z1):
  return lathe(name,[(.15,z0),(.157,z0+.001),(.157,z1-.001),(.15,z1),(.145,z1),(.145,z0)],steel)
 tube('Straight tube A',-1,-.087);tube('Straight tube B',.087,1)
 flange('Flange A',-.047);flange('Flange B',.047)
-lathe('Gasket',[(.155,-.007),(.195,-.007),(.195,.007),(.155,.007)],rubber)
+lathe('Gasket',[(.145,-.007),(.195,-.007),(.195,.007),(.145,.007)],rubber)
 for i in range(12):
  a=math.tau*i/12;x,y=.211*math.cos(a),.211*math.sin(a)
  cylinder('Stud %02d'%i,.011,.24,(x,y,0),steel,64)
@@ -44,11 +44,11 @@ for i in range(12):
 checks=[]
 for i in range(1000):
  a=math.tau*i/1000
- p=Vector((.155*math.cos(a),.155*math.sin(a),-.007))
- q=Vector((.155*math.cos(a),.155*math.sin(a),-.047+.040))
+ p=Vector((.145*math.cos(a),.145*math.sin(a),-.007))
+ q=Vector((.145*math.cos(a),.145*math.sin(a),-.047+.040))
  checks.append((p-q).length)
 assert max(checks)<1e-8
-scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=32;scene.cycles.use_denoising=True
+scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=64;scene.cycles.use_denoising=False
 scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
 def area(p,w,size):
  d=bpy.data.lights.new('Softbox','AREA');d.energy=w;d.shape='DISK';d.size=size;o=bpy.data.objects.new('Softbox',d);scene.collection.objects.link(o);o.location=p;o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()
