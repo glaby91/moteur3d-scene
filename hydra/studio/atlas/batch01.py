@@ -50,7 +50,8 @@ if target=='ARC-WALL-001':
  box('Rear mounting layer',(0,.094,2.25),(1.2,.024,4.5),'INOX-D',.002)
  for i in range(6):
   z=.375+i*.75;box('Removable ceramic facing',(0,-.106,z),(1.12,.032,.738),'CERAM-X')
-  for x in (-.48,.48):box('Bronze inlay',(x,-.128,z),(.018,.012,.70),'BRONZIUM')
+  for x in (-.48,.48):box('Bronze inlay',(x,-.128,z),(.010,.012,.70),'BRONZIUM')
+  for x in (-.33,.33):box('Shallow ceramic pilaster',(x,-.128,z),(.085,.012,.67),'CERAM-X',.004)
  for x in (-.58,.58):box('Edge fixing rail',(x,-.105,2.25),(.04,.04,4.48),'INOX-D')
  for z in (.25,4.25):
   box('Recessed mineral relief band',(0,-.119,z),(.88,.012,.16),'LITHON',.005)
@@ -126,7 +127,7 @@ elif target=='CTL-CONSOLE-001':
  box('Console plinth',(0,0,.07),(1.6,.70,.14),'INOX-D')
  for x in (-.53,.53):box('Sculpted console support',(x,0,.50),(.36,.60,.76),'CERAM-X',.04)
  box('Work surface',(0,0,.91),(1.8,.85,.12),'BRONZIUM',.025)
- o=box('Angled instrumentation deck',(0,.19,1.04),(1.65,.36,.15),'INOX-D');o.rotation_euler.x=.16
+ o=box('Angled instrumentation deck',(0,.19,1.03154),(1.65,.36,.15),'INOX-D');o.rotation_euler.x=.16
  for x in (-.54,0,.54):
   ring('Projector retainer',(x,.21,1.12),.065,.044,.035,'BRONZIUM')
   cyl('Optical lens',(x,.21,1.13),.042,.016,'VITRION')
@@ -135,6 +136,8 @@ elif target=='CTL-CONSOLE-001':
  holo=canonical_material('CSE-VITRION');p=holo.node_tree.nodes.get('Principled BSDF');p.inputs['Emission Color'].default_value=(.01,.45,.65,1);p.inputs['Emission Strength'].default_value=1.5
  for body,z,size in [('CSE / HYDRA SUPERVISION',1.68,.065),('CLG / ETAT NOMINAL',1.54,.050),('AET / SIMULATION ACTIVE',1.42,.042)]:
   o=label('HOLO',body,(0,.15,z),size);o.data.materials.clear();o.data.materials.append(holo);o['visual_only']=True
+ for j in range(17):
+  o=box('Holographic chart bar',(-.56+j*.07,.15,1.25),(.043,.002,.025+.018*(1+math.sin(j*.7))),'INOX-D',.0004);o.data.materials.clear();o.data.materials.append(holo);o['visual_only']=True
  label('Console identification','CSE / SUPERVISION',(0,-.427,.88))
  port('DATA',[0,.35,.2],[0,1,0],'CTL',None)
 elif target=='BIO-PLANTER-001':
@@ -151,15 +154,21 @@ elif target=='VENT-GRILLE-001':
  for j in range(12):
   o=box('Independent angled vane',(0,0,.055+j*.026),(.72,.085,.014),'ALUMION',.002);o.rotation_euler.x=.42
 elif target=='FUR-TABLE-001':
- box('Honed worktop',(0,0,.72),(1.6,.8,.08),'LITHON',.035)
- for x in (-.58,.58):
-  for y in (-.27,.27):box('Tapered visual leg',(x,y,.34),(.08,.08,.68),'INOX-D',.018)
- for x in (-.58,.58):box('Bronze cross brace',(x,0,.55),(.05,.58,.04),'BRONZIUM')
- # Curved apron below existing worktop, within unchanged envelope.
- for y in (-.30,.30):
-  box('Satin bronze apron',(0,y,.655),(1.30,.035,.075),'BRONZIUM',.014)
- for x in (-.58,.58):
-  for y in (-.27,.27):box('Sculpted mineral foot',(x,y,.045),(.18,.15,.09),'LITHON',.032)
+ # Sculptural twin pedestals, separate mineral worktop and inlaid bronze seam.
+ def oval_profile(name,sections,mat,N=192):
+  v=[(cx+rx*math.cos(math.tau*j/N),ry*math.sin(math.tau*j/N),z) for cx,rx,ry,z in sections for j in range(N)]
+  faces=[(k*N+j,k*N+(j+1)%N,(k+1)*N+(j+1)%N,(k+1)*N+j) for k in range(len(sections)-1) for j in range(N)]
+  faces.extend([tuple(reversed(range(N))),tuple((len(sections)-1)*N+j for j in range(N))])
+  d=bpy.data.meshes.new(name);d.from_pydata(v,[],faces);d.update();o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);d.materials.append(M[mat])
+  import bmesh
+  bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
+  for p in d.polygons:p.use_smooth=len(p.vertices)==4
+  return o
+ oval_profile('Sculpted mineral worktop',[(0,.775,.375,.68),(0,.80,.40,.705),(0,.80,.40,.745),(0,.785,.385,.76)],'LITHON')
+ oval_profile('Thin satin bronze reveal',[(0,.753,.353,.668),(0,.775,.375,.68)],'BRONZIUM')
+ for sign in (-1,1):
+  oval_profile('Independent sculpted pedestal',[(sign*(.48-.075*math.sin(math.pi*i/64)),.17+.085*(abs(2*i/64-1)**2),.17+.07*(abs(2*i/64-1)**2),.668*i/64) for i in range(65)],'LITHON')
+  oval_profile('Recessed bronze foot',[(sign*.48,.255,.24,0),(sign*.48,.255,.24,.012)],'BRONZIUM')
 else:raise ValueError(target)
 scene=bpy.context.scene;bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();parts=[];coords=[]
 for o in scene.objects:
@@ -168,7 +177,7 @@ for o in scene.objects:
  assert vs and all(math.isfinite(x) for v in vs for x in v)
  coords+=vs;parts.append({'name':o.name,'triangles':len(me.loop_triangles),'materials':[m.name for m in o.data.materials]});ev.to_mesh_clear()
 lo=Vector([min(v[i] for v in coords) for i in range(3)]);hi=Vector([max(v[i] for v in coords) for i in range(3)]);center=(lo+hi)/2;extent=max(hi-lo)
-report={**rec,'revision':'R3','status':'UNREVIEWED_VISUAL_PROTOTYPE','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','triangle inventory'],'limitations':'No verified pressure/electrical ratings, collision or port mating test; some geometry decorative and some interfaces not modeled; not STEP/CAD or production drawings.'}
+report={**rec,'revision':'R4','status':'UNREVIEWED_VISUAL_PROTOTYPE','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','triangle inventory'],'limitations':'No verified pressure/electrical ratings, collision or port mating test; some geometry decorative and some interfaces not modeled; not STEP/CAD or production drawings.'}
 (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 # Nominal vs measured dimension sheet, not a manufacturing drawing.
 dim=report['actualSizeMm'];esc=html.escape
