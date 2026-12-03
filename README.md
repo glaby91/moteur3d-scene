@@ -37,3 +37,8 @@ Dalle continue, cage ascenseur jusqu'au plafond, deux appliques verticales et de
 
 ### V17.634 — correction éclairage des appliques
 14 sources existantes ajustées, sans changement géométrique. [Rapport](docs/V17.634-lumieres.md). À utiliser avec moteur V17.026 pour l'émission générique.
+
+
+## CSE HYDRA-00-ALPHA — CSE ASSETS UHD
+
+[Atelier de fabrication et méthodologie](hydra/studio/README.md) · [Budget master](hydra/studio/master-budget.json) · [Contrats d'assemblage](hydra/studio/assembly-spec.json). Master sans plafond bloquant, optimisation uniquement à la conversion WARP. État de validation et limites documentés dans l'atelier.
