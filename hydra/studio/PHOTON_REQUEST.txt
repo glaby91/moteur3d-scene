@@ -1,0 +1,1 @@
+R1 six graded spectral modules, two real views per module, individual Blender files and envelope drawings. No scene assembly.
