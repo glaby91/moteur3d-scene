@@ -1,0 +1,110 @@
+{
+  "status": "design constraints, not certified engineering",
+  "fictionalCore": true,
+  "coordinateSystem": "Y-up metres",
+  "levels": [
+    -4,
+    -9,
+    -14,
+    -21
+  ],
+  "envelope": [
+    80,
+    22,
+    45
+  ],
+  "rules": [
+    "Every asset must have a functional purpose and a parent system.",
+    "Every fluid, power or data connection must have two compatible endpoints or an explicitly documented termination.",
+    "Separate fictional energy from conventional auxiliary systems.",
+    "No unverified ratings, certification claims or automatic artistic approval.",
+    "Dimensions and materials in structured asset records override illustrative concept boards.",
+    "Check access, maintenance envelope and assembly sequence before placement."
+  ],
+  "systems": [
+    {
+      "id": "AET",
+      "purpose": "fictional energy conversion",
+      "interfaces": [
+        "fictional energy bus",
+        "auxiliary cooling",
+        "control"
+      ]
+    },
+    {
+      "id": "CLG",
+      "purpose": "conventional closed cooling loop",
+      "route": [
+        "reservoir",
+        "pump",
+        "heat exchanger",
+        "equipment cooling jacket",
+        "return reservoir"
+      ],
+      "required": [
+        "isolation",
+        "instrumentation",
+        "expansion accommodation",
+        "service access"
+      ]
+    },
+    {
+      "id": "PWR",
+      "purpose": "auxiliary electrical distribution",
+      "route": [
+        "distribution cabinet",
+        "cable tray",
+        "local isolator",
+        "equipment"
+      ]
+    },
+    {
+      "id": "CTL",
+      "purpose": "supervision",
+      "route": [
+        "sensor",
+        "junction box",
+        "control cabinet",
+        "operator console"
+      ]
+    },
+    {
+      "id": "BIO",
+      "purpose": "plant irrigation and decorative water",
+      "route": [
+        "dedicated reservoir",
+        "filter",
+        "pump",
+        "planter or cascade",
+        "return"
+      ],
+      "separateFrom": [
+        "CLG",
+        "AET"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "hydraulic-example",
+      "flowM3h": 1800,
+      "deltaPressurePa": 1200000,
+      "hydraulicPowerW": 600000,
+      "claimedPowerW": 40000000,
+      "result": "incompatible if claimed as hydraulic output; remove unverified rating"
+    }
+  ],
+  "assetRequired": [
+    "function",
+    "systemId",
+    "dimensions",
+    "materialIds",
+    "textureSources",
+    "parts",
+    "ports",
+    "maintenanceEnvelope",
+    "designRationale",
+    "alternatives",
+    "validationEvidence"
+  ]
+}
