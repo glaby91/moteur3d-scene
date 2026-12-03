@@ -42,7 +42,15 @@ for i,(x,y,z,r,h) in enumerate(layout):
  v=[(r*(1+rng.uniform(-.23,.23))*math.cos(math.tau*j/N),r*.73*(1+rng.uniform(-.13,.13))*math.sin(math.tau*j/N),h*rng.uniform(-.32,.32)) for j in range(N)]
  v += [(r*[.16,-.25,.33,-.18][i],-r*.10,h),(-r*.12,r*.10,-h*[1,.83,1.1,.94][i])]
  faces=[(N,j,(j+1)%N) for j in range(N)]+[(N+1,(j+1)%N,j) for j in range(N)]
- o=mesh('Irregular transparent faceted crystal',v,faces,glass);o.parent=root
+ # Subdivide selected facets into asymmetric shallow fractured planes.
+ sv=list(v);sf2=[]
+ for j,face in enumerate(faces):
+  a,b,c=[Vector(v[k]) for k in face]
+  if j%3==i%3:sf2.append(face);continue
+  p=(a+b+c)/3;normal=(b-a).cross(c-a).normalized()
+  p+=normal*(.012*r*math.sin(j*2.7+i))
+  idx=len(sv);sv.append(tuple(p));sf2.extend([(face[0],face[1],idx),(face[1],face[2],idx),(face[2],face[0],idx)])
+ o=mesh('Asymmetric fractured crystal shell',sv,sf2,glass);o.parent=root
  edges=set()
  for face in faces:
   for a,b in zip(face,face[1:]+face[:1]):edges.add(tuple(sorted((a,b))))
@@ -69,8 +77,10 @@ for i,(x,y,z,r,h) in enumerate(layout):
     z=base+t*(K+1)+k;sf.append((z,z+1,z+K+2,z+K+1))
   paths.append([sheets[base+t*(K+1)] for t in range(N+1)])
   paths.append([sheets[base+t*(K+1)+K] for t in range(N+1)])
- line('Curved luminous fracture boundaries',paths,.00075,cyan,root)
- veil=material('Organic luminous fracture membrane '+str(i),(.005,.36,.48),.40,0,1.3)
+ local_cyan=cyan.copy();local_cyan.name='Balanced crystal emission '+str(i)
+ local_cyan.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=[3.4,2.7,3.0,1.4][i]
+ line('Curved luminous fracture boundaries',paths,.0009,local_cyan,root)
+ veil=material('Organic luminous fracture membrane '+str(i),(.005,.42,.55),.40,0,[2.8,2.2,2.5,1.0][i])
  n=veil.node_tree.nodes;l=veil.node_tree.links;p=n.get('Principled BSDF');tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader')
  tc=n.new('ShaderNodeTexCoord');noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=7;noise.inputs['Detail'].default_value=5;l.new(tc.outputs['Generated'],noise.inputs['Vector'])
  ramp=n.new('ShaderNodeMapRange');ramp.inputs['To Min'].default_value=.55;ramp.inputs['To Max'].default_value=.97;l.new(noise.outputs['Fac'],ramp.inputs['Value']);l.new(ramp.outputs[0],mx.inputs[0]);l.new(p.outputs[0],mx.inputs[1]);l.new(tr.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n.get('Material Output').inputs[0])
@@ -82,7 +92,7 @@ dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update();parts=[
 for o in scene.objects:
  if o.type not in ('MESH','CURVE'):continue
  ev=o.evaluated_get(dg);m=ev.to_mesh();m.calc_loop_triangles();assert len(m.vertices)>0 and all(math.isfinite(c) for v in m.vertices for c in v.co);parts.append({'name':o.name,'triangles':len(m.loop_triangles)});ev.to_mesh_clear()
-(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-C01','revision':'R3','status':'UNREVIEWED','crystals':4,'layoutM':layout,'pedestalM':[1.3,.85,.144],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
+(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-C01','revision':'R4','status':'UNREVIEWED','crystals':4,'layoutM':layout,'pedestalM':[1.3,.85,.144],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
 ground=material('Studio dark floor',(.075,.085,.09),.28)
 box('Studio ground',(0,0,-.045),(12,12,.08),ground)
 def area(name,p,t,power,size,color):
