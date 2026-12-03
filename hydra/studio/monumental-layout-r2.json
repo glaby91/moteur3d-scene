@@ -1,0 +1,69 @@
+{
+  "revision": 2,
+  "status": "approved composition direction; layout geometry not yet assembled",
+  "project": "CSE HYDRA-00-ALPHA",
+  "identity": "Monumentalisme photonique CSE",
+  "units": "m",
+  "axis": "Y-up",
+  "baselineEnvelope": [
+    80,
+    22,
+    45
+  ],
+  "proposedEnvelope": [
+    120,
+    33,
+    67.5
+  ],
+  "baselineLevels": [
+    -4,
+    -9,
+    -14,
+    -21
+  ],
+  "proposedLevels": [
+    -6,
+    -13.5,
+    -21,
+    -31.5
+  ],
+  "roomLinearScale": 1.5,
+  "roomAreaScale": 2.25,
+  "roomVolumeScale": 3.375,
+  "assetPolicy": {
+    "existingReferences": "preserve every existing asset and revision",
+    "instanceScale": [
+      1,
+      1,
+      1
+    ],
+    "interfaces": "preserve nominal bores, fittings and human ergonomics; extend networks with repeated compatible modules",
+    "architecture": "use repeated bays, compatible extensions or separate new variants; do not stretch existing assets",
+    "clearanceMultiplier": [
+      1.5,
+      1.8
+    ]
+  },
+  "lighting": {
+    "priority": "architecture and material readability; light expresses function",
+    "contributionTargets": {
+      "indirect": 0.65,
+      "functional": 0.25,
+      "photonic": 0.1
+    },
+    "decorativeStripReductionTarget": 0.7,
+    "bronzePresenceReductionTarget": 0.4,
+    "cyanOutsideCoreReductionTarget": 0.3,
+    "values": "indicative artistic targets; not measured or engine limits",
+    "emissiveSurfaces": "separate emissive appearance from explicit lights; backend-specific optimization later"
+  },
+  "layoutRules": [
+    "Preserve human-scale doors, seats, controls and furniture.",
+    "Widen corridors and maintenance space before adding objects.",
+    "Use negative space between machine clusters and around major landmarks.",
+    "Maintain vegetation and open sight lines across levels.",
+    "Use compatible architectural modules to reach new floor heights; new variants only if necessary.",
+    "Do not assemble final scene before artistic acceptance."
+  ],
+  "limits": "Envelope is a provisional planning assumption derived by scaling old overall envelope uniformly; actual room schedule, structural design, routing, lighting and collisions remain to be verified. No changes to WARP."
+}
