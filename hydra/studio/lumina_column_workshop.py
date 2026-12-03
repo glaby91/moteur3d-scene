@@ -45,19 +45,24 @@ for idx,(radius,density,emission) in enumerate([(.095,.12,.55),(.062,.20,.85),(.
  tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=5;tex.inputs['Detail'].default_value=3
  tc=n.new('ShaderNodeTexCoord');mapping=n.new('ShaderNodeMapping');l.new(tc.outputs['Generated'],mapping.inputs['Vector']);l.new(mapping.outputs[0],tex.inputs['Vector'])
  mapping.inputs['Location'].default_value[2]=0;mapping.inputs['Location'].keyframe_insert(data_path='default_value',index=2,frame=1);mapping.inputs['Location'].default_value[2]=-1.5;mapping.inputs['Location'].keyframe_insert(data_path='default_value',index=2,frame=241)
- mult=n.new('ShaderNodeMath');mult.operation='MULTIPLY';mult.inputs[1].default_value=emission;l.new(tex.outputs['Fac'],mult.inputs[0]);l.new(mult.outputs[0],vol.inputs['Emission Strength']);l.new(vol.outputs['Volume'],outnode.inputs['Volume'])
+ sep=n.new('ShaderNodeSeparateXYZ');l.new(tc.outputs['Generated'],sep.inputs[0])
+ fade=n.new('ShaderNodeMath');fade.operation='MULTIPLY';fade.inputs[1].default_value=math.pi;l.new(sep.outputs['Z'],fade.inputs[0])
+ sin=n.new('ShaderNodeMath');sin.operation='SINE';l.new(fade.outputs[0],sin.inputs[0])
+ mult=n.new('ShaderNodeMath');mult.operation='MULTIPLY';mult.inputs[1].default_value=emission;l.new(tex.outputs['Fac'],mult.inputs[0])
+ envelope=n.new('ShaderNodeMath');envelope.operation='MULTIPLY';l.new(mult.outputs[0],envelope.inputs[0]);l.new(sin.outputs[0],envelope.inputs[1]);l.new(envelope.outputs[0],vol.inputs['Emission Strength'])
+ den=n.new('ShaderNodeMath');den.operation='MULTIPLY';den.inputs[1].default_value=density;l.new(sin.outputs[0],den.inputs[0]);l.new(den.outputs[0],vol.inputs['Density']);l.new(vol.outputs['Volume'],outnode.inputs['Volume'])
  v=[];faces=[];N=96;K=96
  for j in range(K+1):
-  t=j/K;r=radius*(.68+.32*abs(math.cos(math.pi*t)))
+  t=j/K;r=radius*(.15+.85*math.sin(math.pi*t)**.45)*(1+.12*math.sin(t*math.tau*2+idx))
   for k in range(N):
    a=math.tau*k/N;v.append((r*math.cos(a),r*math.sin(a),.11+2.20*t))
  for j in range(K):
   for k in range(N):faces.append((j*N+k,j*N+(k+1)%N,(j+1)*N+(k+1)%N,(j+1)*N+k))
  faces.extend([tuple(reversed(range(N))),tuple(K*N+k for k in range(N))]);mesh('Closed photon volume',v,faces,m)
-for i in range(8):
+for i in range(3):
  phase=math.tau*i/8;pts=[]
  for j in range(241):
-  t=j/240;r=.023+.018*abs(math.cos(math.pi*t));a=phase+t*math.tau*.85;pts.append((r*math.cos(a),r*math.sin(a),.11+2.20*t))
+  t=.08+.84*j/240;r=.016+.017*math.sin(math.pi*t);a=phase+t*math.tau*.5+.15*math.sin(t*math.tau*3+i);pts.append((r*math.cos(a),r*math.sin(a),.11+2.20*t))
  line('Fine ascending optical stream',[pts],.00065,cyan)
 layout=[]
 scene=bpy.context.scene;scene.frame_set(1);scene.frame_end=241
@@ -66,7 +71,7 @@ dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update();parts=[
 for o in scene.objects:
  if o.type not in ('MESH','CURVE'):continue
  ev=o.evaluated_get(dg);m=ev.to_mesh();m.calc_loop_triangles();assert len(m.vertices)>0 and all(math.isfinite(c) for v in m.vertices for c in v.co);parts.append({'name':o.name,'triangles':len(m.loop_triangles)});ev.to_mesh_clear()
-(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-P01','revision':'R2','status':'UNREVIEWED','streams':8,'volumeLayers':3,'heightM':2.312,'pedestalM':[.32,.32,.102],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
+(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-P01','revision':'R3','status':'UNREVIEWED','streams':3,'volumeLayers':3,'heightM':2.312,'pedestalM':[.32,.32,.102],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
 ground=material('Studio dark floor',(.075,.085,.09),.28)
 box('Studio ground',(0,0,-.045),(12,12,.08),ground)
 def area(name,p,t,power,size,color):
