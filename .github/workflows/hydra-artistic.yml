@@ -1,0 +1,25 @@
+name: HYDRA artistic refinement
+on:
+  push:
+    branches: [feature/hydra-01-master]
+    paths: [hydra/studio/ARTISTIC_REQUEST.txt]
+  workflow_dispatch:
+jobs:
+  asset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [furniture, architecture, machines]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y blender
+      - run: python3 -m py_compile hydra/studio/asset_workshop.py
+      - run: blender --background --python-exit-code 1 --python hydra/studio/asset_workshop.py -- "$PWD/artistic-output" ${{ matrix.family }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artistic-${{ matrix.family }}
+          path: artistic-output/
+          if-no-files-found: error
