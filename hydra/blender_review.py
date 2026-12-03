@@ -44,7 +44,7 @@ for y in (-4,-9,-14):
         a=math.tau*i/8;light('balcony',(12*math.cos(a),y+.3,12*math.sin(a)),350,(1,.84,.62),.2)
 scene=bpy.context.scene
 scene.render.engine='CYCLES';scene.cycles.samples=24;scene.cycles.use_denoising=True
-scene.render.resolution_x=1280;scene.render.resolution_y=720;scene.render.resolution_percentage=100
+scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
 scene.world.color=(.03,.03,.03)
 d=bpy.data.cameras.new('Review');cam=bpy.data.objects.new('Review',d);bpy.context.collection.objects.link(cam);scene.camera=cam;d.lens=25
 views=[('arrival',(0,-2.3,-12),(0,-9,0)),('observatory',(12,-7.3,0),(0,-12,0)),('lower',(0,-19.3,-9),(0,-12,0))]
