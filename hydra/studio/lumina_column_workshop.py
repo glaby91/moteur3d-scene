@@ -26,8 +26,8 @@ def line(name,paths,r,m,parent=None):
  o=bpy.data.objects.new(name,c);bpy.context.collection.objects.link(o);c.materials.append(m);o.parent=parent;return o
 black=material('INOX-D black satin',(.014,.019,.024),.34,.75)
 top=material('Black polished VITRION',(.008,.015,.019),.16,.45)
-cyan=material('Cyan luminous filament',(.015,.68,1),.23,0,5)
-edge=material('Cyan crystal edge',(.025,.8,1),.22,0,3.8)
+cyan=material('Cyan luminous filament',(.008,.48,.75),.23,0,2.1)
+edge=material('Cyan crystal edge',(.015,.65,.90),.22,0,2.4)
 glass=material('VITRION cyan optical shell',(.06,.68,.85),.08)
 n=glass.node_tree.nodes;l=glass.node_tree.links;p=n.get('Principled BSDF');(p.inputs.get('Transmission Weight') or p.inputs.get('Transmission')).default_value=.82
 tr=n.new('ShaderNodeBsdfTransparent');mix=n.new('ShaderNodeMixShader');mix.inputs[0].default_value=.62;l.new(p.outputs[0],mix.inputs[1]);l.new(tr.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],n.get('Material Output').inputs[0])
@@ -38,28 +38,27 @@ def ring(name,r,z,t,m):
  pts=[(r*math.cos(math.tau*j/256),r*math.sin(math.tau*j/256),z) for j in range(257)]
  return line(name,[pts],t,m)
 for r in (.055,.105,.138):ring('Concentric optical aperture',r,.105,.002,edge)
-# A narrow waist and flared luminous extremities; separate filament objects.
-for i in range(24):
- phase=math.tau*i/24
- pts=[]
+# Layered soft emissive volume: no visible cage or horizontal guide rings.
+for idx,(radius,density,emission) in enumerate([(.095,.12,.55),(.062,.20,.85),(.027,.32,1.5)]):
+ m=bpy.data.materials.new('Photon volume layer '+str(idx));m.use_nodes=True;n=m.node_tree.nodes;l=m.node_tree.links;n.clear()
+ outnode=n.new('ShaderNodeOutputMaterial');vol=n.new('ShaderNodeVolumePrincipled');vol.inputs['Color'].default_value=(.02,.52,.78,1);vol.inputs['Density'].default_value=density;vol.inputs['Emission Color'].default_value=(.015,.42,.75,1)
+ tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=5;tex.inputs['Detail'].default_value=3
+ tc=n.new('ShaderNodeTexCoord');mapping=n.new('ShaderNodeMapping');l.new(tc.outputs['Generated'],mapping.inputs['Vector']);l.new(mapping.outputs[0],tex.inputs['Vector'])
+ mapping.inputs['Location'].default_value[2]=0;mapping.inputs['Location'].keyframe_insert(data_path='default_value',index=2,frame=1);mapping.inputs['Location'].default_value[2]=-1.5;mapping.inputs['Location'].keyframe_insert(data_path='default_value',index=2,frame=241)
+ mult=n.new('ShaderNodeMath');mult.operation='MULTIPLY';mult.inputs[1].default_value=emission;l.new(tex.outputs['Fac'],mult.inputs[0]);l.new(mult.outputs[0],vol.inputs['Emission Strength']);l.new(vol.outputs['Volume'],outnode.inputs['Volume'])
+ v=[];faces=[];N=96;K=96
+ for j in range(K+1):
+  t=j/K;r=radius*(.68+.32*abs(math.cos(math.pi*t)))
+  for k in range(N):
+   a=math.tau*k/N;v.append((r*math.cos(a),r*math.sin(a),.11+2.20*t))
+ for j in range(K):
+  for k in range(N):faces.append((j*N+k,j*N+(k+1)%N,(j+1)*N+(k+1)%N,(j+1)*N+k))
+ faces.extend([tuple(reversed(range(N))),tuple(K*N+k for k in range(N))]);mesh('Closed photon volume',v,faces,m)
+for i in range(8):
+ phase=math.tau*i/8;pts=[]
  for j in range(241):
-  t=j/240;z=.11+2.20*t
-  r=.034+.058*abs(math.cos(math.pi*t))**1.7+.006*math.sin(t*math.tau*3+phase)
-  a=phase+t*math.tau*(.65 if i%2 else -.65)
-  pts.append((r*math.cos(a),r*math.sin(a),z))
- line('Independent luminous photonic stream', [pts],.00095 if i%3 else .0016,cyan)
-for i in range(7):
- z=.17+i*.345;r=.07+.039*abs(math.cos(math.pi*i/6))
- ring('Floating spectral guide',r,z,.0014,edge)
-for i in range(32):
- a=math.tau*i/32
- pts=[]
- for j in range(31):
-  t=j/30;r=.13*(1-t)+.043*t;z=.11+.22*t
-  pts.append((r*math.cos(a+.4*t),r*math.sin(a+.4*t),z))
- line('Optical launch filament',[pts],.0007,edge)
-# Upper floating optical crown is visual-only, not a physical levitation claim.
-for r in (.045,.092,.125):ring('Floating upper optical crown',r,2.31,.0018,edge)
+  t=j/240;r=.023+.018*abs(math.cos(math.pi*t));a=phase+t*math.tau*.85;pts.append((r*math.cos(a),r*math.sin(a),.11+2.20*t))
+ line('Fine ascending optical stream',[pts],.00065,cyan)
 layout=[]
 scene=bpy.context.scene;scene.frame_set(1);scene.frame_end=241
 # Genuine evaluated mesh inventory, excluding studio.
@@ -67,14 +66,14 @@ dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update();parts=[
 for o in scene.objects:
  if o.type not in ('MESH','CURVE'):continue
  ev=o.evaluated_get(dg);m=ev.to_mesh();m.calc_loop_triangles();assert len(m.vertices)>0 and all(math.isfinite(c) for v in m.vertices for c in v.co);parts.append({'name':o.name,'triangles':len(m.loop_triangles)});ev.to_mesh_clear()
-(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-P01','revision':'R1','status':'UNREVIEWED','streams':24,'heightM':2.312,'pedestalM':[.32,.32,.102],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
+(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-P01','revision':'R2','status':'UNREVIEWED','streams':8,'volumeLayers':3,'heightM':2.312,'pedestalM':[.32,.32,.102],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
 ground=material('Studio dark floor',(.075,.085,.09),.28)
 box('Studio ground',(0,0,-.045),(12,12,.08),ground)
 def area(name,p,t,power,size,color):
  d=bpy.data.lights.new(name,'AREA');d.energy=power;d.size=size;d.color=color;o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.location=p;o.rotation_euler=(Vector(t)-o.location).to_track_quat('-Z','Y').to_euler()
 area('Soft key',(2,-3,4),(0,0,1),220,3,(.72,.87,1));area('Cyan reflected light',(0,0,.22),(0,0,1.3),35,.4,(.04,.7,1))
 scene.world.color=(.025,.025,.025)
-scene.render.engine='CYCLES';scene.cycles.samples=256;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.cycles.use_denoising=False
+scene.render.engine='CYCLES';scene.cycles.samples=384;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.cycles.use_denoising=False
 scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
 scene.use_nodes=True;n=scene.node_tree.nodes;l=scene.node_tree.links;n.clear();rl=n.new('CompositorNodeRLayers');g=n.new('CompositorNodeGlare');g.glare_type='FOG_GLOW';g.quality='HIGH';g.threshold=1.5;g.size=7;c=n.new('CompositorNodeComposite');l.new(rl.outputs['Image'],g.inputs['Image']);l.new(g.outputs['Image'],c.inputs['Image'])
 d=bpy.data.cameras.new('Review camera');cam=bpy.data.objects.new('Review camera',d);bpy.context.collection.objects.link(cam);scene.camera=cam;d.type='ORTHO'
