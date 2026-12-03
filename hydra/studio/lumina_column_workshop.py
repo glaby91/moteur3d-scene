@@ -39,7 +39,7 @@ def ring(name,r,z,t,m):
  return line(name,[pts],t,m)
 for r in (.055,.105,.138):ring('Concentric optical aperture',r,.105,.002,edge)
 # Layered soft emissive volume: no visible cage or horizontal guide rings.
-for idx,(radius,density,emission) in enumerate([(.095,.12,.55),(.062,.20,.85),(.027,.32,1.5)]):
+for idx,(radius,density,emission) in enumerate([(.135,.24,1.25),(.092,.34,1.8),(.040,.45,2.4)]):
  m=bpy.data.materials.new('Photon volume layer '+str(idx));m.use_nodes=True;n=m.node_tree.nodes;l=m.node_tree.links;n.clear()
  outnode=n.new('ShaderNodeOutputMaterial');vol=n.new('ShaderNodeVolumePrincipled');vol.inputs['Color'].default_value=(.02,.52,.78,1);vol.inputs['Density'].default_value=density;vol.inputs['Emission Color'].default_value=(.015,.42,.75,1)
  tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=5;tex.inputs['Detail'].default_value=3
@@ -53,17 +53,17 @@ for idx,(radius,density,emission) in enumerate([(.095,.12,.55),(.062,.20,.85),(.
  den=n.new('ShaderNodeMath');den.operation='MULTIPLY';den.inputs[1].default_value=density;l.new(sin.outputs[0],den.inputs[0]);l.new(den.outputs[0],vol.inputs['Density']);l.new(vol.outputs['Volume'],outnode.inputs['Volume'])
  v=[];faces=[];N=96;K=96
  for j in range(K+1):
-  t=j/K;r=radius*(.15+.85*math.sin(math.pi*t)**.45)*(1+.12*math.sin(t*math.tau*2+idx))
+  t=j/K;r=radius*(.35+.65*math.sin(math.pi*t)**.45)*(1+.12*math.sin(t*math.tau*2+idx))
   for k in range(N):
    a=math.tau*k/N;v.append((r*math.cos(a),r*math.sin(a),.11+2.20*t))
  for j in range(K):
   for k in range(N):faces.append((j*N+k,j*N+(k+1)%N,(j+1)*N+(k+1)%N,(j+1)*N+k))
  faces.extend([tuple(reversed(range(N))),tuple(K*N+k for k in range(N))]);mesh('Closed photon volume',v,faces,m)
-for i in range(3):
- phase=math.tau*i/8;pts=[]
+for i in range(5):
+ phase=math.tau*i/5;pts=[]
  for j in range(241):
-  t=.08+.84*j/240;r=.016+.017*math.sin(math.pi*t);a=phase+t*math.tau*.5+.15*math.sin(t*math.tau*3+i);pts.append((r*math.cos(a),r*math.sin(a),.11+2.20*t))
- line('Fine ascending optical stream',[pts],.00065,cyan)
+  t=.005+.96*j/240;r=.028+.043*math.sin(math.pi*t);a=phase+t*math.tau*.5+.15*math.sin(t*math.tau*3+i);pts.append((r*math.cos(a),r*math.sin(a),.11+2.20*t))
+ line('Fine ascending optical stream',[pts],.0009,cyan)
 layout=[]
 scene=bpy.context.scene;scene.frame_set(1);scene.frame_end=241
 # Genuine evaluated mesh inventory, excluding studio.
@@ -71,7 +71,7 @@ dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update();parts=[
 for o in scene.objects:
  if o.type not in ('MESH','CURVE'):continue
  ev=o.evaluated_get(dg);m=ev.to_mesh();m.calc_loop_triangles();assert len(m.vertices)>0 and all(math.isfinite(c) for v in m.vertices for c in v.co);parts.append({'name':o.name,'triangles':len(m.loop_triangles)});ev.to_mesh_clear()
-(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-P01','revision':'R3','status':'UNREVIEWED','streams':3,'volumeLayers':3,'heightM':2.312,'pedestalM':[.32,.32,.102],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
+(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-P01','revision':'R4','status':'UNREVIEWED','streams':5,'volumeLayers':3,'heightM':2.312,'pedestalM':[.32,.32,.102],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
 ground=material('Studio dark floor',(.075,.085,.09),.28)
 box('Studio ground',(0,0,-.045),(12,12,.08),ground)
 def area(name,p,t,power,size,color):
