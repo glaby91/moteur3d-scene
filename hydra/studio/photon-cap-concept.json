@@ -1,6 +1,6 @@
 {
   "id": "CSE-PHOTON-CAP",
-  "status": "fictional concept, not manufactured or physically validated",
+  "status": "concept revision 2; geometry and drawings not yet manufactured",
   "purpose": "Buffer temporary surplus electrical energy and return it to the fictional grid on demand",
   "states": [
     "charging",
@@ -10,7 +10,7 @@
   ],
   "energyAccounting": "Abstract stored energy increases with charging input minus losses, decreases with delivered output and losses; no perpetual optical storage or real high-power optical construction specification.",
   "visual": {
-    "form": "Tall transparent annular optical chambers on sculpted mineral pedestals, separate bronze ribs and concentric mirror-like segments, visible discrete spectral lines, controlled luminous intensity proportional to simulated charge",
+    "form": "Graduated cylindrical capacitor-like modules, maximum 2 m high and 1 m diameter, polished end caps, transparent VITRION chambers, visible angular artistic beam rebounds and central resonance glow",
     "materials": [
       "CSE-VITRION",
       "CSE-INOX-D",
@@ -18,7 +18,8 @@
       "CSE-CERAM-X",
       "CSE-LITHON"
     ],
-    "style": "Monumental luminous Soviet-inspired architectural equipment, open visual proportions, no invented logo"
+    "style": "Monumental luminous Soviet-inspired architectural equipment, open visual proportions, no invented logo",
+    "animation": "Abstract charge state controls brightness, distinct visual response speeds per module; no actual optical storage performance claims"
   },
   "components": [
     "stationary pedestal",
@@ -35,5 +36,45 @@
     "auxiliary cooling",
     "control and monitoring"
   ],
-  "validation": "Individual UHD geometry, real Blender renders, dimensioned visual design documentation and user acceptance before scene assembly; no actual optical storage performance claims."
+  "validation": "Individual UHD geometry, real Blender renders, dimensioned visual design documentation and user acceptance before scene assembly; no actual optical storage performance claims.",
+  "revision": 2,
+  "topology": "Parallel fictional energy bus with independently controlled modules; graded storage and response classes, no physical optical engineering specification",
+  "modules": [
+    {
+      "id": "PC-01",
+      "heightMm": 2000,
+      "diameterMm": 1000,
+      "role": "bulk storage"
+    },
+    {
+      "id": "PC-02",
+      "heightMm": 1600,
+      "diameterMm": 800,
+      "role": "energy damping"
+    },
+    {
+      "id": "PC-03",
+      "heightMm": 1250,
+      "diameterMm": 650,
+      "role": "intermediate regulation"
+    },
+    {
+      "id": "PC-04",
+      "heightMm": 950,
+      "diameterMm": 500,
+      "role": "fast compensation"
+    },
+    {
+      "id": "PC-05",
+      "heightMm": 700,
+      "diameterMm": 400,
+      "role": "fluctuation filtering"
+    },
+    {
+      "id": "PC-06",
+      "heightMm": 500,
+      "diameterMm": 300,
+      "role": "fastest simulated correction"
+    }
+  ]
 }
