@@ -1,7 +1,7 @@
 name: Publish principal V17 optical scene
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/v17.639-zlight002', 'feature/v17.640-hill-refine-001', 'feature/v17.641-underpass-lighting-001', 'feature/v17.642-entry-elevator-light-fixtures-001', 'feature/v17.643-interior-color-zones-001', 'feature/v17.644-entry-cornice-floor-grid-001']
     paths:
       - 'payload/**'
       - 'assets/**'
@@ -40,13 +40,9 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
           if gh release view "$tag" --json tagName,isPrerelease,isDraft,assets > release.json; then
-            # V17.631 was already validated and published. Never overwrite its files.
-            if [ "$tag" != 'scene-reflect-V17.631' ]; then
-              echo 'Release already exists; increment the scene revision before publishing changes.' >&2
-              exit 1
-            fi
-            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > release-api.json
-            python - <<'PY'
+            if [ "$tag" = 'scene-reflect-V17.631' ]; then
+              gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > release-api.json
+              python - <<'PY'
           import json
           r=json.load(open('release-api.json'))
           a={x['name']: x['digest'] for x in r['assets']}
@@ -54,8 +50,27 @@ jobs:
           assert a['V17-scene.zip']=='sha256:b44972105f1af661586e9602899529de9d4fc4e1edd994099b28b6b174f3e45d'
           assert a['SCENE_VERSION.json']=='sha256:ecbeb3f2fe66b22aa8badf3352cedbe2871827751b1c09a5be4a52c6e5b148b7'
           PY
-            git merge-base --is-ancestor db26889c6c3aa4abf8a380fefac0d338fdad83ce HEAD
-            gh release edit "$tag" --prerelease=false --latest --title 'V17.631 — scène principale CSE WARP'
+              git merge-base --is-ancestor db26889c6c3aa4abf8a380fefac0d338fdad83ce HEAD
+              gh release edit "$tag" --prerelease=false --latest --title 'V17.631 — scène principale CSE WARP'
+            elif [ "$tag" = 'scene-reflect-V17.644' ]; then
+              gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > release-api.json
+              python - <<'PY'
+          import json
+          r=json.load(open('release-api.json'))
+          assert r['tag_name']=='scene-reflect-V17.644' and not r['draft'] and not r['prerelease']
+          a={x['name']: x for x in r['assets']}
+          assert a['V17-scene.zip']['size'] > 0
+          assert a['SCENE_VERSION.json']['size'] > 0
+          PY
+              tag_commit=$(git rev-list -n 1 "$tag")
+              git merge-base --is-ancestor "$tag_commit" HEAD
+              if [ "$GITHUB_REF_NAME" = 'main' ]; then
+                gh release edit "$tag" --prerelease=false --latest --title 'V17.644 — scène principale CSE WARP'
+              fi
+            else
+              echo 'Release already exists; increment the scene revision before publishing changes.' >&2
+              exit 1
+            fi
             echo 'exists=true' >> "$GITHUB_OUTPUT"
           else
             echo 'exists=false' >> "$GITHUB_OUTPUT"
@@ -139,8 +154,10 @@ jobs:
           name: ${{ needs.inspect.outputs.revision }} — scène principale CSE WARP
           target_commitish: ${{ github.sha }}
           prerelease: false
-          make_latest: true
+          make_latest: ${{ github.ref_name == 'main' }}
           files: |
             dist-reflect/V17-scene.zip
             dist-reflect/SCENE_VERSION.json
           fail_on_unmatched_files: true
+
+
