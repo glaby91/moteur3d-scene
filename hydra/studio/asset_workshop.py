@@ -290,13 +290,28 @@ def build(id,M):
    return o
   oval_shell('Honed monolithic seat',[(1.12,.31,.36),(1.17,.35,.365),(1.195,.375,.385),(1.20,.38,.42),(1.19,.37,.45),(1.16,.34,.47),(1.12,.31,.475)],stone)
   oval_shell('Bronze underside reveal',[(1.07,.29,.342),(1.12,.31,.35),(1.12,.31,.36),(1.07,.29,.36)],B)
-  for x in (-.72,.72):
-   o=box('Sculpted mineral pier',(x,0,.183),(.32,.54,.326),L,.065)
-   box('Bronze footing',(x,0,.020),(.38,.60,.04),B,.012)
-   box('Load spreader',(x,0,.337),(.38,.54,.025),S,.006)
-   for y in (-.205,.205):
-    cyl('Recessed floor anchor',(x,y,.042),.012,.006,S,'Z',64)
-  return 'New backless carved oval mineral public bench; independent sculptural piers and bronze reveals',{'widthM':2.4,'depthM':.76,'seatHeightM':.475},[{'type':'floor','position':[-.72,0,0]},{'type':'floor','position':[.72,0,0]}]
+  # Sculpted load-bearing visual supports, broad at the seat and curved inward at the waist.
+  for sign in (-1,1):
+   v=[];faces=[];N=192;K=96
+   for j in range(K+1):
+    t=j/K;z=.018+.326*t
+    cx=sign*(.79-.19*math.sin(math.pi*t)+.06*t)
+    rx=.18+.16*t*t;ry=.25+.055*t
+    for k in range(N):
+     angle=math.tau*k/N;v.append((cx+rx*math.cos(angle),ry*math.sin(angle),z))
+   for j in range(K):
+    for k in range(N):faces.append((j*N+k,j*N+(k+1)%N,(j+1)*N+(k+1)%N,(j+1)*N+k))
+   faces.extend([tuple(reversed(range(N))),tuple(K*N+k for k in range(N))])
+   d=bpy.data.meshes.new('Sculpted curved pier');d.from_pydata(v,[],faces);d.update();o=bpy.data.objects.new('Independent sculpted mineral support',d);bpy.context.collection.objects.link(o);d.materials.append(stone)
+   import bmesh
+   bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
+   for q in d.polygons:q.use_smooth=len(q.vertices)==4
+   foot=oval_shell('Integrated bronze footing',[(.18,.25,0),(.19,.26,.006),(.18,.25,.018)],B);foot.location.x=sign*.79
+  # Fine mineral veins, distinct from broad colour variation.
+  wave=n.new('ShaderNodeTexWave');wave.wave_type='BANDS';wave.bands_direction='DIAGONAL';wave.inputs['Scale'].default_value=3.5;wave.inputs['Distortion'].default_value=7;wave.inputs['Detail'].default_value=5;l.new(tc.outputs['Object'],wave.inputs['Vector'])
+  vr=n.new('ShaderNodeValToRGB');vr.color_ramp.elements[0].position=.86;vr.color_ramp.elements[0].color=(0,0,0,1);vr.color_ramp.elements[1].position=.98;vr.color_ramp.elements[1].color=(1,1,1,1);l.new(wave.outputs['Color'],vr.inputs[0])
+  mix=n.new('ShaderNodeMixRGB');mix.blend_type='MIX';mix.inputs[2].default_value=(.32,.42,.33,1);l.new(vr.outputs[0],mix.inputs[0]);l.new(ramp.outputs[0],mix.inputs[1]);l.new(mix.outputs[0],p.inputs['Base Color'])
+  return 'Backless carved oval mineral bench; curved sculptural piers and integrated bronze footings',{'widthM':2.4,'depthM':.76,'seatHeightM':.475},[{'type':'floor','position':[-.72,0,0]},{'type':'floor','position':[.72,0,0]}]
  if id=='MEC-ROTOR-001':
   # Entirely fictional optical/mechanical display. No isotope or nuclear engineering model.
   # Open central aperture, separate stationary architecture and slowly animated annular mass.
@@ -363,7 +378,7 @@ for id in families[family]:
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
  if id=='CTL-GAUGE-001':center.z=.09;extent=.31
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R7' if family=='architecture' else 'R6' if family in ('machines','instruments') else 'R5','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':'R7' if family=='architecture' else 'R6' if family in ('machines','instruments','furniture') else 'R5','axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
  if id=='CTL-BUTTON-001':
   root=bpy.data.objects.get('Button moving group');scene.frame_set(1);a=root.location.z;scene.frame_set(25);b=root.location.z;scene.frame_set(1);report['animatedTravelM']=abs(b-a);assert abs(report['animatedTravelM']-.0035)<1e-7
   report['travelLimitations']='Verified transform displacement only; no spring compression, interference or electrical continuity validation.'
