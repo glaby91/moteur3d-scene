@@ -28,7 +28,8 @@ export function buildHydra(){
  ring('Lighting','Inner luminous cornice',10.05,y-.23,.065,M.gold);
  for(let i=0;i<80;i++){let a=i*Math.PI*2/80;const p=polar(9.83,a,y+.51);cylinder('Circulation','Guard post',p,.035,1.02,M.bronze,12)}
  for(const side of [-1,1]){
- box('Circulation','Side deck',[side*26.9,y-.18,0],[25,.36,42],M.floor);
+ // Split the deck around stair wells, rather than burying flights in slabs.
+ for(const [x,w,z,d] of [[27.7,23.4,0,42],[15.4,1.2,0,42],[17.8,3.6,6.1,29.8],[17.8,3.6,-16.2,9.6]])box('Circulation','Side deck',[side*x,y-.18,z],[w,.36,d],M.floor);
  box('Circulation','Radial bridge',[side*13.9,y-.18,0],[3,.36,4],M.floor);
  for(const z of [-2,2])box('Circulation','Bridge guard',[side*13.9,y+.54,z],[3,1.08,.06],M.glass);
  for(const z of [-16,-8,8,16]){
@@ -91,10 +92,39 @@ export function buildHydra(){
  box('Art','Mosaic backing',[0,-6.8,21.42],[9,4.8,.12],M.ceramic);
  for(let j=0;j<18;j++){const a=j*Math.PI/9;const o=box('Art','Sunburst tessera',[1.5*Math.cos(a),-6.8+1.5*Math.sin(a),21.33],[1.4,.15,.045],j%3===0?M.red:M.bronze);o.rotation.z=a;}
  const disk=mesh('Art','Mosaic sun',new T.CircleGeometry(.65,64),M.red,[0,-6.8,21.30]);disk.rotation.y=Math.PI;
- // Sign is authored as geometry in a separate async text pass; no invented logo.
+ // Architectural arrival promenade: axial bridge, framed portal and terrazzo inlays.
+ box('Circulation','North ceremonial bridge',[0,-4.18,17.55],[5.6,.36,8.1],M.floor);
+ for(const x of [-2.7,2.7]){
+ box('Circulation','Ceremonial bridge parapet',[x,-3.48,17.55],[.12,1.04,8.1],M.glass);
+ box('Circulation','Bronze parapet cap',[x,-2.94,17.55],[.14,.08,8.1],M.bronze);
+ box('Art','Floor bronze guide',[x*.77,-3.994,17.55],[.045,.012,8.1],M.bronze);
+ }
+ for(const x of [-5.8,5.8]){
+ box('Art','Monumental portal pier',[x,-2.3,20.8],[.9,3.4,.75],M.ceramic,.08);
+ box('Lighting','Portal light',[x,-2.3,20.38],[.13,2.7,.07],M.gold);
+ }
+ // Complete the end galleries as inhabitable decks.
+ for(const y of [-4,-9,-14])for(const side of [-1,1]){
+ box('Circulation','End promenade',[0,y-.18,side*19.5],[30,.36,4],M.floor);
+ box('Circulation','End promenade bridge',[0,y-.18,side*15.65],[5.6,.36,3.7],M.floor);
+ for(const x of [-6.5,6.5]){
+ box('Furniture','Promenade bench base',[x,y+.26,side*20.15],[3.6,.52,.76],M.bronze,.08);
+ box('Furniture','Promenade bench cushion',[x,y+.57,side*20.15],[3.6,.13,.78],M.red,.05);
+ box('Furniture','Promenade bench back',[x,y+.91,side*20.48],[3.6,.65,.16],M.red,.06);
+ }
+ }
+ // Framed panels and abstract ceramic friezes in a restrained Soviet modernist language.
+ for(const side of [-1,1])for(const y of [-4,-9,-14])for(const z of [-19,-13,-5,5,13,19]){
+ box('Art','Ceramic wall panel',[side*38.85,y+1.9,z],[.1,3.3,3.5],M.ceramic,.04);
+ for(let k=0;k<5;k++){const o=box('Art','Geometric frieze',[side*38.78,y+2.55-k*.27,z-1.1+k*.52],[.045,.20,.48],k%2?M.bronze:M.red,.01);o.rotation.x=(k-2)*.14;}
+ }
+ // Sign is geometry, not an image texture. No provisional logo.
  box('Art','Name panel',[0,-2.4,21.4],[10,1.1,.12],M.dark,.035);
+ // Sign text from an offline polygonal stroke alphabet; no font download needed.
+ const glyph={A:['01110','10001','10001','11111','10001','10001','10001'],C:['01111','10000','10000','10000','10000','10000','01111'],S:['01111','10000','10000','01110','00001','00001','11110'],E:['11111','10000','10000','11110','10000','10000','11111'],H:['10001','10001','10001','11111','10001','10001','10001'],Y:['10001','10001','01010','00100','00100','00100','00100'],D:['11110','10001','10001','10001','10001','10001','11110'],R:['11110','10001','10001','11110','10100','10010','10001'],0:['01110','10001','10011','10101','11001','10001','01110'],L:['10000','10000','10000','10000','10000','10000','11111'],P:['11110','10001','10001','11110','10000','10000','10000'],'-':['00000','00000','00000','11111','00000','00000','00000']};
+ const title='CSE HYDRA-00-ALPHA',px=.068;for(let i=0;i<title.length;i++){const rows=glyph[title[i]];if(!rows)continue;for(let j=0;j<7;j++)for(let k=0;k<5;k++)if(rows[j][k]==='1')box('Art','Sign letter '+title[i],[(title.length*3-i*6-k)*px,-2.16-j*px,21.30],[px*.98,px*.98,.045],M.gold);}
  scene.add(new T.HemisphereLight(0xb9d7e5,0x453b2f,1.1));
- const camera=new T.PerspectiveCamera(67,16/9,.05,160);camera.name='Arrival';camera.position.set(12.5,-2.3,0);camera.lookAt(0,-9,0);scene.add(camera);
+ const camera=new T.PerspectiveCamera(67,16/9,.05,160);camera.name='Arrival';camera.position.set(0,-2.3,18.3);camera.lookAt(0,-8,0);scene.add(camera);
  return {scene,camera,groups,materials:M};
 }
 export async function exportGLB(scene){return new GLTFExporter().parseAsync(scene,{binary:true,onlyVisible:true})}
