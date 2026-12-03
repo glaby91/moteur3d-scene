@@ -1,1 +1,3 @@
 R1 six graded spectral modules, two real views per module, individual Blender files and envelope drawings. No scene assembly.
+
+R4 first independent visual prototypes, 18 Full HD renders, editable Blender and nominal vector elevations. No gallery assembly.
