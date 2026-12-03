@@ -1,0 +1,20 @@
+name: HYDRA material workshop
+on:
+  push:
+    branches: [feature/hydra-01-master]
+    paths: [hydra/studio/MATERIAL_REQUEST.txt]
+  workflow_dispatch:
+jobs:
+  materials:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender
+      - run: python3 -m py_compile hydra/studio/material_workshop.py
+      - run: blender --background --python-exit-code 1 --python hydra/studio/material_workshop.py -- "$PWD/material-output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CSE-Materials-UHD
+          path: material-output/
