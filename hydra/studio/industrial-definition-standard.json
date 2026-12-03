@@ -1,0 +1,28 @@
+{
+  "revision": 1,
+  "status": "approved design objective, not manufacturing certification",
+  "scope": "all CSE UHD assets",
+  "deliverables": [
+    "Dimensioned orthographic drawings and sections",
+    "Independent editable component geometry",
+    "Explicit datum and mating interface definitions",
+    "Dimensions and tolerance rationale",
+    "Material and finish specification separating real constituents from fictional properties",
+    "Part numbers and bill of materials",
+    "Exploded view and assembly sequence",
+    "Functional rationale and maintenance access",
+    "Actual Blender product render",
+    "Native Blender and SVG; STEP only where genuine CAD solids exist; GLB for downstream visualization",
+    "Recorded dimensional, geometric and visual checks"
+  ],
+  "qualityGates": [
+    "Traceable references and licenses",
+    "Drawings and model dimensions agree",
+    "Conventional parts have defined interfaces and tolerances appropriate to their intended visual design",
+    "No unsupported manufacturing or certification claims",
+    "Fictional Aeternium conversion remains abstract; no real nuclear engineering specification",
+    "User artistic acceptance before final scene assembly"
+  ],
+  "masterPolicy": "No triangle cap or forced decimation; WARP conversion separate",
+  "currentLimit": "Existing assets are visual prototypes, not complete industrial manufacturing packages. STEP, detailed tolerance studies, and manufacturing drawings are not yet produced."
+}
