@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "units": "m",
+  "up": "Y",
+  "asset": {
+    "required": [
+      "id",
+      "revision",
+      "geometry",
+      "materials",
+      "ports",
+      "bounds",
+      "provenance"
+    ],
+    "geometry": {
+      "editable": true,
+      "masterLOD": "UHD",
+      "decimation": false
+    },
+    "ports": {
+      "required": [
+        "id",
+        "position",
+        "direction",
+        "type",
+        "nominalDiameter"
+      ],
+      "direction": "unit vector outward",
+      "compatibility": "matching type and diameter, opposed axes, coincident mating origins"
+    }
+  },
+  "assemblies": [
+    {
+      "id": "pipe_run",
+      "components": [
+        "straight_pipe",
+        "swept_elbow",
+        "tee",
+        "reducer",
+        "weld_seam",
+        "flange",
+        "gasket",
+        "bolt",
+        "nut",
+        "washer",
+        "isolation_valve",
+        "instrument_tap",
+        "sensor",
+        "support_saddle",
+        "anchor_bracket"
+      ],
+      "constraints": [
+        "continuous route",
+        "matching ports",
+        "no unsupported ends",
+        "service clearance"
+      ]
+    },
+    {
+      "id": "converter",
+      "components": [
+        "plinth",
+        "frame",
+        "shell",
+        "inspection_window",
+        "end_cap",
+        "seal",
+        "fastener",
+        "internal_coil",
+        "terminal_box",
+        "inlet_assembly",
+        "outlet_assembly",
+        "instrument_panel"
+      ]
+    },
+    {
+      "id": "architectural_bay",
+      "components": [
+        "pier",
+        "capital",
+        "arch",
+        "wall_cladding",
+        "cornice",
+        "glazing",
+        "mullion",
+        "door",
+        "floor_finish",
+        "light_fixture",
+        "furniture",
+        "planter"
+      ]
+    }
+  ],
+  "validation": [
+    "finite geometry",
+    "evaluated triangle count",
+    "port alignment",
+    "collision and clearance checks",
+    "source license",
+    "visual review of individual asset",
+    "visual review of assembly"
+  ],
+  "status": "specification only; component geometry not yet authored"
+}
