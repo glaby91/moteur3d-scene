@@ -1,0 +1,54 @@
+{
+  "status": "reviewed; no new user acceptance",
+  "date": "2026-12-03",
+  "reviews": [
+    {
+      "id": "LUMINA-C01",
+      "revision": "R2",
+      "artifact": 15772463646,
+      "score": 6,
+      "action": "Rebuild internal luminous fracture sheets, reduce straight chords; preserve four independent crystals"
+    },
+    {
+      "id": "LUMINA-P01",
+      "revision": "R2",
+      "artifact": 15772183545,
+      "score": 5,
+      "action": "Taper volume density at ends, organic ascending light, remove regular crossed strands"
+    },
+    {
+      "id": "FUR-BENCH-001",
+      "revision": "R7",
+      "artifact": 15773163029,
+      "score": 6,
+      "action": "Preserve silhouette, improve deep mineral variation and roughness"
+    },
+    {
+      "id": "MEC-ROTOR-001",
+      "revision": "R6",
+      "artifact": 15774140354,
+      "score": 7.5,
+      "action": "Measured diameter 3280 mm, height 1074 mm; preserve crown geometry, add visible diagnostics"
+    },
+    {
+      "id": "ARC-COLUMN-001",
+      "revision": "R8",
+      "artifact": 15772897944,
+      "score": 7.5,
+      "action": "Preserve dimensions; improve materials and capital detail framing"
+    },
+    {
+      "id": "CSE-materials",
+      "revision": "R5",
+      "artifact": 15773647624,
+      "score": 6.5,
+      "action": "Improve mineral and ceramic surfaces; shared shaders not yet adopted globally"
+    }
+  ],
+  "pending": [
+    "PC-01 R6",
+    "instruments R6",
+    "elbow R6"
+  ],
+  "limits": "19 rendered views examined; subjective scores; no collision certification. Preserve accepted pipe. No assembly."
+}
