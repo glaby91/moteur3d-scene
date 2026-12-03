@@ -32,3 +32,14 @@ Chaque passe identifie le test, les paramètres, le résultat, le défaut et la 
 - Three.js preview : chaîne GLB et six captures validée techniquement, qualité artistique non acceptée.
 ## Règles de publication
 Branche feature/hydra-01-master uniquement. Aucun changement de main ni compilation WARP. Le master reste UHD. Les budgets et LOD propres aux backends seront appliqués lors de la conversion. Inscription exacte CSE HYDRA-00-ALPHA; logo réservé, pas de logo inventé.
+
+
+## Boucle de perfectionnement autonome — règle approuvée
+Avant présentation d'une référence à l'utilisateur :
+- Concevoir à partir des références artistiques et techniques, puis fabriquer les composants séparément en UHD.
+- Produire de vrais rendus de la géométrie (ensemble, orthographies, détails et éclaté), inspecter les images effectivement récupérées, comparer aux références et relever les défauts.
+- Corriger tout défaut détecté de forme, proportion, réalisme, texture, matériau, éclairage, raccordement, détail fonctionnel, ergonomie ou cadrage, puis recalculer et inspecter les nouveaux rendus. Les contrôles automatisés ne remplacent pas cette revue visuelle.
+- Consigner les défauts, corrections, résultats et limites par révision. Ne pas confondre les 1000 contrôles/échantillons avec 1000 itérations artistiques.
+- N'attribuer le statut PRET_POUR_REVUE qu'après inspection réelle et absence de défaut majeur identifié; si la revue reste impossible, noter NON_VERIFIE. Ne pas promettre une perfection absolue.
+- Présenter à l'utilisateur uniquement les candidats suffisamment aboutis, avec rendus réels, fiches cotées, matériaux CSE et textures, justification, nombre de triangles et fichier source.
+- L'utilisateur décide de l'acceptation artistique finale. Aucun assemblage général sans cette validation. Le master reste UHD sans plafond bloquant; aucune modification de WARP.
