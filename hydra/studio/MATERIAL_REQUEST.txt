@@ -7,3 +7,5 @@ R3: improved shared material candidates, adaptive sampling and differentiated fi
 R4 mineral contrast and 512 samples.
 
 R5 canonical shared shader library and irregular mineral veins; 512-sample review.
+
+R6 distinct ceramic, mineral, glass and elastomer surface refinements; procedural master review.
