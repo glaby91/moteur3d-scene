@@ -102,18 +102,28 @@ elif target=='CTL-JBOX-001':
  box('Cover',(0,-.075,.125),(.29,.01,.24),'ALUMION')
  for x in (-.09,0,.09):cyl('Cable gland',(x,0,.012),.018,.024,'ELASTRON')
 elif target=='FUR-CHAIR-001':
- cyl('Pedestal',(0,0,.25),.055,.44,'INOX-D')
+ # A sculpted continuous upholstered seat/back shell with distinct frame.
+ def shell(name,rows,mat):
+  N=64;v=[]
+  for z,y,w,depth in rows:
+   for j in range(N):
+    t=math.tau*j/N;v.append((w*math.cos(t),y+depth*math.sin(t),z+.025*math.cos(t)**2))
+  faces=[(k*N+j,k*N+(j+1)%N,(k+1)*N+(j+1)%N,(k+1)*N+j) for k in range(len(rows)-1) for j in range(N)]
+  faces.extend([tuple(reversed(range(N))),tuple((len(rows)-1)*N+j for j in range(N))])
+  d=bpy.data.meshes.new(name);d.from_pydata(v,[],faces);d.update();o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);d.materials.append(M[mat])
+  import bmesh
+  bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
+  for p in d.polygons:p.use_smooth=len(p.vertices)==4
+  return o
+ cyl('Pedestal',(0,0,.24),.060,.36,'INOX-D')
  for i in range(5):
-  a=math.tau*i/5;o=box('Radial leg',(.14*math.cos(a),.14*math.sin(a),.06),(.30,.045,.06),'INOX-D');o.rotation_euler.z=a
- box('Seat',(0,0,.49),(.55,.53,.10),'ELASTRON',.04)
- box('Backrest',(0,.22,.85),(.53,.10,.50),'CERAM-X',.04)
- for x in (-.29,.29):box('Armrest',(x,0,.72),(.07,.38,.07),'ELASTRON')
- # Sculpted curved back with upholstered padding and support columns.
- for x in (-.22,.22):
-  box('Back support',(x,.23,.64),(.035,.05,.31),'INOX-D')
-  box('Arm support',(x*1.3,0,.59),(.035,.045,.20),'BRONZIUM')
- for i in range(7):
-  x=(i-3)*.07;box('Back upholstery channel',(x,.157+.035*(x/.21)**2,.85),(.067,.07,.45),'ELASTRON',.025)
+  ang=math.tau*i/5;o=box('Sculpted radial foot',(.15*math.cos(ang),.15*math.sin(ang),.045),(.30,.075,.09),'INOX-D',.025);o.rotation_euler.z=ang
+ shell('Upholstered seat',[(.42,0,.24,.25),(.44,0,.28,.28),(.49,0,.28,.28),(.515,0,.24,.24)],'ELASTRON')
+ shell('Continuous sculpted back',[(.49,.20,.23,.055),(.57,.225,.245,.065),(.72,.25,.26,.067),(.90,.26,.25,.065),(1.04,.24,.20,.045),(1.075,.23,.14,.030)],'CERAM-X')
+ shell('Independent padded back',[(.54,.16,.20,.045),(.66,.175,.23,.050),(.83,.19,.235,.055),(1.00,.18,.18,.04),(1.04,.18,.12,.02)],'ELASTRON')
+ for x in (-.287,.287):
+  box('Arm support',(x,.04,.59),(.035,.045,.20),'BRONZIUM',.01)
+  box('Rounded armrest',(x,.015,.71),(.076,.36,.065),'ELASTRON',.024)
 elif target=='VENT-DUCT-001':
  for y in (-.24,.24):box('Side duct skin',(0,y,.20),(1.6,.02,.40),'ALUMION')
  for z in (.01,.39):box('Horizontal duct skin',(0,0,z),(1.6,.46,.02),'ALUMION')
@@ -137,25 +147,38 @@ elif target=='BIO-FILTER-001':
  for z in (.05,.85):cyl('Filter end cover',(0,0,z),.25,.10,'INOX-D')
  cyl('Visible cartridge',(0,0,.45),.12,.70,'CERAM-X')
 elif target=='BIO-PLANT-001':
- # Original stylized botanical proxy, separate leaf meshes; material canon extension pending.
- green=bpy.data.materials.new('Botanical leaf provisional');green.diffuse_color=(.04,.24,.065,1);M['LEAF']=green
- bark=bpy.data.materials.new('Botanical bark provisional');bark.diffuse_color=(.19,.095,.045,1);M['BARK']=bark
- cyl('Trunk',(0,0,.9),.085,1.8,'BARK')
  import random
  rng=random.Random(44)
- def twig(a,b,r):
-  delta=Vector(b)-Vector(a);o=cyl('Tapered woody branch',(Vector(a)+Vector(b))/2,r,delta.length,'BARK',segments=32);o.rotation_euler=delta.to_track_quat('Z','Y').to_euler()
- for k in range(18):
-  a=k*2.399963;z=1.15+.065*k;root=(0,0,min(z,1.76));tip=(.55*math.cos(a),.55*math.sin(a),z+.35)
-  twig(root,tip,.023)
-  for q in range(4):
-   aa=a+(q-1.5)*.52;end=(tip[0]+.14*math.cos(aa),tip[1]+.14*math.sin(aa),tip[2]+.12)
-   twig(tip,end,.008)
-   for i in range(12):
-    t=rng.random();p=Vector(tip).lerp(Vector(end),t);ang=rng.uniform(0,math.tau);p+=Vector((.075*math.cos(ang),.075*math.sin(ang),rng.uniform(-.05,.05)))
-    # Curved elliptical leaf, separate mesh with midrib and camber.
-    L=rng.uniform(.075,.125);W=L*.42;v=[(-L/2,0,0),(0,-W/2,0),(L/2,0,0),(0,W/2,0),(0,0,.012)]
-    d=bpy.data.meshes.new('Leaf blade');d.from_pydata(v,[],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)]);d.update();o=bpy.data.objects.new('Leaf blade',d);bpy.context.collection.objects.link(o);o.location=p;o.rotation_euler=(rng.uniform(-.6,.6),rng.uniform(-.5,.5),ang);d.materials.append(green)
+ green=bpy.data.materials.new('Botanical leaf provisional');green.use_nodes=True;g=green.node_tree.nodes.get('Principled BSDF');g.inputs['Base Color'].default_value=(.055,.19,.035,1);g.inputs['Roughness'].default_value=.48;M['LEAF']=green
+ bark=bpy.data.materials.new('Botanical bark provisional');bark.use_nodes=True;n=bark.node_tree.nodes;l=bark.node_tree.links;bs=n.get('Principled BSDF');bs.inputs['Base Color'].default_value=(.18,.09,.04,1);bs.inputs['Roughness'].default_value=.85;noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=38;bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.35;bump.inputs['Distance'].default_value=.003;l.new(noise.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs[0],bs.inputs['Normal']);M['BARK']=bark
+ def branch(points,radii):
+  N=32;v=[];faces=[]
+  for i,(p,r) in enumerate(zip(points,radii)):
+   p=Vector(p);d=Vector(points[min(i+1,len(points)-1)])-Vector(points[max(i-1,0)]);q=d.to_track_quat('Z','Y')
+   v.extend(tuple(p+q@Vector((r*math.cos(math.tau*j/N),r*math.sin(math.tau*j/N),0))) for j in range(N))
+  for k in range(len(points)-1):
+   for j in range(N):faces.append((k*N+j,k*N+(j+1)%N,(k+1)*N+(j+1)%N,(k+1)*N+j))
+  faces.extend([tuple(reversed(range(N))),tuple((len(points)-1)*N+j for j in range(N))])
+  d=bpy.data.meshes.new('Tapered branch');d.from_pydata(v,[],faces);d.update();o=bpy.data.objects.new('Tapered branch',d);bpy.context.collection.objects.link(o);d.materials.append(bark)
+  for face in d.polygons:face.use_smooth=len(face.vertices)==4
+ trunk=[(0,0,0),(.05,-.03,.45),(-.035,.035,.92),(.025,.01,1.35),(-.035,.06,1.85),(0,0,2.25)]
+ branch(trunk,[.09,.075,.062,.047,.025,.008])
+ for k in range(24):
+  a=k*2.399963+rng.uniform(-.35,.35);z=1.05+k*.047;rad=.42+.14*math.sin(math.pi*k/24)
+  root=(.015,0,z);mid=(.48*rad*math.cos(a),.48*rad*math.sin(a),z+.19);tip=(rad*math.cos(a),rad*math.sin(a),z+.42)
+  branch([root,mid,tip],[.024,.016,.006])
+  for j in range(5):
+   aa=a+(j-2)*.48;end=(tip[0]+.13*math.cos(aa),tip[1]+.13*math.sin(aa),min(2.69,tip[2]+rng.uniform(.10,.18)))
+   branch([tip,tuple(Vector(tip).lerp(Vector(end),.55)+Vector((0,0,.025))),end],[.006,.004,.0015])
+   for i in range(14):
+    t=rng.random();p=Vector(tip).lerp(Vector(end),t);ang=rng.uniform(0,math.tau);p+=Vector((.06*math.cos(ang),.06*math.sin(ang),rng.uniform(-.05,.05)))
+    L=rng.uniform(.075,.12);W=L*.42;v=[];faces=[]
+    for h in range(9):
+     u=h/8;w=W*.5*math.sin(math.pi*u)
+     for c in (-1,0,1):v.append(((u-.5)*L,c*w,.012*math.sin(math.pi*u)*(1-.55*abs(c))))
+    for h in range(8):
+     for c in range(2):faces.append((h*3+c,h*3+c+1,(h+1)*3+c+1,(h+1)*3+c))
+    d=bpy.data.meshes.new('Curved leaf');d.from_pydata(v,[],faces);d.update();o=bpy.data.objects.new('Curved leaf',d);bpy.context.collection.objects.link(o);o.location=p;o.rotation_euler=(rng.uniform(-.8,.8),rng.uniform(-.6,.6),ang);d.materials.append(green)
 elif target=='AET-CORE-001':
  # Abstract fictional sculpture, not a physical energy mechanism.
  for z in (.2,5.8):ring('Decorative stationary crown',(0,0,z),1.6,1.18,.4,'INOX-D')
@@ -166,6 +189,11 @@ elif target=='AET-CORE-001':
  optical=canonical_material('CSE-VITRION');p=optical.node_tree.nodes.get('Principled BSDF');p.inputs['Emission Color'].default_value=(.02,.37,.52,1);p.inputs['Emission Strength'].default_value=.65;M['OPTICAL']=optical
  for z in (1.2,2.4,3.6,4.8):
   ring('Decorative spectral halo',(0,0,z),.94,.91,.025,'OPTICAL')
+ for j in range(8):
+  a=math.tau*j/8
+  # Sculpted architectural panels on the external stationary frame, ornamental only.
+  for z,r,w in [(1.0,1.42,.22),(2.0,1.36,.18),(3.0,1.32,.15),(4.0,1.36,.18),(5.0,1.42,.22)]:
+   o=box('Decorative profiled ceramic shell',(r*math.cos(a),r*math.sin(a),z),(.12,w,.92),'CERAM-X',.04);o.rotation_euler.z=a
 elif target=='AET-CONV-001':
  box('Decorative converter plinth',(0,0,.1),(2.2,1.5,.2),'INOX-D')
  for x in (-.95,.95):box('Independent side frame',(x,0,1.3),(.25,1.35,2.2),'CERAM-X')
@@ -183,7 +211,7 @@ for o in scene.objects:
  assert vs and all(math.isfinite(x) for v in vs for x in v)
  coords+=vs;parts.append({'name':o.name,'triangles':len(me.loop_triangles),'materials':[m.name for m in o.data.materials]});ev.to_mesh_clear()
 lo=Vector([min(v[i] for v in coords) for i in range(3)]);hi=Vector([max(v[i] for v in coords) for i in range(3)]);center=(lo+hi)/2;extent=max(hi-lo)
-report={**rec,'revision':'R2','status':'UNREVIEWED_VISUAL_PROTOTYPE','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','triangle inventory'],'limitations':'No verified pressure/electrical ratings, collision or port mating test; some geometry decorative and some interfaces not modeled; not STEP/CAD or production drawings.'}
+report={**rec,'revision':'R3','status':'UNREVIEWED_VISUAL_PROTOTYPE','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','triangle inventory'],'limitations':'No verified pressure/electrical ratings, collision or port mating test; some geometry decorative and some interfaces not modeled; not STEP/CAD or production drawings.'}
 (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 # Nominal vs measured dimension sheet, not a manufacturing drawing.
 dim=report['actualSizeMm'];esc=html.escape
