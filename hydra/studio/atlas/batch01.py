@@ -46,7 +46,8 @@ def port(n,p,d,kind='CLG',diam=.290):
 def label(n,body,p,size=.045):
  c=bpy.data.curves.new(n,'FONT');c.body=body;c.align_x='CENTER';c.size=size;o=bpy.data.objects.new(n,c);bpy.context.collection.objects.link(o);o.location=p;o.rotation_euler.x=math.pi/2;c.materials.append(M['BRONZIUM']);return o
 if target=='ARC-WALL-001':
- box('Mineral backing',(0,0,2.25),(1.2,.18,4.5),'LITHON')
+ box('Mineral backing',(0,.016,2.25),(1.2,.18,4.5),'LITHON')
+ box('Rear mounting layer',(0,.112,2.25),(1.2,.024,4.5),'INOX-D',.002)
  for i in range(6):
   z=.375+i*.75;box('Removable ceramic facing',(0,-.106,z),(1.12,.032,.738),'CERAM-X')
   for x in (-.48,.48):box('Bronze inlay',(x,-.128,z),(.018,.012,.70),'BRONZIUM')
@@ -75,16 +76,16 @@ elif target=='CLG-PUMP-001':
  for x in (-.56,.35):
   for y in (-.20,.20):box('Mounting foot',(x,y,.185),(.22,.15,.11),'INOX-D')
  ring('Suction neck',(-.75,0,.58),.157,.145,.22,'INOX-D','X');flange('Suction flange',(-.87,0,.58))
- ring('Discharge neck',(-.40,0,1.04),.157,.145,.30,'INOX-D');flange('Discharge flange',(-.40,0,1.21),'Z')
- port('IN',[-.89,0,.58],[-1,0,0]);port('OUT',[-.40,0,1.23],[0,0,1])
+ ring('Discharge neck',(-.40,0,1.04),.157,.145,.30,'INOX-D');flange('Discharge flange',(-.40,0,1.225),'Z')
+ port('IN',[-.89,0,.58],[-1,0,0]);port('OUT',[-.40,0,1.245],[0,0,1])
 elif target=='CLG-VALVE-001':
  ring('Hollow visual valve body',(0,0,.25),.19,.145,.52,'INOX-D','X')
  for x in (-.30,.30):flange('Pipe flange',(x,0,.25))
  box('Bonnet',(0,0,.44),(.27,.26,.13),'INOX-D')
- cyl('Stem',(0,0,.62),.027,.28,'BRONZIUM')
- ring('Handwheel rim',(0,0,.79),.23,.20,.035,'BRONZIUM')
+ cyl('Stem',(0,0,.6425),.027,.325,'BRONZIUM')
+ ring('Handwheel rim',(0,0,.8325),.25,.218,.035,'BRONZIUM')
  for a in range(4):
-  o=box('Handwheel spoke',(0,0,.79),(.40,.025,.025),'BRONZIUM');o.rotation_euler.z=a*math.pi/4
+  o=box('Handwheel spoke',(0,0,.8325),(.436,.025,.025),'BRONZIUM');o.rotation_euler.z=a*math.pi/4
  port('A',[-.32,0,.25],[-1,0,0]);port('B',[.32,0,.25],[1,0,0])
 elif target=='CLG-TANK-001':
  ring('Open-ended vessel shell',(0,0,1.25),.88,.85,1.88,'INOX-D')
@@ -92,11 +93,12 @@ elif target=='CLG-TANK-001':
  for x in (-.55,.55):
   for y in (-.48,.48):box('Vessel support foot',(x,y,.15),(.18,.18,.30),'INOX-D')
  for z in (.40,2.10):ring('External reinforcement',(0,0,z),.90,.87,.045,'BRONZIUM')
- ring('Inspection neck',(0,0,2.29),.28,.24,.12,'INOX-D');cyl('Inspection cover',(0,0,2.37),.31,.05,'BRONZIUM')
+ ring('Inspection neck',(0,0,2.29),.28,.24,.12,'INOX-D');cyl('Inspection cover',(0,0,2.375),.31,.05,'BRONZIUM')
  for z in (.55,1.95):
   ring('Nozzle collar',(0,-.84,z),.16,.145,.10,'INOX-D','Y')
   port('LOW' if z<1 else 'HIGH',[0,-.89,z],[0,-1,0])
 elif target=='CLG-HX-001':
+ box('Top lifting beam',(0,0,1.75),(1.04,.80,.10),'INOX-D')
  box('Base frame',(0,0,.07),(1.2,.85,.14),'INOX-D')
  for j in range(32):box('Independent exchanger plate',(0,-.31+j*.02,.91),(.86,.012,1.36),'INOX-D',.006)
  for y in (-.36,.36):
@@ -125,6 +127,10 @@ elif target=='CTL-CONSOLE-001':
   ring('Projector retainer',(x,.21,1.12),.065,.044,.035,'BRONZIUM')
   cyl('Optical lens',(x,.21,1.13),.042,.016,'VITRION')
  for i in range(10):cyl('Independent control button',(-.62+i*.14,-.25,.987),.021,.025,'CERAM-X')
+ # Holographic display independent of physical envelope.
+ holo=canonical_material('CSE-VITRION');p=holo.node_tree.nodes.get('Principled BSDF');p.inputs['Emission Color'].default_value=(.01,.45,.65,1);p.inputs['Emission Strength'].default_value=1.5
+ for body,z,size in [('CSE / HYDRA SUPERVISION',1.68,.065),('CLG / ETAT NOMINAL',1.54,.050),('AET / SIMULATION ACTIVE',1.42,.042)]:
+  o=label('HOLO',body,(0,.15,z),size);o.data.materials.clear();o.data.materials.append(holo);o['visual_only']=True
  label('Console identification','CSE / SUPERVISION',(0,-.427,.88))
  port('DATA',[0,.35,.2],[0,1,0],'CTL',None)
 elif target=='BIO-PLANTER-001':
@@ -148,12 +154,12 @@ elif target=='FUR-TABLE-001':
 else:raise ValueError(target)
 scene=bpy.context.scene;bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();parts=[];coords=[]
 for o in scene.objects:
- if o.type not in ('MESH','CURVE','FONT'):continue
+ if o.type not in ('MESH','CURVE','FONT') or o.get('visual_only'):continue
  ev=o.evaluated_get(dg);me=ev.to_mesh();me.calc_loop_triangles();vs=[ev.matrix_world@v.co for v in me.vertices]
  assert vs and all(math.isfinite(x) for v in vs for x in v)
  coords+=vs;parts.append({'name':o.name,'triangles':len(me.loop_triangles),'materials':[m.name for m in o.data.materials]});ev.to_mesh_clear()
 lo=Vector([min(v[i] for v in coords) for i in range(3)]);hi=Vector([max(v[i] for v in coords) for i in range(3)]);center=(lo+hi)/2;extent=max(hi-lo)
-report={**rec,'status':'UNREVIEWED_VISUAL_PROTOTYPE','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','triangle inventory'],'limitations':'No verified pressure/electrical ratings, collision or port mating test; some geometry decorative and some interfaces not modeled; not STEP/CAD or production drawings.'}
+report={**rec,'revision':'R2','status':'UNREVIEWED_VISUAL_PROTOTYPE','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','triangle inventory'],'limitations':'No verified pressure/electrical ratings, collision or port mating test; some geometry decorative and some interfaces not modeled; not STEP/CAD or production drawings.'}
 (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 # Nominal vs measured dimension sheet, not a manufacturing drawing.
 dim=report['actualSizeMm'];esc=html.escape
@@ -169,7 +175,7 @@ for pos,power,size in [((3,-4,5),1100,4),((-4,1,3),750,3),((1,4,2),550,3)]:
  d=bpy.data.lights.new('Studio light','AREA');d.energy=power*extent**2;d.size=size*extent;o=bpy.data.objects.new('Studio light',d);scene.collection.objects.link(o);o.location=center+Vector(pos)*extent;o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
 d=bpy.data.cameras.new('Review camera');cam=bpy.data.objects.new('Review camera',d);scene.collection.objects.link(cam);scene.camera=cam;d.type='ORTHO'
 for j,(name,vec) in enumerate([('hero',(2,-3,2)),('front',(0,-4,0)),('top',(0,0,4))]):
- cam.location=center+Vector(vec)*extent;cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler();d.ortho_scale=extent*2.05
+ cam.location=center+Vector(vec)*extent;cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler();d.ortho_scale=extent*2.25
  if j==0:bpy.ops.wm.save_as_mainfile(filepath=str(out/(target+'.blend')))
  scene.render.filepath=str(out/(name+'.png'));bpy.ops.render.render(write_still=True)
 print(target,report['triangles'],flush=True)
