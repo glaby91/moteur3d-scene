@@ -47,11 +47,15 @@ def label(n,body,p,size=.045):
  c=bpy.data.curves.new(n,'FONT');c.body=body;c.align_x='CENTER';c.size=size;o=bpy.data.objects.new(n,c);bpy.context.collection.objects.link(o);o.location=p;o.rotation_euler.x=math.pi/2;c.materials.append(M['BRONZIUM']);return o
 if target=='ARC-WALL-001':
  box('Mineral backing',(0,.016,2.25),(1.2,.18,4.5),'LITHON')
- box('Rear mounting layer',(0,.112,2.25),(1.2,.024,4.5),'INOX-D',.002)
+ box('Rear mounting layer',(0,.094,2.25),(1.2,.024,4.5),'INOX-D',.002)
  for i in range(6):
   z=.375+i*.75;box('Removable ceramic facing',(0,-.106,z),(1.12,.032,.738),'CERAM-X')
   for x in (-.48,.48):box('Bronze inlay',(x,-.128,z),(.018,.012,.70),'BRONZIUM')
  for x in (-.58,.58):box('Edge fixing rail',(x,-.105,2.25),(.04,.04,4.48),'INOX-D')
+ for z in (.25,4.25):
+  box('Recessed mineral relief band',(0,-.119,z),(.88,.012,.16),'LITHON',.005)
+  for i in range(7):
+   box('Relief inlay',((i-3)*.10,-.128,z),(.045,.012,.09),'BRONZIUM',.004)
 elif target=='ARC-FLOOR-001':
  box('Honed mineral slab',(0,0,.035),(1.2,1.2,.07),'LITHON')
  for x in (-.565,.565):box('Bronze edge',(x,0,.075),(.02,1.15,.01),'BRONZIUM',.001)
@@ -151,6 +155,11 @@ elif target=='FUR-TABLE-001':
  for x in (-.58,.58):
   for y in (-.27,.27):box('Tapered visual leg',(x,y,.34),(.08,.08,.68),'INOX-D',.018)
  for x in (-.58,.58):box('Bronze cross brace',(x,0,.55),(.05,.58,.04),'BRONZIUM')
+ # Curved apron below existing worktop, within unchanged envelope.
+ for y in (-.30,.30):
+  box('Satin bronze apron',(0,y,.655),(1.30,.035,.075),'BRONZIUM',.014)
+ for x in (-.58,.58):
+  for y in (-.27,.27):box('Sculpted mineral foot',(x,y,.045),(.18,.15,.09),'LITHON',.032)
 else:raise ValueError(target)
 scene=bpy.context.scene;bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();parts=[];coords=[]
 for o in scene.objects:
@@ -159,7 +168,7 @@ for o in scene.objects:
  assert vs and all(math.isfinite(x) for v in vs for x in v)
  coords+=vs;parts.append({'name':o.name,'triangles':len(me.loop_triangles),'materials':[m.name for m in o.data.materials]});ev.to_mesh_clear()
 lo=Vector([min(v[i] for v in coords) for i in range(3)]);hi=Vector([max(v[i] for v in coords) for i in range(3)]);center=(lo+hi)/2;extent=max(hi-lo)
-report={**rec,'revision':'R2','status':'UNREVIEWED_VISUAL_PROTOTYPE','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','triangle inventory'],'limitations':'No verified pressure/electrical ratings, collision or port mating test; some geometry decorative and some interfaces not modeled; not STEP/CAD or production drawings.'}
+report={**rec,'revision':'R3','status':'UNREVIEWED_VISUAL_PROTOTYPE','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','triangle inventory'],'limitations':'No verified pressure/electrical ratings, collision or port mating test; some geometry decorative and some interfaces not modeled; not STEP/CAD or production drawings.'}
 (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 # Nominal vs measured dimension sheet, not a manufacturing drawing.
 dim=report['actualSizeMm'];esc=html.escape
