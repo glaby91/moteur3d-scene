@@ -1,0 +1,1096 @@
+{
+  "project": "CSE HYDRA-00-ALPHA",
+  "revision": "R1",
+  "scope": "Initial expandable inventory, not exhaustive scene bill of materials",
+  "existing": [
+    {
+      "id": "CLG-001",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "PIPE-ELBOW-001",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "ARC-COLUMN-001",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "FUR-BENCH-001",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "CTL-BUTTON-001",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "CTL-GAUGE-001",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "MEC-ROTOR-001",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "PC-01",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "PC-02",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "PC-03",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "PC-04",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "PC-05",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "PC-06",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "CSE-LUMINA-C01",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    },
+    {
+      "id": "CSE-LUMINA-P01",
+      "status": "EXISTING_SEPARATE_RECORD",
+      "details": "Refer to existing workshop reports; not automatically approved"
+    }
+  ],
+  "records": [
+    {
+      "id": "ARC-WALL-001",
+      "systemId": "ARC",
+      "name": "Panneau mural modulaire",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Habillage monumental démontable",
+      "dimensionsMm": {
+        "x": 1200,
+        "y": 240,
+        "z": 4500
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-LITHON",
+        "CSE-CERAM-X",
+        "CSE-BRONZIUM"
+      ],
+      "parts": [
+        "Ossature",
+        "parement",
+        "incrustations",
+        "fixations"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "ARC-FLOOR-001",
+      "systemId": "ARC",
+      "name": "Dalle de sol",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Continuité du dallage",
+      "dimensionsMm": {
+        "x": 1200,
+        "y": 1200,
+        "z": 80
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-LITHON",
+        "CSE-BRONZIUM"
+      ],
+      "parts": [
+        "Dalle",
+        "bordure",
+        "joint"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "ARC-DOOR-001",
+      "systemId": "ARC",
+      "name": "Porte de galerie",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Accès piéton",
+      "dimensionsMm": {
+        "x": 1600,
+        "y": 240,
+        "z": 2600
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-VITRION",
+        "CSE-BRONZIUM"
+      ],
+      "parts": [
+        "Dormant",
+        "vantail",
+        "vitrage",
+        "poignée",
+        "charnières"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "ARC-STAIR-001",
+      "systemId": "ARC",
+      "name": "Volée escalier",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Circulation verticale",
+      "dimensionsMm": {
+        "x": 1500,
+        "y": 3600,
+        "z": 2400
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-LITHON",
+        "CSE-INOX-D",
+        "CSE-BRONZIUM"
+      ],
+      "parts": [
+        "Marches",
+        "limons",
+        "garde-corps"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "ARC-ARCH-001",
+      "systemId": "ARC",
+      "name": "Arc monumental",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Encadrement architectural",
+      "dimensionsMm": {
+        "x": 3600,
+        "y": 450,
+        "z": 4200
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-LITHON",
+        "CSE-CERAM-X",
+        "CSE-BRONZIUM"
+      ],
+      "parts": [
+        "Voussoirs",
+        "claveau",
+        "incrustations"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "CLG-PUMP-001",
+      "systemId": "CLG",
+      "name": "Pompe centrifuge",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Circulation du refroidissement",
+      "dimensionsMm": {
+        "x": 1800,
+        "y": 950,
+        "z": 1250
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-ALUMION",
+        "CSE-BRONZIUM",
+        "CSE-ELASTRON"
+      ],
+      "parts": [
+        "Volute",
+        "moteur",
+        "arbre",
+        "accouplement",
+        "châssis",
+        "brides"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "CLG-VALVE-001",
+      "systemId": "CLG",
+      "name": "Vanne d’isolement",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Isolement visuel du réseau",
+      "dimensionsMm": {
+        "x": 650,
+        "y": 500,
+        "z": 850
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-BRONZIUM",
+        "CSE-ELASTRON"
+      ],
+      "parts": [
+        "Corps",
+        "brides",
+        "tige",
+        "volant",
+        "obturateur"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "CLG-TANK-001",
+      "systemId": "CLG",
+      "name": "Réservoir tampon",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Réserve du circuit auxiliaire",
+      "dimensionsMm": {
+        "x": 1800,
+        "y": 1800,
+        "z": 2400
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-VITRION",
+        "CSE-BRONZIUM"
+      ],
+      "parts": [
+        "Cuve",
+        "fonds",
+        "pieds",
+        "piquages",
+        "trappe"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "CLG-HX-001",
+      "systemId": "CLG",
+      "name": "Échangeur à plaques",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Échange thermique auxiliaire",
+      "dimensionsMm": {
+        "x": 1200,
+        "y": 850,
+        "z": 1800
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-ALUMION",
+        "CSE-ELASTRON"
+      ],
+      "parts": [
+        "Plaques",
+        "cadre",
+        "tirants",
+        "quatre raccords"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "CLG-TEE-001",
+      "systemId": "CLG",
+      "name": "Té de raccordement",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Division du réseau",
+      "dimensionsMm": {
+        "x": 900,
+        "y": 600,
+        "z": 314
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D"
+      ],
+      "parts": [
+        "Corps",
+        "trois extrémités"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "CLG-RED-001",
+      "systemId": "CLG",
+      "name": "Réducteur concentrique",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Transition de diamètre",
+      "dimensionsMm": {
+        "x": 500,
+        "y": 314,
+        "z": 314
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D"
+      ],
+      "parts": [
+        "Corps",
+        "extrémités"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "CLG-SUPPORT-001",
+      "systemId": "CLG",
+      "name": "Support de tuyauterie",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Support démontable",
+      "dimensionsMm": {
+        "x": 600,
+        "y": 450,
+        "z": 550
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-ELASTRON"
+      ],
+      "parts": [
+        "Selle",
+        "collier",
+        "pied",
+        "ancrages"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "PWR-CAB-001",
+      "systemId": "PWR",
+      "name": "Armoire électrique",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Distribution auxiliaire",
+      "dimensionsMm": {
+        "x": 1000,
+        "y": 600,
+        "z": 2100
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-ALUMION",
+        "CSE-CERAM-X"
+      ],
+      "parts": [
+        "Châssis",
+        "portes",
+        "poignées",
+        "ventilation",
+        "interfaces"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "PWR-TRAY-001",
+      "systemId": "PWR",
+      "name": "Chemin de câbles",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Acheminement des câbles",
+      "dimensionsMm": {
+        "x": 2000,
+        "y": 400,
+        "z": 120
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-ALUMION"
+      ],
+      "parts": [
+        "Longerons",
+        "traverses",
+        "supports"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "PWR-ISO-001",
+      "systemId": "PWR",
+      "name": "Sectionneur local",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Isolation électrique visuelle",
+      "dimensionsMm": {
+        "x": 300,
+        "y": 180,
+        "z": 400
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-CERAM-X",
+        "CSE-INOX-D",
+        "CSE-ELASTRON"
+      ],
+      "parts": [
+        "Boîtier",
+        "commande",
+        "connecteurs"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "CTL-CONSOLE-001",
+      "systemId": "CTL",
+      "name": "Console de supervision",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Supervision holographique",
+      "dimensionsMm": {
+        "x": 1800,
+        "y": 850,
+        "z": 1150
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-BRONZIUM",
+        "CSE-VITRION",
+        "CSE-CERAM-X"
+      ],
+      "parts": [
+        "Socle",
+        "pupitre",
+        "projecteurs",
+        "commandes"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "CTL-JBOX-001",
+      "systemId": "CTL",
+      "name": "Boîte de jonction",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Jonction de données",
+      "dimensionsMm": {
+        "x": 300,
+        "y": 160,
+        "z": 250
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-ALUMION",
+        "CSE-ELASTRON"
+      ],
+      "parts": [
+        "Boîtier",
+        "couvercle",
+        "presse-étoupes"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "BIO-PLANTER-001",
+      "systemId": "BIO",
+      "name": "Jardinière monumentale",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Support végétal",
+      "dimensionsMm": {
+        "x": 1400,
+        "y": 600,
+        "z": 650
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-LITHON",
+        "CSE-BRONZIUM"
+      ],
+      "parts": [
+        "Bac",
+        "bordure",
+        "substrat",
+        "drain"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "BIO-FILTER-001",
+      "systemId": "BIO",
+      "name": "Filtre irrigation",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Filtration décorative indépendante",
+      "dimensionsMm": {
+        "x": 500,
+        "y": 500,
+        "z": 900
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-VITRION",
+        "CSE-ELASTRON"
+      ],
+      "parts": [
+        "Cuve",
+        "cartouche",
+        "piquages"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "FUR-TABLE-001",
+      "systemId": "FUR",
+      "name": "Table de contrôle",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Poste de travail",
+      "dimensionsMm": {
+        "x": 1600,
+        "y": 800,
+        "z": 760
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-LITHON",
+        "CSE-BRONZIUM",
+        "CSE-INOX-D"
+      ],
+      "parts": [
+        "Plateau",
+        "piètement",
+        "incrustations"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "FUR-CHAIR-001",
+      "systemId": "FUR",
+      "name": "Siège opérateur",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Assise ergonomique",
+      "dimensionsMm": {
+        "x": 650,
+        "y": 650,
+        "z": 1100
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-ELASTRON",
+        "CSE-CERAM-X"
+      ],
+      "parts": [
+        "Assise",
+        "dossier",
+        "piètement",
+        "accoudoirs"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "VENT-GRILLE-001",
+      "systemId": "VENT",
+      "name": "Grille de ventilation",
+      "revision": "R1",
+      "status": "DESIGN_CANDIDATE_BATCH_01",
+      "function": "Diffusion d’air",
+      "dimensionsMm": {
+        "x": 800,
+        "y": 120,
+        "z": 400
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-ALUMION",
+        "CSE-INOX-D"
+      ],
+      "parts": [
+        "Cadre",
+        "ailettes",
+        "fixations"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "VENT-DUCT-001",
+      "systemId": "VENT",
+      "name": "Gaine rectangulaire",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Distribution d’air",
+      "dimensionsMm": {
+        "x": 1600,
+        "y": 500,
+        "z": 400
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-ALUMION"
+      ],
+      "parts": [
+        "Corps",
+        "brides",
+        "raidisseurs"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "SEC-SAS-001",
+      "systemId": "SEC",
+      "name": "Module de sas",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Séparation des zones",
+      "dimensionsMm": {
+        "x": 2400,
+        "y": 2200,
+        "z": 2900
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-VITRION",
+        "CSE-CERAM-X"
+      ],
+      "parts": [
+        "Cadre",
+        "portes",
+        "capteurs",
+        "signalisation"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "DEC-MOSAIC-001",
+      "systemId": "DEC",
+      "name": "Panneau mosaïque",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Décoration monumentale",
+      "dimensionsMm": {
+        "x": 2400,
+        "y": 90,
+        "z": 1600
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-CERAM-X",
+        "CSE-BRONZIUM",
+        "CSE-LITHON"
+      ],
+      "parts": [
+        "Support",
+        "tesselles",
+        "bordure"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "AET-CORE-001",
+      "systemId": "AET",
+      "name": "Cœur Aeternium fictif",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Représentation fictive abstraite",
+      "dimensionsMm": {
+        "x": 3200,
+        "y": 3200,
+        "z": 6000
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-VITRION",
+        "CSE-INOX-D",
+        "CSE-CERAM-X"
+      ],
+      "parts": [
+        "Enveloppe",
+        "structure",
+        "effets spectraux"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "AET-CONV-001",
+      "systemId": "AET",
+      "name": "Convertisseur fictif",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Conversion énergétique fictive",
+      "dimensionsMm": {
+        "x": 2200,
+        "y": 1500,
+        "z": 2600
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-BRONZIUM",
+        "CSE-CERAM-X",
+        "CSE-VITRION"
+      ],
+      "parts": [
+        "Châssis",
+        "coques",
+        "interfaces",
+        "hologramme"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "BIO-PLANT-001",
+      "systemId": "BIO",
+      "name": "Ficus architectural",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Végétation décorative",
+      "dimensionsMm": {
+        "x": 1600,
+        "y": 1600,
+        "z": 2800
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-LITHON"
+      ],
+      "parts": [
+        "Tronc",
+        "branches",
+        "feuilles"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "ARC-LIFT-001",
+      "systemId": "ARC",
+      "name": "Ascenseur panoramique",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Circulation verticale",
+      "dimensionsMm": {
+        "x": 2400,
+        "y": 2400,
+        "z": 3100
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-VITRION",
+        "CSE-BRONZIUM"
+      ],
+      "parts": [
+        "Cabine",
+        "portes",
+        "plancher",
+        "guides"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    },
+    {
+      "id": "ARC-RAIL-001",
+      "systemId": "ARC",
+      "name": "Garde-corps",
+      "revision": "R1",
+      "status": "PLANNED",
+      "function": "Protection visuelle des circulations",
+      "dimensionsMm": {
+        "x": 2000,
+        "y": 120,
+        "z": 1100
+      },
+      "coordinateSystem": "Blender Z-up; metres in model",
+      "materialIds": [
+        "CSE-INOX-D",
+        "CSE-BRONZIUM",
+        "CSE-VITRION"
+      ],
+      "parts": [
+        "Montants",
+        "main courante",
+        "remplissage"
+      ],
+      "textureSources": "CSE shared procedural R6; original design; no external photo license or bitmap claimed",
+      "ports": [],
+      "interfaceStatus": "TBD; no validated connection",
+      "maintenanceEnvelopeMm": null,
+      "designRationale": "Independent modular component; proportions proposed for HYDRA; no certified rating",
+      "alternatives": "Pending individual artistic review",
+      "toleranceTargetMm": 0.5,
+      "validationEvidence": [],
+      "limits": "Provisional visual concept; not manufacturing certification; no final placement"
+    }
+  ],
+  "batch01": [
+    "ARC-WALL-001",
+    "ARC-FLOOR-001",
+    "ARC-DOOR-001",
+    "CLG-PUMP-001",
+    "CLG-VALVE-001",
+    "CLG-TANK-001",
+    "CLG-HX-001",
+    "PWR-CAB-001",
+    "CTL-CONSOLE-001",
+    "BIO-PLANTER-001",
+    "VENT-GRILLE-001",
+    "FUR-TABLE-001"
+  ],
+  "policy": "No decimation, no assembly before user approval, fictional energy abstract; actual drawings and measured reports required."
+}
