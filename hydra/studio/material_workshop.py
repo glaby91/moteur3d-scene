@@ -8,7 +8,7 @@ canon=json.loads(Path(__file__).with_name('materials-canon.json').read_text())
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 # RGB linear artistic values, roughness, metallic, transmission, microtexture scale (m), bump (m)
 sys.path.insert(0,str(Path(__file__).parent))
-from cse_materials_r5 import params, shader
+from cse_materials_r6 import params, shader
 def cube(name,loc,dimensions,mat):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.dimensions=dimensions;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(mat);b=o.modifiers.new('Rounded edges','BEVEL');b.width=min(dimensions)*.12;b.segments=8;return o
 def sphere(name,loc,r,m):
@@ -30,7 +30,7 @@ for i,(rec,p) in enumerate(zip(canon['materials'],params)):
  cube(rec['id']+' / surface coupon',(x+.52,y,.06 if rec['id']=='CSE-VITRION' else .25),(.78,.78,.045 if rec['id']=='CSE-VITRION' else .45),m)
  label(rec['id'],(x,y-.78,.015),.19,white)
  label(' / '.join(rec['elements']),(x,y-1.04,.015),.12,white)
- info={**rec,'shader':{'baseColorLinear':p[0],'roughness':p[1],'metallic':p[2],'transmission':p[3],'featureScaleM':p[4],'bumpM':p[5]},'textureType':'shared R5 editable procedural object-space PBR nodes; no external bitmap maps baked yet','revision':'R5','validation':'design preview only; spectral RGB swatches remain nonphysical'}
+ info={**rec,'shader':{'baseColorLinear':p[0],'roughness':p[1],'metallic':p[2],'transmission':p[3],'featureScaleM':p[4],'bumpM':p[5]},'textureType':'shared R6 editable procedural object-space PBR nodes; no external bitmap maps baked yet','revision':'R6','validation':'design preview only; spectral RGB swatches remain nonphysical'}
  records.append(info)
  (out/(rec['id']+'.json')).write_text(json.dumps(info,indent=2))
 # Spectral display: discrete artistic RGB lines, not physically calculated dispersion.
