@@ -1,6 +1,6 @@
 {
   "id": "CSE-PHOTON-CAP",
-  "status": "Approved spectral concept; individual UHD models and drawings pending",
+  "status": "User accepted holographic visual concept; Blender geometry pending",
   "purpose": "Buffer temporary surplus electrical energy and return it to the fictional grid on demand",
   "states": [
     "charging",
@@ -37,7 +37,7 @@
     "control and monitoring"
   ],
   "validation": "Individual UHD geometry, real Blender renders, dimensioned visual design documentation and user acceptance before scene assembly; no actual optical storage performance claims.",
-  "revision": 3,
+  "revision": 4,
   "topology": "Parallel fictional energy bus with independently controlled modules; graded storage and response classes, no physical optical engineering specification",
   "modules": [
     {
@@ -101,5 +101,12 @@
       "relativeResponseRate": 1
     }
   ],
-  "spectralConvention": "Fictional mapping between equivalent capacitance class and visible resonance wavelength; normalized capacity and response values are artistic simulation parameters, not measured farads or physical optical performance."
+  "spectralConvention": "Fictional mapping between equivalent capacitance class and visible resonance wavelength; normalized capacity and response values are artistic simulation parameters, not measured farads or physical optical performance.",
+  "holographicInterface": {
+    "status": "artistically approved",
+    "local": "Independent crown-integrated projector per module, floating transparent readout, spectral color matched to module, charge ring, wavelength and relative capacity; detailed diagnostics on operator approach",
+    "global": "Floating transparent supervisory display with aggregate charge, photon confinement, fictional WARP index, available energy and trends",
+    "dataPolicy": "All numbers in concept art are illustrative; derive final readouts from bounded fictional simulation, not image labels.",
+    "physicalScreens": false
+  }
 }
