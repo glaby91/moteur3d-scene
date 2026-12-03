@@ -1,3 +1,5 @@
 R1 four suspended cyan crystals; three actual Blender views; user reference; no scene assembly.
 
 R2 artistic correction, 384 samples, independent review.
+
+R3 organic optical corrections.
