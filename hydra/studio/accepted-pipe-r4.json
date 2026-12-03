@@ -1,0 +1,11 @@
+{
+  "asset": "CLG-001",
+  "revision": "R4",
+  "status": "USER_ACCEPTED_ARTISTIC_BASE",
+  "runId": 47173722484,
+  "artifactId": 15759577219,
+  "sourceCommit": "5fc0630643a1926e00c573c9b67890bb93272997",
+  "evaluatedTriangles": 405616,
+  "acceptedScope": "Artistic base and reference geometry accepted by user; not industrial certification; future shared material refinements permitted",
+  "remaining": "Complete collision verification and final scene integration remain separate."
+}
