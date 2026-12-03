@@ -161,12 +161,13 @@ def build(id,M):
   return '90 degree hollow elbow; visual bore 290 mm',{'bendRadiusM':.45,'insideDiameterM':.29,'outsideDiameterM':.314},[{'position':[.45,0,0],'direction':[0,-1,0]},{'position':[0,.45,0],'direction':[-1,0,0]}]
  if id=='CTL-BUTTON-001':
   box('Mounting plate',(0,0,.002),(.042,.042,.004),A,.002)
-  cyl('Threaded housing core',(0,0,-.010),.0114,.025,S);helix('Housing thread',(0,0,-.021),.0118,.0015,14,.00045,S);torus('Retention ring',(0,0,.006),.0145,.002,B)
+  cyl('Threaded housing core',(0,0,-.010),.0114,.025,S);helix('Housing thread',(0,0,-.0175),.0115,.0015,11,.00035,S);torus('Retention ring',(0,0,.006),.0145,.002,B)
   cap=cyl('Red cap',(0,0,.012),.014,.011,R)
   cap['travel_target_m']=.0035
   moving=[cap]
   for r in (.003,.006,.009,.012):moving.append(torus('Grip ring',(0,0,.0175),r,.00035,R))
   for x,y in product((-.016,.016),repeat=2):slot_screw('Plate screw',(x,y,.005),.0025,S)
+  cyl('Thread runout collar',(0,0,-.019),.012,.003,S)
   box('Insulated contact housing',(0,0,-.025),(.022,.019,.012),E,.002)
   moving.append(cyl('Moving stem',(0,0,-.001),.004,.020,S))
   helix('Return spring',(0,0,-.015),.006,.002,6,.00045,S)
@@ -213,13 +214,22 @@ def build(id,M):
   for label,x,z,sz in [('PT-001 / CLG',0,.203,.009),('2.40 bar',-.021,.179,.016),('T 24.0 C',-.021,.157,.008),('ETAT NOMINAL',0,.112,.008)]:
    o=text('HOLO '+label,label,(x,-.020,z),sz,cyan,(math.pi/2,0,0));o['visual_only']=True
   def holo_line(name,pts,r=.0004):
-   o=sweep(name,pts,r,cyan);o['visual_only']=True;return o
+   c=bpy.data.curves.new(name,'CURVE');c.dimensions='3D';c.bevel_depth=r;c.bevel_resolution=4
+   sp=c.splines.new('POLY');sp.points.add(len(pts)-1)
+   for p,v in zip(sp.points,pts):p.co=(*v,1)
+   o=bpy.data.objects.new(name,c);bpy.context.scene.collection.objects.link(o);c.materials.append(cyan);o['visual_only']=True;return o
   holo_line('HOLO outline',[(-.069,-.019,.105),(.069,-.019,.105),(.069,-.019,.215),(-.069,-.019,.215),(-.069,-.019,.105)])
   holo_line('HOLO pressure trend',[(-.056+i*.112/40,-.021,.132+.003*math.sin(i*.65)+.0015*math.sin(i*1.7)) for i in range(41)])
   holo_line('HOLO chart baseline',[(-.056,-.021,.124),(.056,-.021,.124)])
   for i in range(24):
    t=math.radians(225-270*i/24);u=math.radians(225-270*(i+1)/24)
    if i<15:holo_line('HOLO pressure gauge segment',[(.041+.015*math.cos(t),-.021,.175+.015*math.sin(t)),(.041+.015*math.cos(u),-.021,.175+.015*math.sin(u))],.00065)
+  for i in range(7):
+   t=math.radians(225-270*i/6)
+   holo_line('HOLO gauge tick',[(.041+.018*math.cos(t),-.021,.175+.018*math.sin(t)),(.041+.020*math.cos(t),-.021,.175+.020*math.sin(t))],.00025)
+  holo_line('HOLO chart vertical axis',[(-.056,-.021,.124),(-.056,-.021,.143)],.00025)
+  for label,x,z in [('bar',-.047,.145),('t',.058,.122)]:
+   o=text('HOLO axis '+label,label,(x,-.021,z),.004,cyan,(math.pi/2,0,0));o['visual_only']=True
   for x in (-.024,.024):holo_line('HOLO projection trace',[(x,-.013,.084),(x,-.018,.105)],.00015)
   return 'Smart pressure transmitter with independent holographic telemetry; illustrative reading',{'bodyWidthM':.088,'bodyDepthM':.064,'processBoreM':.008},[{'type':'illustrative hollow process port','position':[0,0,-.032],'direction':[0,0,-1]},{'type':'data and auxiliary power','position':[0,.041,.032],'direction':[0,1,0]}]
  if id=='ARC-LAMP-001':
@@ -424,17 +434,26 @@ for id in families[family]:
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
  if id=='CTL-GAUGE-001':center.z=.09;extent=.31
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R9','furniture':'R8','networks':'R6','machines':'R7','instruments':'R6'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R9','furniture':'R8','networks':'R6','machines':'R7','instruments':'R7'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
  if id=='CTL-BUTTON-001':
   root=bpy.data.objects.get('Button moving group');scene.frame_set(1);a=root.location.z;scene.frame_set(25);b=root.location.z;scene.frame_set(1);report['animatedTravelM']=abs(b-a);assert abs(report['animatedTravelM']-.0035)<1e-7
-  report['travelLimitations']='Verified transform displacement only; no spring compression, interference or electrical continuity validation.'
+  # Sample moving cap clearance from mounting plate using evaluated world bounds.
+  cap=bpy.data.objects.get('Red cap');plate=bpy.data.objects.get('Mounting plate');clearances=[]
+  for frame in range(1,50):
+   scene.frame_set(frame);bpy.context.view_layer.update()
+   cap_min=min((cap.matrix_world@Vector(v)).z for v in cap.bound_box)
+   plate_max=max((plate.matrix_world@Vector(v)).z for v in plate.bound_box)
+   clearances.append(cap_min-plate_max)
+  scene.frame_set(1)
+  report['capPlateClearanceM']=min(clearances);report['clearanceSamples']=len(clearances)
+  report['travelLimitations']='Transform displacement and axial cap-to-plate clearance only; no full collision, spring compression or electrical continuity validation.'
  folder=out/id;folder.mkdir(exist_ok=True);(folder/'report.json').write_text(json.dumps(report,indent=2))
  scene.render.engine='CYCLES';scene.cycles.samples=512;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.015;scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.13,.13,.13)
  for p,power,size in [((3,-4,5),1200,4),((-4,1,3),900,3),((1,4,2),650,3)]:
   d=bpy.data.lights.new('Softbox','AREA');d.energy=power*extent**2;d.size=size*extent;o=bpy.data.objects.new('Softbox',d);scene.collection.objects.link(o);o.location=center+Vector(p)*extent;o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
  d=bpy.data.cameras.new('Review camera');cam=bpy.data.objects.new('Review camera',d);scene.collection.objects.link(cam);scene.camera=cam;d.type='ORTHO';d.ortho_scale=extent*2.08
  for j,(name,vec) in enumerate([('perspective',(2,-3,2)),('front',(0,-4,0)),('top',(0,0,4)),('detail',(2,-3,1))]):
-  cam.location=center+Vector(vec)*extent;d.ortho_scale=extent*(1.15 if name=='detail' else 2.08);cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler()
+  cam.location=center+Vector(vec)*extent;d.ortho_scale=extent*(1.65 if name=='detail' and id=='CTL-GAUGE-001' else 1.15 if name=='detail' else 2.08);cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler()
   if j==0:bpy.ops.wm.save_as_mainfile(filepath=str(folder/(id+'.blend')))
   scene.render.filepath=str(folder/(name+'.png'));bpy.ops.render.render(write_still=True)
  print(id,report['triangles'],flush=True)
