@@ -46,25 +46,35 @@ for i,(x,y,z,r,h) in enumerate(layout):
  edges=set()
  for face in faces:
   for a,b in zip(face,face[1:]+face[:1]):edges.add(tuple(sorted((a,b))))
- line('Luminous faceted edges',[[v[a],v[b]] for a,b in sorted(edges)],.0024,edge,root)
- # Local branching webs inside individual triangular cones, avoiding radial convergence.
+ line('Luminous faceted edges',[[v[a],v[b]] for a,b in sorted(edges)],.0016,edge,root)
+ # Curved fracture membranes with coherent branching along their boundaries.
  paths=[];sheets=[];sf=[]
- for j in range(110):
+ for j in range(18):
   a,b,c=[Vector(v[k]) for k in rng.choice(faces)]
   def inner():
    u=rng.random();w=rng.random()
    if u+w>1:u,w=1-u,1-w
-   return (a*(1-u-w)+b*u+c*w)*rng.uniform(.48,.92)
-  start,end=inner(),inner()
-  pts=[start.lerp(end,k/8) for k in range(9)]
-  paths.append(pts)
-  if j%2==0:paths.append([pts[4],inner(),inner()])
-  if j%5==0:
-   base=len(sheets);sheets.extend([tuple(inner()) for k in range(3)]);sf.append((base,base+1,base+2))
- line('Local luminous branching web',paths,.00048,cyan,root)
- veil=material('Translucent luminous internal facets '+str(i),(.01,.38,.55),.45,0,.7)
- n=veil.node_tree.nodes;l=veil.node_tree.links;p=n.get('Principled BSDF');tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');mx.inputs[0].default_value=.85;l.new(p.outputs[0],mx.inputs[1]);l.new(tr.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n.get('Material Output').inputs[0])
- o=mesh('Internal luminous sheets',sheets,sf,veil);o.parent=root
+   return (a*(1-u-w)+b*u+c*w)*rng.uniform(.40,.94)
+  A,B,C,D=[inner() for k in range(4)]
+  base=len(sheets);N=24;K=12
+  for t in range(N+1):
+   u=t/N
+   for k in range(K+1):
+    w=k/K;pt=A.lerp(B,u).lerp(C.lerp(D,u),w)
+    # Convex interpolation remains within local cone.
+    pt=pt.lerp((a+b+c)*.20,.12*(.5+.5*math.sin(13*u+7*w+j))*math.sin(math.pi*w))
+    sheets.append(tuple(pt))
+  for t in range(N):
+   for k in range(K):
+    z=base+t*(K+1)+k;sf.append((z,z+1,z+K+2,z+K+1))
+  paths.append([sheets[base+t*(K+1)] for t in range(N+1)])
+  paths.append([sheets[base+t*(K+1)+K] for t in range(N+1)])
+ line('Curved luminous fracture boundaries',paths,.00075,cyan,root)
+ veil=material('Organic luminous fracture membrane '+str(i),(.005,.36,.48),.40,0,1.3)
+ n=veil.node_tree.nodes;l=veil.node_tree.links;p=n.get('Principled BSDF');tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader')
+ tc=n.new('ShaderNodeTexCoord');noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=7;noise.inputs['Detail'].default_value=5;l.new(tc.outputs['Generated'],noise.inputs['Vector'])
+ ramp=n.new('ShaderNodeMapRange');ramp.inputs['To Min'].default_value=.55;ramp.inputs['To Max'].default_value=.97;l.new(noise.outputs['Fac'],ramp.inputs['Value']);l.new(ramp.outputs[0],mx.inputs[0]);l.new(p.outputs[0],mx.inputs[1]);l.new(tr.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n.get('Material Output').inputs[0])
+ o=mesh('Organic fracture membranes',sheets,sf,veil);o.parent=root
  root.rotation_euler=(.08*i,.12*(-1)**i,.22*i);root.keyframe_insert(data_path='rotation_euler',frame=1);root.rotation_euler.z+=math.radians(12 if i%2 else -9);root.keyframe_insert(data_path='rotation_euler',frame=241)
 scene=bpy.context.scene;scene.frame_set(1);scene.frame_end=241
 # Genuine evaluated mesh inventory, excluding studio.
@@ -72,7 +82,7 @@ dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update();parts=[
 for o in scene.objects:
  if o.type not in ('MESH','CURVE'):continue
  ev=o.evaluated_get(dg);m=ev.to_mesh();m.calc_loop_triangles();assert len(m.vertices)>0 and all(math.isfinite(c) for v in m.vertices for c in v.co);parts.append({'name':o.name,'triangles':len(m.loop_triangles)});ev.to_mesh_clear()
-(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-C01','revision':'R2','status':'UNREVIEWED','crystals':4,'layoutM':layout,'pedestalM':[1.3,.85,.144],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
+(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-C01','revision':'R3','status':'UNREVIEWED','crystals':4,'layoutM':layout,'pedestalM':[1.3,.85,.144],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
 ground=material('Studio dark floor',(.075,.085,.09),.28)
 box('Studio ground',(0,0,-.045),(12,12,.08),ground)
 def area(name,p,t,power,size,color):
