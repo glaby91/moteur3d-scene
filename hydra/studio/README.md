@@ -1,0 +1,34 @@
+# CSE ASSETS UHD — méthode de fabrication
+Projet CSE HYDRA-00-ALPHA. Master artistique indépendant de CSE WARP. Aucun plafond bloquant; seuil indicatif 100 millions de triangles évalués, instances incluses. Pas de décimation avant conversion par backend.
+## Processus par référence
+1. Collecter plans cotés, photos, modèles CAO et textures; consigner URL, licence, auteur, version, unités et dimensions. Ne pas redistribuer sans droits; distinguer référence et import réel.
+2. Concevoir la pièce en UHD dans Blender, en mètres, avec origine, axes, surfaces, chanfreins, UV et matériaux PBR. Référence indépendante et réutilisable.
+3. Décomposer toute machine en pièces: enveloppe, visserie, boutons, joints, supports, capteurs, affichages, connecteurs, composants internes visibles. Aucun objet monolithique si des pièces indépendantes sont nécessaires.
+4. Définir les ports: position locale, normale sortante, type, diamètre nominal, interface, dégagement. Assemblage par transformation des ports et non par approximation visuelle.
+5. Contrôler et corriger la pièce, puis simuler son assemblage et son contexte. Captures Blender réelles uniquement pour validation; concepts IA séparés.
+6. Versionner le .blend, paramètres, provenance, rapport, rendus et exports. Conserver les sources modifiables. Publier les gros fichiers via artifacts ou stockage adapté, ne pas gonfler inutilement Git.
+## Programme de 1000 contrôles/itérations par référence
+| Domaine | Budget |
+|---|---:|
+| Forme et proportions | 200 |
+| Géométrie, finitions, normales, UV | 200 |
+| Emboîtements, ports, collisions, dégagements | 200 |
+| Matériaux, textures et éclairages | 150 |
+| Détails fonctionnels et ergonomie | 150 |
+| Vues, composition et inspection visuelle | 100 |
+Chaque passe identifie le test, les paramètres, le résultat, le défaut et la correction éventuelle. Distinguer échantillons, tests, variantes et véritables itérations de correction. Ne jamais annoncer 1000 passes réalisées si seuls 1000 points ont été échantillonnés. Pas d'acceptation artistique automatique.
+## Ordre de fabrication
+- Tuyauterie : tube droit, coude, té, réducteur, soudure, bride percée, joint, goujon, écrou, rondelle, vanne, capteur, support.
+- Machines : pompe, moteur, convertisseur, collecteur, instrumentation; sous-ensembles avec interfaces.
+- Architecture : pilier, chapiteau, arc, panneaux céramique, mosaïque, corniche, menuiserie, vitrage, garde-corps, escalier, luminaire.
+- Mobilier : console soviétique, siège, banquette, table, rangement; boutons, jauges, écrans et fixations séparés.
+- Vie : plantes, jardinières, objets du quotidien, détails de service.
+- Assemblage : baie, salle, réseau, galerie, niveau, complexe; revue visuelle avant export WARP.
+## État factuel
+- master-budget.json : plafond supprimé, seuil 100M indicatif.
+- assembly-spec.json : contrat des pièces et ports, spécification à implémenter.
+- pipe_kit.py : premier assemblage Blender, pièces séparées, brides percées, 1000 échantillons d'alignement analytique du joint uniquement. Pas encore de validation mécanique/artistique complète ni import CAO externe.
+- Workflow HYDRA UHD component workshop : premier lancement [47139619493](https://github.com/glaby91/moteur3d-scene/actions/runs/47139619493).
+- Three.js preview : chaîne GLB et six captures validée techniquement, qualité artistique non acceptée.
+## Règles de publication
+Branche feature/hydra-01-master uniquement. Aucun changement de main ni compilation WARP. Le master reste UHD. Les budgets et LOD propres aux backends seront appliqués lors de la conversion. Inscription exacte CSE HYDRA-00-ALPHA; logo réservé, pas de logo inventé.
