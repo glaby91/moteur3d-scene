@@ -1,3 +1,4 @@
 Render actual HYDRA geometry in Blender from three interior viewpoints before artistic rebuild.
 Architectural infill review: continuous wall bays, service decks, collector, distribution cabinets, ceiling and utility networks.
 Full HD 1920x1080 real Cycles renders, three viewpoints.
+R7: actual expanded master, 20 distinct interior viewpoints, Full HD.
