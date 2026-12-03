@@ -43,3 +43,8 @@ Avant présentation d'une référence à l'utilisateur :
 - N'attribuer le statut PRET_POUR_REVUE qu'après inspection réelle et absence de défaut majeur identifié; si la revue reste impossible, noter NON_VERIFIE. Ne pas promettre une perfection absolue.
 - Présenter à l'utilisateur uniquement les candidats suffisamment aboutis, avec rendus réels, fiches cotées, matériaux CSE et textures, justification, nombre de triangles et fichier source.
 - L'utilisateur décide de l'acceptation artistique finale. Aucun assemblage général sans cette validation. Le master reste UHD sans plafond bloquant; aucune modification de WARP.
+
+
+## Standard de définition industrielle
+
+Le niveau cible est un dossier de définition permettant à un fabricant de comprendre et reproduire les pièces conventionnelles après validation technique. Voir [industrial-definition-standard.json](industrial-definition-standard.json). Les matériaux fictifs et la conversion Aeternium restent explicitement fictifs. Aucun prototype Blender ne vaut certification de fabrication. Plans cotés, nomenclatures, interfaces, coupes, tolérances, rendus réels et contrôles doivent être cohérents. Le STEP exige une véritable géométrie CAO, pas un simple renommage de maillage.
