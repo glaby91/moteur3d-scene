@@ -4,3 +4,4 @@ Revision 3: native geometry, materials and lights; no scene publication.
 Revision 4: isolated WARP scene package candidate.
 Revision 5: restore camera and environment libraries, spawn inside HYDRA.
 Revision 6: actual m3d-cameras-v1 position schema and four interior views.
+Revision 7: 24 furnished rooms, 100 constructive layers, architectural infill. Generate master before visual review.
