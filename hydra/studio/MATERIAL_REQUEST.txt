@@ -1,1 +1,3 @@
 Build eight editable material assets and six spectral-line swatches; render full HD.
+
+R2: distinct material finishes and contrast transmission review.
