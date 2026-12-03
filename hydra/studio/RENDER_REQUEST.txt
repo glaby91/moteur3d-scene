@@ -1,2 +1,3 @@
 Architectural preview 01: six Full HD views and actual GLB export.
 Retry 02: pin Ubuntu 24.04 for Chromium.
+Retry 03: direct framebuffer PNG, GLB first, retain partial artifacts.
