@@ -103,7 +103,7 @@ for i,(x,y,z,r,h) in enumerate(layout):
  post=min(cradle_posts,key=lambda p:(p[0]-contact.x)**2+(p[1]-contact.y)**2)
  direction=Vector((post[0]-contact.x,post[1]-contact.y,0)).normalized()
  tip=contact+direction*collar_radius*1.04
- line('R2 pedestal-to-crystal support tether %02d'%(i+1),[(post[0],post[1],contact.z),tuple(tip)],.0032,black)
+ line('R2 pedestal-to-crystal support tether %02d'%(i+1),[[(post[0],post[1],contact.z),tuple(tip)]],.0032,black)
 scene=bpy.context.scene;scene.frame_set(1);scene.frame_end=241
 # Genuine evaluated mesh inventory, excluding studio.
 dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update();parts=[]
