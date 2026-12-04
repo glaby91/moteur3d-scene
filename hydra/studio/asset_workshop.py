@@ -160,7 +160,13 @@ def build(id,M):
   hollow_elbow(clean)
   for loc,axis in [((.45,0,0),'Y'),((0,.45,0),'X')]:
    annular('Machined end collar',[(.145,-.009),(.145,.009),(.155,.009),(.159,.005),(.159,-.005),(.155,-.009)],S,segments=128,location=loc,axis=axis)
-  return '90 degree hollow elbow; visual bore 290 mm',{'bendRadiusM':.45,'insideDiameterM':.29,'outsideDiameterM':.314},[{'type':'CLG proposed','position':[.45,0,0],'direction':[0,1,0],'nominalBoreM':.29,'outsideDiameterM':.314,'status':'proposed; no mating validation'},{'type':'CLG proposed','position':[0,.45,0],'direction':[-1,0,0],'nominalBoreM':.29,'outsideDiameterM':.314,'status':'proposed; no mating validation'}]
+   for j in range(8):
+    a=math.tau*j/8
+    if axis=='Y':p=(loc[0]+.142*math.cos(a),loc[1]-.014,loc[2]+.142*math.sin(a))
+    else:p=(loc[0]-.014,loc[1]+.142*math.cos(a),loc[2]+.142*math.sin(a))
+    torus('R2 elbow flange washer',p,.010,.0012,B,axis)
+    cyl('R2 elbow flange stud',p,.0065,.012,B,axis,8)
+  return '90 degree hollow elbow with eight visual retaining studs per end; visual bore 290 mm',{'bendRadiusM':.45,'insideDiameterM':.29,'outsideDiameterM':.314},[{'type':'CLG proposed','position':[.45,0,0],'direction':[0,1,0],'nominalBoreM':.29,'outsideDiameterM':.314,'status':'proposed; no mating validation'},{'type':'CLG proposed','position':[0,.45,0],'direction':[-1,0,0],'nominalBoreM':.29,'outsideDiameterM':.314,'status':'proposed; no mating validation'}]
  if id=='CTL-BUTTON-001':
   box('Mounting plate',(0,0,.002),(.042,.042,.004),A,.002)
   cyl('Threaded housing core',(0,0,-.010),.0114,.025,S);helix('Housing thread',(0,0,-.0175),.0115,.0015,11,.00035,S);torus('Retention ring',(0,0,.006),.0145,.002,B)
@@ -213,6 +219,12 @@ def build(id,M):
   field=material('Transparent holographic field',(.008,.045,.08),.5)
   n=field.node_tree.nodes;l=field.node_tree.links;p=n.get('Principled BSDF');tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');mx.inputs[0].default_value=.88;l.new(p.outputs[0],mx.inputs[1]);l.new(tr.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n.get('Material Output').inputs[0])
   d=bpy.data.meshes.new('Virtual display surface');d.from_pydata([(-.069,-.018,.105),(.069,-.018,.105),(.069,-.018,.215),(-.069,-.018,.215)],[],[(0,1,2,3)]);d.update();o=bpy.data.objects.new('HOLO transparent field',d);bpy.context.scene.collection.objects.link(o);d.materials.append(field);o['visual_only']=True
+  # R2: the transparent display has a real bezel and two short supports into the sensor body.
+  for x in (-.073,.073):
+   box('R2 telemetry display side bezel',(x,-.014,.160),(.008,.010,.112),S,.002)
+  for x in (-.058,.058):
+   box('R2 telemetry display mounting standoff',(x,-.010,.088),(.008,.014,.038),B,.002)
+  box('R2 telemetry display lower yoke',(0,-.010,.104),(.118,.014,.008),S,.002)
   for label,x,z,sz in [('PT-001 / CLG',0,.203,.009),('2.40 bar',-.021,.179,.016),('T 24.0 C',-.021,.157,.008),('ETAT NOMINAL',0,.112,.008)]:
    o=text('HOLO '+label,label,(x,-.020,z),sz,cyan,(math.pi/2,0,0));o['visual_only']=True
   def holo_line(name,pts,r=.0004):
@@ -354,6 +366,12 @@ def build(id,M):
    bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
    for q in d.polygons:q.use_smooth=len(q.vertices)==4
    foot=oval_shell('Integrated bronze footing',[(.17,.21,0),(.18,.22,.006),(.17,.21,.018)],B);foot.location.x=sign*.72
+  # Fine bronze perimeter inlay makes the seat read as a finished HYDRA furniture piece.
+  seat_inlay=[(1.085*math.cos(math.tau*j/128),.275*math.sin(math.tau*j/128),.476) for j in range(129)]
+  sweep('R2 continuous bronze seat perimeter inlay',seat_inlay,.0018,B)
+  for sign in (-1,1):
+   for y in (-.19,.19):
+    cyl('R2 sculpted pier fixing cap',(sign*.72,y,.354),.012,.004,B,'Z',48)
   # Nonperiodic mineral vein network: warped Voronoi distance-to-edge, broken by a second noise field.
   warp=n.new('ShaderNodeTexNoise');warp.inputs['Scale'].default_value=4.8;warp.inputs['Detail'].default_value=5;l.new(tc.outputs['Object'],warp.inputs['Vector'])
   sc=n.new('ShaderNodeVectorMath');sc.operation='SCALE';sc.inputs['Scale'].default_value=.18;l.new(warp.outputs['Color'],sc.inputs[0])
@@ -443,7 +461,7 @@ for id in families[family]:
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
  if id=='CTL-GAUGE-001':center.z=.09;extent=.31
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R10','furniture':'R9','networks':'R7','machines':'R8','instruments':'R8'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'RENDERED_UNREVIEWED','limits':'Regenerated Blender source; no external CAD, physical certification, 1000 iterations, interface mating or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R10','furniture':'R10','networks':'R8','machines':'R8','instruments':'R9'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'RENDERED_UNREVIEWED','limits':'Regenerated Blender source; no external CAD, physical certification, 1000 iterations, interface mating or artistic acceptance claimed.'}
  if id=='CTL-BUTTON-001':
   root=bpy.data.objects.get('Button moving group');scene.frame_set(1);a=root.location.z;scene.frame_set(25);b=root.location.z;scene.frame_set(1);report['animatedTravelM']=abs(b-a);assert abs(report['animatedTravelM']-.0035)<1e-7
   # Sample moving cap clearance from mounting plate using evaluated world bounds.
