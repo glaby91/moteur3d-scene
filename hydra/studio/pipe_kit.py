@@ -53,6 +53,13 @@ def tube(name,z0,z1):
 tube('Straight tube A',-1,-.087);tube('Straight tube B',.087,1)
 flange('Flange A',-.047);flange('Flange B',.047)
 lathe('Gasket',[(.145,-.007),(.195,-.007),(.195,.007),(.145,.007)],rubber)
+# R2: flush turned registers and bronze witness grooves finish both tube ends inside nominal OD.
+for side in (-1,1):
+ z=side*.964
+ lathe('R2 terminal register',[(.151,z-.028),(.157,z-.028),(.157,z+.028),(.151,z+.028)],polished)
+ for offset in (-.021,.021):
+  zz=z+offset
+  lathe('R2 terminal witness groove',[(.156,zz-.002),(.157,zz-.002),(.157,zz+.002),(.156,zz+.002)],bronze,256)
 for i in range(12):
  a=math.tau*i/12;x,y=.211*math.cos(a),.211*math.sin(a)
  cylinder('Stud core %02d'%i,.0102,.27,(x,y,0),polished,96)
@@ -120,7 +127,7 @@ dg=bpy.context.evaluated_depsgraph_get();tri=0
 for o in scene.objects:
  if o.type=='MESH' and not o.hide_render:
   ev=o.evaluated_get(dg);m=ev.to_mesh();m.calc_loop_triangles();tri+=len(m.loop_triangles);ev.to_mesh_clear()
-report={'asset':'pipe-flange-assembly-v4','evaluatedTriangles':tri,'distinctMatingSamples':len(checks),'maxMatingErrorM':max(checks),'scope':'gasket face alignment only; not full mechanical or artistic validation','changes':['profile edge shading isolation','continuous tube wall profile','refined weld ripple','satin ceramic bands','larger CSE legend','384 adaptive samples','nut washer contact correction'],'sourceReferences':['https://www.zelentech.co/fr/tools/cad/','https://polyhaven.com/license'],'provenance':'original stylized dimensions; no external CAD imported yet'}
+report={'asset':'pipe-flange-assembly-v5','revision':'v5','evaluatedTriangles':tri,'distinctMatingSamples':len(checks),'maxMatingErrorM':max(checks),'scope':'gasket face alignment only; not full mechanical or artistic validation','changes':['R2 flush end registers and bronze witness grooves','profile edge shading isolation','continuous tube wall profile','refined weld ripple','satin ceramic bands','larger CSE legend','384 adaptive samples','nut washer contact correction'],'sourceReferences':['https://www.zelentech.co/fr/tools/cad/','https://polyhaven.com/license'],'provenance':'original stylized dimensions; no external CAD imported yet'}
 # Evaluated geometry inspection, not just ideal mathematical profiles.
 bpy.context.view_layer.update()
 dg=bpy.context.evaluated_depsgraph_get()
