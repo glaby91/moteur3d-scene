@@ -2,7 +2,14 @@
 
 def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math):
     """Add restrained R2 identity and finish cues inside the catalog envelope."""
-    dims = [float(v) / 1000.0 for v in rec["dimensionsMm"]]
+    raw_dims = rec["dimensionsMm"]
+    if isinstance(raw_dims, str):
+        parts = raw_dims.lower().replace("×", "x").replace("mm", "").split("x")
+        dims = [float(part.strip().replace(",", ".")) / 1000.0 for part in parts]
+    else:
+        dims = [float(v) / 1000.0 for v in raw_dims]
+    if len(dims) != 3:
+        raise ValueError(f"Expected 3 dimensions for {target}, got {raw_dims!r}")
     dx, dy, dz = dims
     if not (dx > 0 and dy > 0 and dz > 0):
         raise ValueError(f"Invalid HYDRA envelope for {target}: {dims}")
