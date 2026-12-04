@@ -1,0 +1,4 @@
+HYDRA planter refinement — 2026-12-04
+Asset: BIO-PLANTER-001 R6
+Replace the pointed uniform rosettes with layered, broader foliage, green stems, and a continuous lower plinth detail.
+Generate the Blender master, hero/front/top 1080p renders, envelope sheet, and reopen/audit report.

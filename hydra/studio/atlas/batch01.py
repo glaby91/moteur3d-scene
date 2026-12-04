@@ -172,32 +172,39 @@ elif target=='CTL-CONSOLE-001':
 elif target=='BIO-PLANTER-001':
  # The bed is intentionally lower so foliage occupies the remaining envelope.
  box('Planter base',(0,0,.055),(1.4,.60,.11),'LITHON',.025)
- for x in (-.675,.675):box('Mineral end wall',(x,0,.215),(.05,.60,.32),'LITHON',.012)
- for y in (-.275,.275):box('Mineral side wall',(0,y,.215),(1.30,.05,.32),'LITHON',.012)
+ for x in (-.675,.675):box('Mineral end wall',(x,0,.215),(.046,.60,.32),'LITHON',.012)
+ for y in (-.275,.275):box('Mineral side wall',(0,y,.215),(1.30,.046,.32),'LITHON',.012)
  for y in (-.275,.275):box('Bronze rim',(0,y,.385),(1.4,.05,.045),'BRONZIUM')
  for x in (-.675,.675):box('Bronze end rim',(x,0,.385),(.05,.50,.045),'BRONZIUM')
+ for y in (-.28,.28):box('Bronze lower plinth rail',(0,y,.078),(1.38,.040,.070),'BRONZIUM',.006)
+ for x in (-.68,.68):box('Bronze lower end rail',(x,0,.078),(.040,.56,.070),'BRONZIUM',.006)
  box('Rich visible planting soil',(0,0,.285),(1.27,.47,.10),'ELASTRON',.018)
  soil=canonical_material('CSE-ELASTRON');soil.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.12,.075,.035,1)
  # Pebble-sized soil highlights make the fill read as substrate at the review scale.
  for i in range(32):
   x=-.59+(i%8)*.168;y=-.19+(i//8)*.12;z=.342+.006*math.sin(i*1.7)
   bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1,location=(x,y,z));o=bpy.context.object;o.name='Visible soil aggregate';o.scale=(.027,.018,.008);o.data.materials.append(M['LITHON'] if i%3 else M['BRONZIUM'])
- # Ten compact plant clumps with tapered stems and broad, double-sided leaves.
- stem_objects=[];leaf_verts=[];leaf_faces=[]
+ # Layered foliage and green stems give the raised bed a living, varied silhouette.
+ leaf_verts=[];leaf_faces=[];leaf_tones=[]
+ stem=bpy.data.materials.new('Plant stems');stem.use_nodes=True
+ stem_shader=stem.node_tree.nodes.get('Principled BSDF');stem_shader.inputs['Base Color'].default_value=(.055,.16,.045,1);stem_shader.inputs['Roughness'].default_value=.58;M['PLANT-STEM']=stem
+ foliage_mats=[]
+ for name,color in [('Foliage deep green',(.025,.12,.035,1)),('Foliage leaf green',(.055,.24,.065,1)),('Foliage sunlit green',(.12,.34,.09,1))]:
+  mat=bpy.data.materials.new(name);mat.use_nodes=True;shader=mat.node_tree.nodes.get('Principled BSDF');shader.inputs['Base Color'].default_value=color;shader.inputs['Roughness'].default_value=.40;foliage_mats.append(mat)
  for ix,x0 in enumerate((-.48,-.24,0,.24,.48)):
   for iy,y0 in enumerate((-.055,.055)):
-   base=Vector((x0,y0,.338));height=.20
-   cyl('Upright planting stem',(x0,y0,.338+height/2),.009,height,'BRONZIUM',segments=12)
-   for k in range(14):
-    a=math.tau*k/14+.23*(ix+iy);tilt=.42+.10*((k+ix)%3)
-    direction=Vector((math.cos(a)*tilt,math.sin(a)*tilt,.88)).normalized()
-    length=.209+.005*((k+2*ix+iy)%3);width=.070
-    origin=base+Vector((0,0,height*.48))+direction*.015
+   base=Vector((x0,y0,.338));height=.21
+   cyl('Living green planting stem',(x0,y0,.338+height/2),.009,height,'PLANT-STEM',segments=12)
+   for k in range(20):
+    a=math.tau*k/20+.27*(ix+iy);tilt=.55+.08*((k+ix)%3)
+    direction=Vector((math.cos(a)*tilt,math.sin(a)*tilt,.82)).normalized()
+    length=.175+.0095*((k+2*ix+iy)%5);width=.085
+    origin=base+Vector((0,0,height*(.34+.25*((k%4)/3))))+direction*.015
     side=Vector((-direction.y,direction.x,0)).normalized()
-    start=len(leaf_verts);rows=6
+    start=len(leaf_verts);rows=8;leaf_tones.append((k+ix+iy)%3)
     for surface in (1,-1):
      for r in range(rows):
-      t=r/(rows-1);w=width*(math.sin(math.pi*t)**.72)
+      t=r/(rows-1);w=width*(math.sin(math.pi*t)**.50)
       ridge=origin+direction*(length*t)+Vector((0,0,.012*math.sin(math.pi*t)*surface))
       for side_sign in (-1,0,1):
        point=ridge+side*(w*.5*side_sign)+Vector((0,0,-.009*abs(side_sign)*math.sin(math.pi*t)*surface))
@@ -209,9 +216,8 @@ elif target=='BIO-PLANTER-001':
        leaf_faces.append(face if surface==1 else tuple(reversed(face)))
  leaf_mesh=bpy.data.meshes.new('Joined broad foliage');leaf_mesh.from_pydata(leaf_verts,[],leaf_faces);leaf_mesh.update()
  foliage=bpy.data.objects.new('Dense green foliage',leaf_mesh);bpy.context.collection.objects.link(foliage)
- green=bpy.data.materials.new('Architectural foliage');green.use_nodes=True
- leaf_shader=green.node_tree.nodes.get('Principled BSDF');leaf_shader.inputs['Base Color'].default_value=(.045,.23,.065,1);leaf_shader.inputs['Roughness'].default_value=.38
- leaf_mesh.materials.append(green)
+ for mat in foliage_mats:leaf_mesh.materials.append(mat)
+ for poly in leaf_mesh.polygons:poly.material_index=leaf_tones[poly.index//28]
  import bmesh
  bm=bmesh.new();bm.from_mesh(leaf_mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(leaf_mesh);bm.free()
  port('DRAIN',[0,0,0],[0,0,-1],'BIO',.025)
