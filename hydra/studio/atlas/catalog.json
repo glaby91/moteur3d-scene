@@ -100,8 +100,8 @@
       "id": "ARC-WALL-001",
       "systemId": "ARC",
       "name": "Panneau mural modulaire",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Habillage monumental démontable",
       "dimensionsMm": {
         "x": 1200,
@@ -140,36 +140,46 @@
         "run": 47217659719
       },
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 5/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-ARC-WALL-001-R5",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-ARC-WALL-001-6",
+        "artifactId": 15881832517,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 55152,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1200,
+          240.00001525878906,
+          4500
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
+        "reviewedRevision": "R6",
         "score10": 5,
         "decision": "REWORK_REQUIRED",
-        "note": "Habillage vertical répétitif et plat; panneaux, joints et attaches ne structurent pas la façade.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Les joints et attaches structurent mieux le panneau, mais la façade reste très plane et répétitive.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "ARC-FLOOR-001",
       "systemId": "ARC",
       "name": "Dalle de sol",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Continuité du dallage",
       "dimensionsMm": {
         "x": 1200,
@@ -206,36 +216,46 @@
         "run": 47217659719
       },
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 5/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-ARC-FLOOR-001-R5",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-ARC-FLOOR-001-6",
+        "artifactId": 15881907785,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 9116,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1200,
+          1200,
+          80.00000762939453
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
-        "score10": 4,
+        "reviewedRevision": "R6",
+        "score10": 5,
         "decision": "REWORK_REQUIRED",
-        "note": "Échantillon de dalle net mais presque sans information visuelle; joints et raccords manquent.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Le cadre et la trame donnent une lecture modulaire ; l’échantillon isolé reste trop dépouillé pour une finition 9/10.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "ARC-DOOR-001",
       "systemId": "ARC",
       "name": "Porte de galerie",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Accès piéton",
       "dimensionsMm": {
         "x": 1600,
@@ -275,36 +295,46 @@
         "run": 47217659719
       },
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 6/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-ARC-DOOR-001-R5",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-ARC-DOOR-001-6",
+        "artifactId": 15881017900,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 23508,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1600,
+          240,
+          2600
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
+        "reviewedRevision": "R6",
         "score10": 6,
         "decision": "REWORK_REQUIRED",
-        "note": "Porte double lisible; cadres, poignées et seuil sont trop discrets.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Seuil, montant central et lecteur clarifient l’usage ; ferrures et profondeur des ouvrants restent discrètes.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "ARC-STAIR-001",
       "systemId": "ARC",
       "name": "Volée escalier",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Circulation verticale",
       "dimensionsMm": {
         "x": 1500,
@@ -332,36 +362,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 7/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-ARC-STAIR-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-ARC-STAIR-001-5",
+        "artifactId": 15882965651,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 99848,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": true,
+        "actualSizeMm": [
+          1500,
+          3855,
+          3392.207763671875
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
+        "reviewedRevision": "R5",
         "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Bonne silhouette; garde-corps dominant et palier absent des vues.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "La volée, les marches et les garde-corps sont lisibles ; l’enveloppe dépasse encore le nominal.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "ARC-ARCH-001",
       "systemId": "ARC",
       "name": "Arc monumental",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Encadrement architectural",
       "dimensionsMm": {
         "x": 3600,
@@ -389,36 +429,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 6/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-ARC-ARCH-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-ARC-ARCH-001-5",
+        "artifactId": 15882785174,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 36936,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          3600.000244140625,
+          450.00006103515625,
+          4200
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
+        "reviewedRevision": "R5",
         "score10": 6,
         "decision": "REWORK_REQUIRED",
-        "note": "Arche propre mais générique; les voussoirs répétés ne donnent pas de signature CSE.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Le claveautage rend l’arche plus crédible, mais la pièce reste un élément isolé sans raccords architecturaux.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "CLG-PUMP-001",
       "systemId": "CLG",
       "name": "Pompe centrifuge",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Circulation du refroidissement",
       "dimensionsMm": {
         "x": 1800,
@@ -460,36 +510,46 @@
         "run": 47217659719
       },
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 8/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-CLG-PUMP-001-R5",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-CLG-PUMP-001-6",
+        "artifactId": 15882735811,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 47554,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1800,
+          950,
+          1250
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
-        "score10": 7,
+        "reviewedRevision": "R6",
+        "score10": 8,
         "decision": "REWORK_REQUIRED",
-        "note": "Motopompe immédiatement reconnaissable; le moteur, la volute et le socle composent bien.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Pompe, moteur, accouplement et points de fixation se distinguent bien ; l’ensemble manque encore de détails de service.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "CLG-VALVE-001",
       "systemId": "CLG",
       "name": "Vanne d’isolement",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Isolement visuel du réseau",
       "dimensionsMm": {
         "x": 650,
@@ -529,36 +589,46 @@
         "run": 47217659719
       },
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 8/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-CLG-VALVE-001-R5",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-CLG-VALVE-001-6",
+        "artifactId": 15880658605,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 12140,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": true,
+        "actualSizeMm": [
+          650.0000610351562,
+          500,
+          804.9999389648438
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
-        "score10": 7,
+        "reviewedRevision": "R6",
+        "score10": 8,
         "decision": "REWORK_REQUIRED",
-        "note": "Vanne et volant bien lisibles; corps et tige restent sommaires.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Volant, brides et boulonnerie donnent une silhouette industrielle convaincante ; hauteur hors cote à corriger.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "CLG-TANK-001",
       "systemId": "CLG",
       "name": "Réservoir tampon",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Réserve du circuit auxiliaire",
       "dimensionsMm": {
         "x": 1800,
@@ -598,36 +668,46 @@
         "run": 47217659719
       },
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 7/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-CLG-TANK-001-R5",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-CLG-TANK-001-6",
+        "artifactId": 15880783478,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 18544,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1800,
+          1800,
+          2400
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
-        "score10": 6,
+        "reviewedRevision": "R6",
+        "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Bonne silhouette cylindrique; corps trop vide sans niveau, évent ni détail de vidange.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "La cuve inox et son voyant de niveau se lisent bien ; piquages, instrumentation et soudures restent limités.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "CLG-HX-001",
       "systemId": "CLG",
       "name": "Échangeur à plaques",
-      "revision": "R6",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R7",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Échange thermique auxiliaire",
       "dimensionsMm": {
         "x": 1200,
@@ -666,27 +746,38 @@
         "run": 47217659719
       },
       "requestedRevision": "R7",
-      "latestChange": "Campagne esthétique HYDRA complète — R7 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R7 généré; revue visuelle 2026-12-04, score 7/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R6",
-        "status": "queued",
-        "workflow": "hydra-atlas-rework.yml",
-        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
+        "revision": "R7",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
+        "status": "success",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-CLG-HX-001-6",
+        "artifactId": 15882866121,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 51049,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1200,
+          850.5,
+          1800
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
-        "score10": 3,
+        "reviewedRevision": "R7",
+        "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Boîtier à bossages, pas un échangeur visuellement identifiable; plaques et raccords manquent.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Les plaques, le châssis et les quatre piquages rendent l’échangeur identifiable ; les raccordements et repères restent génériques.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       },
       "generationHistory": [
         {
@@ -703,8 +794,8 @@
       "id": "CLG-TEE-001",
       "systemId": "CLG",
       "name": "Té de raccordement",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Division du réseau",
       "dimensionsMm": {
         "x": 900,
@@ -729,36 +820,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 6/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-CLG-TEE-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-CLG-TEE-001-5",
+        "artifactId": 15882870300,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 5424,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          900.0001220703125,
+          600,
+          314
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 5,
+        "reviewedRevision": "R5",
+        "score10": 6,
         "decision": "REWORK_REQUIRED",
-        "note": "Té reconnaissable; extrémités nues et assemblage non suggéré.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Le té est propre et lisible, avec des bandes de finition ; les extrémités manquent de vraies brides ou détails d’assemblage.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "CLG-RED-001",
       "systemId": "CLG",
       "name": "Réducteur concentrique",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Transition de diamètre",
       "dimensionsMm": {
         "x": 500,
@@ -783,36 +884,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 5/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-CLG-RED-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-CLG-RED-001-5",
+        "artifactId": 15880419444,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 5016,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          500,
+          314,
+          314
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
+        "reviewedRevision": "R5",
         "score10": 5,
         "decision": "REWORK_REQUIRED",
-        "note": "Forme de réducteur lisible mais trop lisse; lèvres, épaisseurs et brides manquent.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Le réducteur est propre mais presque entièrement lisse ; les portées et transitions ne sont pas assez mises en valeur.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "CLG-SUPPORT-001",
       "systemId": "CLG",
       "name": "Support de tuyauterie",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Support démontable",
       "dimensionsMm": {
         "x": 600,
@@ -840,36 +951,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 6/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-CLG-SUPPORT-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-CLG-SUPPORT-001-5",
+        "artifactId": 15883305673,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 5044,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          600,
+          450,
+          550
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 5,
+        "reviewedRevision": "R5",
+        "score10": 6,
         "decision": "REWORK_REQUIRED",
-        "note": "Support circulaire reconnaissable; serrage et points de fixation restent ambigus.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Le berceau et le socle sont identifiables ; il manque le détail de serrage et l’intégration au réseau.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "PWR-CAB-001",
       "systemId": "PWR",
       "name": "Armoire électrique",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Distribution auxiliaire",
       "dimensionsMm": {
         "x": 1000,
@@ -909,36 +1030,46 @@
         "run": 47217659719
       },
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 7/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-PWR-CAB-001-R5",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-PWR-CAB-001-6",
+        "artifactId": 15882880970,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 32371,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1000,
+          600,
+          2100
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
+        "reviewedRevision": "R6",
         "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Armoire propre avec poignées et grilles visibles; repères et détails de panneaux à enrichir.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Les deux baies, portes et grilles sont différenciées ; la façade pourrait mieux montrer charnières et interfaces.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "PWR-TRAY-001",
       "systemId": "PWR",
       "name": "Chemin de câbles",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Acheminement des câbles",
       "dimensionsMm": {
         "x": 2000,
@@ -965,36 +1096,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 6/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-PWR-TRAY-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-PWR-TRAY-001-5",
+        "artifactId": 15880464648,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 27584,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          2000,
+          400,
+          120
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 5,
+        "reviewedRevision": "R5",
+        "score10": 6,
         "decision": "REWORK_REQUIRED",
-        "note": "Échelle métallique identifiable; coudes, jonctions, couvercles et suspentes absents.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Les rails et séparateurs améliorent la lecture du cheminement, mais l’objet reste trop fin et peu détaillé.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "PWR-ISO-001",
       "systemId": "PWR",
       "name": "Sectionneur local",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Isolation électrique visuelle",
       "dimensionsMm": {
         "x": 300,
@@ -1022,36 +1163,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 7/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-PWR-ISO-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-PWR-ISO-001-5",
+        "artifactId": 15882542651,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 6081,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": true,
+        "actualSizeMm": [
+          300,
+          232.5,
+          400
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 5,
+        "reviewedRevision": "R5",
+        "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Sélecteur lisible, boîtier blanc sans repérage de position ni détails de raccordement.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "La commande et l’étiquette sont lisibles ; le boîtier reste sommaire et dépasse l’enveloppe sur la profondeur.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "CTL-CONSOLE-001",
       "systemId": "CTL",
       "name": "Console de supervision",
-      "revision": "R6",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R7",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Supervision holographique",
       "dimensionsMm": {
         "x": 1800,
@@ -1091,27 +1242,38 @@
         "run": 47217659719
       },
       "requestedRevision": "R7",
-      "latestChange": "Campagne esthétique HYDRA complète — R7 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R7 généré; revue visuelle 2026-12-04, score 8/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R6",
-        "status": "queued",
-        "workflow": "hydra-atlas-rework.yml",
-        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
+        "revision": "R7",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
+        "status": "success",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-CTL-CONSOLE-001-6",
+        "artifactId": 15880484785,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 38058,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1800.000244140625,
+          850,
+          1150.0001220703125
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
-        "score10": 4,
+        "reviewedRevision": "R7",
+        "score10": 8,
         "decision": "REWORK_REQUIRED",
-        "note": "Les libellés holographiques flottent au-dessus du pupitre au lieu d’être intégrés à un écran.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Écran, commandes et matériaux créent une bonne hiérarchie visuelle ; les interfaces et le pied peuvent encore gagner en détail.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       },
       "generationHistory": [
         {
@@ -1128,8 +1290,8 @@
       "id": "CTL-JBOX-001",
       "systemId": "CTL",
       "name": "Boîte de jonction",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Jonction de données",
       "dimensionsMm": {
         "x": 300,
@@ -1156,27 +1318,38 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 7/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "status": "queued",
-        "workflow": "hydra-atlas-rework.yml",
-        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
+        "status": "success",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-CTL-JBOX-001-5",
+        "artifactId": 15881883106,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 11913,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          300,
+          160,
+          250
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 2,
+        "reviewedRevision": "R6",
+        "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Cube blanc presque sans détail; presse-étoupes, vis et repérage manquent.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Plaque, vis et trois presse-étoupes clarifient la fonction ; les indicateurs ajoutés sont peu perceptibles en vue d’ensemble.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       },
       "generationHistory": [
         {
@@ -1193,8 +1366,8 @@
       "id": "BIO-PLANTER-001",
       "systemId": "BIO",
       "name": "Jardinière monumentale",
-      "revision": "R6",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R7",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Support végétal",
       "dimensionsMm": {
         "x": 1400,
@@ -1232,27 +1405,38 @@
         "run": 47217659719
       },
       "requestedRevision": "R7",
-      "latestChange": "Campagne esthétique HYDRA complète — R7 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R7 généré; revue visuelle 2026-12-04, score 8/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R6",
-        "status": "queued",
-        "workflow": "hydra-atlas-rework.yml",
-        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
+        "revision": "R7",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
+        "status": "success",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-BIO-PLANTER-001-6",
+        "artifactId": 15881538504,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 23632,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1400.0001220703125,
+          600,
+          650.0000610351562
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
-        "score10": 2,
+        "reviewedRevision": "R7",
+        "score10": 8,
         "decision": "REWORK_REQUIRED",
-        "note": "Bac vide; aucune plante, motte ni surface de substrat.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Végétation, drains, galets et rebord composent une jardinière cohérente ; densité et variation botanique encore perfectibles.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       },
       "generationHistory": [
         {
@@ -1269,8 +1453,8 @@
       "id": "BIO-FILTER-001",
       "systemId": "BIO",
       "name": "Filtre irrigation",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Filtration décorative indépendante",
       "dimensionsMm": {
         "x": 500,
@@ -1298,36 +1482,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 6/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-BIO-FILTER-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-BIO-FILTER-001-5",
+        "artifactId": 15883067652,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 6388,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          500,
+          500,
+          900.0000610351562
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 5,
+        "reviewedRevision": "R5",
+        "score10": 6,
         "decision": "REWORK_REQUIRED",
-        "note": "Capsule brillante propre; média filtrant et chemin entrée-sortie ne sont pas lisibles.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Les étages filtrants se distinguent mieux ; le sens du flux et la maintenance ne sont pas encore évidents.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "FUR-TABLE-001",
       "systemId": "FUR",
       "name": "Table de contrôle",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Poste de travail",
       "dimensionsMm": {
         "x": 1600,
@@ -1365,36 +1559,46 @@
         "run": 47217659719
       },
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 8/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-FUR-TABLE-001-R5",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-FUR-TABLE-001-6",
+        "artifactId": 15883131581,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 62588,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1600,
+          800,
+          760
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
-        "score10": 7,
+        "reviewedRevision": "R6",
+        "score10": 8,
         "decision": "REWORK_REQUIRED",
-        "note": "Forme sculpturale réussie et belle lecture des piètements; assemblages à montrer.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Silhouette sculpturale et écran intégré donnent une identité claire ; détails de commandes et assemblages encore rares.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "FUR-CHAIR-001",
       "systemId": "FUR",
       "name": "Siège opérateur",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Assise ergonomique",
       "dimensionsMm": {
         "x": 650,
@@ -1423,36 +1627,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 7/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-FUR-CHAIR-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-FUR-CHAIR-001-5",
+        "artifactId": 15881253283,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 16536,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": true,
+        "actualSizeMm": [
+          650,
+          617.1683349609375,
+          1100
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
+        "reviewedRevision": "R5",
         "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Silhouette ergonomique claire et bonne séparation des matériaux; base visuelle solide mais générique.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Assise, accoudoirs et piètement sont propres ; les coutures restent fines et l’enveloppe est trop étroite.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "VENT-GRILLE-001",
       "systemId": "VENT",
       "name": "Grille de ventilation",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Diffusion d’air",
       "dimensionsMm": {
         "x": 800,
@@ -1489,36 +1703,46 @@
         "run": 47217659719
       },
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 8/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-VENT-GRILLE-001-R5",
+        "workflowRunId": 47411018631,
+        "artifactName": "hydra-aesthetic-VENT-GRILLE-001-6",
+        "artifactId": 15883920046,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 17576,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          800,
+          120.00000762939453,
+          400
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R5",
-        "score10": 7,
+        "reviewedRevision": "R6",
+        "score10": 8,
         "decision": "REWORK_REQUIRED",
-        "note": "Lames régulières et cadre net; interface de montage à ajouter.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Les ailettes, fixations et commande rendent la grille immédiatement lisible ; profondeur et mécanisme restent schématiques.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "VENT-DUCT-001",
       "systemId": "VENT",
       "name": "Gaine rectangulaire",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Distribution d’air",
       "dimensionsMm": {
         "x": 1600,
@@ -1544,36 +1768,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 5/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-VENT-DUCT-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-VENT-DUCT-001-5",
+        "artifactId": 15882137667,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 18628,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1600,
+          500,
+          400
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 4,
+        "reviewedRevision": "R5",
+        "score10": 5,
         "decision": "REWORK_REQUIRED",
-        "note": "Tronçon rectangulaire nu qui ressemble à un caisson; brides, renforts et suspentes absents.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Nervures et joints allègent la gaine, mais le grand volume rectangulaire reste monotone.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "SEC-SAS-001",
       "systemId": "SEC",
       "name": "Module de sas",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Séparation des zones",
       "dimensionsMm": {
         "x": 2400,
@@ -1602,36 +1836,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 7/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-SEC-SAS-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-SEC-SAS-001-5",
+        "artifactId": 15883048154,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 13884,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          2400,
+          2200,
+          2899.999755859375
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 5,
+        "reviewedRevision": "R5",
+        "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Volume vitré propre; portes, circulation et interverrouillage du sas ne se lisent pas.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Le sas vitré et ses montants sont cohérents ; les interfaces de porte et les équipements de sécurité manquent.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "DEC-MOSAIC-001",
       "systemId": "DEC",
       "name": "Panneau mosaïque",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Décoration monumentale",
       "dimensionsMm": {
         "x": 2400,
@@ -1659,36 +1903,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 7/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-DEC-MOSAIC-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-DEC-MOSAIC-001-5",
+        "artifactId": 15880784539,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 6940,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          2400,
+          90,
+          1600
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 5,
+        "reviewedRevision": "R5",
+        "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Grille pâle avec onde noire pixelisée; palette et encadrement doivent être plus riches.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "La frise turquoise et bronze crée un motif lisible dans la mosaïque ; le panneau manque de contexte de pose.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "AET-CORE-001",
       "systemId": "AET",
       "name": "Cœur Aeternium fictif",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Représentation fictive abstraite",
       "dimensionsMm": {
         "x": 3200,
@@ -1716,36 +1970,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 8/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-AET-CORE-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-AET-CORE-001-5",
+        "artifactId": 15881539404,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 61116,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          3200,
+          3200,
+          6000
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 7,
+        "reviewedRevision": "R5",
+        "score10": 8,
         "decision": "REWORK_REQUIRED",
-        "note": "Silhouette en cage intéressante; le cœur interne se perd dans les anneaux et montants.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Le cœur lumineux, les colliers et la cage forment un point focal fort ; concept fictif sans interfaces d’entrée ou de sortie.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "AET-CONV-001",
       "systemId": "AET",
       "name": "Convertisseur fictif",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Conversion énergétique fictive",
       "dimensionsMm": {
         "x": 2200,
@@ -1775,27 +2039,38 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 8/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "status": "queued",
-        "workflow": "hydra-atlas-rework.yml",
-        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
+        "status": "success",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-AET-CONV-001-5",
+        "artifactId": 15883326114,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 69802,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          2200,
+          1500,
+          2600
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 4,
+        "reviewedRevision": "R6",
+        "score10": 8,
         "decision": "REWORK_REQUIRED",
-        "note": "Lit comme une armoire; aucun principe de conversion énergétique ne domine la silhouette.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Cœur central cyan, boucles et montants bronze donnent une identité de convertisseur ; ajout nécessaire de repères d’entrée/sortie et de commande.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       },
       "generationHistory": [
         {
@@ -1812,8 +2087,8 @@
       "id": "BIO-PLANT-001",
       "systemId": "BIO",
       "name": "Ficus architectural",
-      "revision": "R5",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R6",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Végétation décorative",
       "dimensionsMm": {
         "x": 1600,
@@ -1839,27 +2114,38 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R6",
-      "latestChange": "Campagne esthétique HYDRA complète — R6 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R6 généré; revue visuelle 2026-12-04, score 6/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "status": "queued",
-        "workflow": "hydra-atlas-rework.yml",
-        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
+        "revision": "R6",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
+        "status": "success",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-BIO-PLANT-001-5",
+        "artifactId": 15882068691,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 130172,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          1599.9998779296875,
+          1600,
+          2800
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 4,
+        "reviewedRevision": "R6",
+        "score10": 6,
         "decision": "REWORK_REQUIRED",
-        "note": "Couronne trop clairsemée et tronc exposé; le résultat ne lit pas comme un ficus architectural dense.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "La ramure est plus fournie, mais le tronc paraît encore peu ancré dans une base de plantation.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       },
       "generationHistory": [
         {
@@ -1876,8 +2162,8 @@
       "id": "ARC-LIFT-001",
       "systemId": "ARC",
       "name": "Ascenseur panoramique",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Circulation verticale",
       "dimensionsMm": {
         "x": 2400,
@@ -1906,36 +2192,46 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 7/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-ARC-LIFT-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-ARC-LIFT-001-5",
+        "artifactId": 15883050351,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 17496,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          2400,
+          2400,
+          3100
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 5,
+        "reviewedRevision": "R5",
+        "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Volume vitré propre, mais portes, rails et mécanisme ne se lisent pas.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "La cabine vitrée et la structure métallique se lisent bien ; rails, porte et commandes restent sommaires.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     },
     {
       "id": "ARC-RAIL-001",
       "systemId": "ARC",
       "name": "Garde-corps",
-      "revision": "R4",
-      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
+      "revision": "R5",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Protection visuelle des circulations",
       "dimensionsMm": {
         "x": 2000,
@@ -1963,28 +2259,38 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R5",
-      "latestChange": "Campagne esthétique HYDRA complète — R5 demandé; génération et revue artistique en cours.",
+      "latestChange": "Upgrade esthétique R5 généré; revue visuelle 2026-12-04, score 6/10; nouvelle reprise requise.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
         "acceptedForAssembly": false,
-        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+        "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+        "revision": "R5",
+        "sourceCommit": "0b787ce2197192ff8a989b01d75bc89a5c33d500",
         "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-ARC-RAIL-001-R4",
+        "workflowRunId": 47411018614,
+        "artifactName": "hydra-aesthetic-ARC-RAIL-001-5",
+        "artifactId": 15882795077,
+        "savedBlendReopened": true,
+        "trianglesRecounted": 14700,
+        "triangleCountMatched": true,
+        "dimensionReviewRequired": false,
+        "actualSizeMm": [
+          2000,
+          120,
+          1100
+        ],
         "acceptedForAssembly": false
       },
       "visualReview": {
         "date": "2026-12-04",
-        "reviewedRevision": "R4",
-        "score10": 5,
+        "reviewedRevision": "R5",
+        "score10": 6,
         "decision": "REWORK_REQUIRED",
-        "note": "Garde-corps compréhensible mais très dépouillé; ancrages et embouts absents.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Le garde-corps vitré est propre ; les attaches sont peu visibles et la composition manque de support architectural.",
+        "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
       }
     }
   ],
@@ -2142,7 +2448,7 @@
   },
   "aestheticUpgradeCampaign": {
     "id": "HYDRA-AESTHETIC-2026-12-04-30",
-    "status": "QUEUED_FOR_GENERATION",
+    "status": "REVIEWED_REWORK_REQUIRED",
     "requestedDate": "2026-12-04",
     "assetCount": 30,
     "requestPath": "hydra/studio/atlas/AESTHETIC_UPGRADE_REQUEST.txt",
@@ -2152,6 +2458,77 @@
     "workflowPaths": [
       ".github/workflows/hydra-atlas-batch01.yml",
       ".github/workflows/hydra-atlas-batch02.yml"
-    ]
+    ],
+    "completedDate": "2026-12-04",
+    "workflowRuns": {
+      "batch01": {
+        "id": 47411018631,
+        "url": "https://github.com/glaby91/moteur3d-scene/actions/runs/47411018631",
+        "completedAssets": 12,
+        "successfulAssets": 12,
+        "artifactCount": 12
+      },
+      "batch02": {
+        "id": 47411018614,
+        "url": "https://github.com/glaby91/moteur3d-scene/actions/runs/47411018614",
+        "completedAssets": 18,
+        "successfulAssets": 18,
+        "artifactCount": 18
+      }
+    },
+    "generatedAssets": 30,
+    "successfulAssets": 30,
+    "visualReviewCompleted": true,
+    "visualAcceptanceThreshold10": 9,
+    "assetsMeetingVisualThreshold": 0,
+    "dimensionReviewRequired": [
+      "ARC-STAIR-001",
+      "CLG-VALVE-001",
+      "FUR-CHAIR-001",
+      "PWR-ISO-001"
+    ],
+    "acceptedForAssembly": false,
+    "reviewReport": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
+  },
+  "supplementaryAestheticSweep": {
+    "id": "HYDRA-AESTHETIC-2026-12-04-15",
+    "status": "IN_PROGRESS",
+    "scope": "15 separate records in catalog.json::existing, generated from their latest tracked sources and reviewed as render output becomes available.",
+    "workflowRunId": 47413984103,
+    "workflowUrl": "https://github.com/glaby91/moteur3d-scene/actions/runs/47413984103",
+    "successfulSourceJobs": 5,
+    "completedRecords": 6,
+    "remainingRecords": 8,
+    "rotorRetry": {
+      "workflowRunId": 47414421621,
+      "status": "success",
+      "artifactId": 15885092148,
+      "artifactName": "hydra-aesthetic-existing-rotor-r8e-1"
+    },
+    "completedRecordsReviewed": [
+      "CLG-001",
+      "PIPE-ELBOW-001",
+      "ARC-COLUMN-001",
+      "FUR-BENCH-001",
+      "CTL-BUTTON-001",
+      "CTL-GAUGE-001",
+      "MEC-ROTOR-001"
+    ],
+    "acceptedForAssembly": false
+  },
+  "latestAestheticReview": {
+    "date": "2026-12-04",
+    "scope": "30/30 Atlas records visually reviewed; 7/15 separate existing records rendered/reviewed so far.",
+    "decision": "REVIEW_IN_PROGRESS",
+    "visualAcceptanceThreshold10": 9,
+    "atlasAssetsMeetingThreshold": 0,
+    "dimensionReviewRequired": [
+      "ARC-STAIR-001",
+      "CLG-VALVE-001",
+      "FUR-CHAIR-001",
+      "PWR-ISO-001"
+    ],
+    "acceptedForAssembly": false,
+    "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
   }
 }
