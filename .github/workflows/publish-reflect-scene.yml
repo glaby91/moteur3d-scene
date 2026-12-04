@@ -12,6 +12,12 @@ on:
       - 'tools/**'
       - '.github/workflows/publish-reflect-scene.yml'
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish a GitHub Release after the build succeeds
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -148,6 +154,7 @@ jobs:
           path: dist-reflect/
           if-no-files-found: error
       - name: Publish new principal scene release
+        if: github.event_name != 'workflow_dispatch' || inputs.publish_release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.inspect.outputs.tag }}
