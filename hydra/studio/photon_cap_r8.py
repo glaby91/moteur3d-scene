@@ -130,6 +130,19 @@ for rec in spec['modules']:
   for z in (.18,.80):
    fitting=ring('Auxiliary union collar',.034*R,.053*R,z*H-.012*H,z*H+.012*H,S)
    fitting.location.x=x;fitting.location.y=y
+ # R9: two inset side-facing service sockets, kept inside the physical crown envelope.
+ for a in (-math.pi/2-.45,-math.pi/2+.45):
+  direction=Vector((math.cos(a),math.sin(a),0))
+  center=Vector((.91*R*math.cos(a),.91*R*math.sin(a),.252*H))
+  socket=cyl('R9 fictional service socket body',tuple(center),.046*R,.078*R,S,96)
+  socket.rotation_euler=direction.to_track_quat('Z','Y').to_euler()
+  face_center=center+direction*.039*R
+  face=cyl('R9 service socket ceramic face',tuple(face_center),.027*R,.008*R,E,96)
+  face.rotation_euler=direction.to_track_quat('Z','Y').to_euler()
+  lip=ring('R9 service socket bronze lip',.029*R,.039*R,-.003*R,.003*R,B,128)
+  lip.location=face_center+direction*.0045*R;lip.rotation_euler=direction.to_track_quat('Z','Y').to_euler()
+  pin=cyl('R9 service socket central marker',tuple(face_center+direction*.005*R),.008*R,.004*R,beam,64)
+  pin.rotation_euler=direction.to_track_quat('Z','Y').to_euler()
  for j in range(2):
   x=(-1 if j==0 else 1)*.34*R
   box('Recessed bus terminal',(x,-.35*R,.115*H),(.16*R,.24*R,.04*H),B)
@@ -152,11 +165,17 @@ for rec in spec['modules']:
  # Display-only state; normalized values, not real power ratings.
  charge=.72;conf=.985;warp=1+charge*rec['relativeResponseRate']
  holo=[]
- # Floating annotation plane, not a physical screen; legible in frontal view.
+ # The translucent annotation plane stays illustrative; R9 brackets attach it to the crown.
  hy=-.42*R;hz=H+.40*R;hw=1.12*R;hh=.38*R
  nmat=mat('Holo transparent field',(.025,.08,.14),.5,emit=.5)
  n=nmat.node_tree.nodes;l=nmat.node_tree.links;p=n.get('Principled BSDF');tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');mx.inputs[0].default_value=.78;l.new(p.outputs[0],mx.inputs[1]);l.new(tr.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n.get('Material Output').inputs[0])
- holo.append(mesh('Floating holographic field',[(-hw,hy,hz-hh),(hw,hy,hz-hh),(hw,hy,hz+hh),(-hw,hy,hz+hh)],[(0,1,2,3)],nmat))
+ holo.append(mesh('Mounted holographic field',[(-hw,hy,hz-hh),(hw,hy,hz-hh),(hw,hy,hz+hh),(-hw,hy,hz+hh)],[(0,1,2,3)],nmat))
+ # R9 paired crown struts and side rails visibly carry the transparent HUD.
+ for sign in (-1,1):
+  x=sign*.95*R
+  line('R9 HUD crown support strut',[(sign*.82*R,-.12*R,.965*H),(x,hy+.018*R,H+.055*R)],.010*R,B)
+  box('R9 HUD side bracket',(x,hy+.018*R,H+.070*R),(.035*R,.028*R,.12*R),S,.004*R)
+  cyl('R9 HUD anchor pin',(x,hy+.018*R,H+.014*R),.018*R,.018*R,B,12)
  holo.append(line('Holo outline',[(-hw,hy-.002,hz-hh),(hw,hy-.002,hz-hh),(hw,hy-.002,hz+hh),(-hw,hy-.002,hz+hh),(-hw,hy-.002,hz-hh)],.003*R,halo))
  for i,body in enumerate([rec['id']+'  /  '+str(rec['resonanceWavelengthNm'])+' nm',f'CHARGE {charge*100:.0f} %',f'CONFINEMENT {conf*100:.1f} %',f'INDICE WARP {warp:.3f}',f'CAPACITE REL. {rec["relativeCapacity"]*100:.0f} %']):
   holo.append(text('Hologram '+str(i),body,(-.28*R,hy-.004,H+.65*R-i*.115*R),.083*R,halo))
@@ -172,7 +191,7 @@ for rec in spec['modules']:
   holo.append(line('Holo trend grid tick',[(x,hy-.006,H+.075*R),(x,hy-.006,H+.10*R)],.0018*R,halo))
  holo.append(line('Holo illustrative trend', [(-.94*R+i*.025*R,hy-.008,H+.12*R+.015*R*math.sin(i*.48)) for i in range(41)],.003*R,halo))
  folder=out/rec['id'];folder.mkdir(exist_ok=True)
- report={**rec,'revision':'R8 prototype','status':'UNREVIEWED','parts':parts,'triangles':sum(p['triangles'] for p in parts),'dimensionsScope':'nominal physical envelope; annotations excluded; verify measured bounds before acceptance','interfaces':[{'id':'BUS-A','positionM':[-.34*R,-.35*R,.115*H]},{'id':'BUS-B','positionM':[.34*R,-.35*R,.115*H]}],'displayState':{'charge':charge,'confinement':conf,'warpIndex':warp},'limitations':'decorative optical paths and illustrative data only; cooling and control connectors not yet modeled; not real optical energy storage or certified hardware'}
+ report={**rec,'revision':'R9 prototype','status':'UNREVIEWED','parts':parts,'triangles':sum(p['triangles'] for p in parts),'dimensionsScope':'nominal physical envelope; annotations excluded; verify measured bounds before acceptance','interfaces':[{'id':'BUS-A','positionM':[-.34*R,-.35*R,.115*H]},{'id':'BUS-B','positionM':[.34*R,-.35*R,.115*H]}],'displayState':{'charge':charge,'confinement':conf,'warpIndex':warp},'limitations':'decorative optical paths and illustrative data only; R9 service sockets and HUD supports are visual details, not validated cooling or control interfaces; not real optical energy storage or certified hardware'}
  # 100 deterministic automated checks: 20 spatial groups x 5 checks.
  # These are sampled checks, not 100 independent redesign iterations.
  checks=[]
