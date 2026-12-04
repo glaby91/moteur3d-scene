@@ -176,8 +176,6 @@ elif target=='BIO-PLANTER-001':
  for y in (-.275,.275):box('Mineral side wall',(0,y,.215),(1.30,.046,.32),'LITHON',.012)
  for y in (-.275,.275):box('Bronze rim',(0,y,.385),(1.4,.05,.045),'BRONZIUM')
  for x in (-.675,.675):box('Bronze end rim',(x,0,.385),(.05,.50,.045),'BRONZIUM')
- for y in (-.28,.28):box('Bronze lower plinth rail',(0,y,.078),(1.38,.040,.070),'BRONZIUM',.006)
- for x in (-.68,.68):box('Bronze lower end rail',(x,0,.078),(.040,.56,.070),'BRONZIUM',.006)
  box('Rich visible planting soil',(0,0,.285),(1.27,.47,.10),'ELASTRON',.018)
  soil=canonical_material('CSE-ELASTRON');soil.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.12,.075,.035,1)
  # Pebble-sized soil highlights make the fill read as substrate at the review scale.
@@ -191,17 +189,19 @@ elif target=='BIO-PLANTER-001':
  foliage_mats=[]
  for name,color in [('Foliage deep green',(.025,.12,.035,1)),('Foliage leaf green',(.055,.24,.065,1)),('Foliage sunlit green',(.12,.34,.09,1))]:
   mat=bpy.data.materials.new(name);mat.use_nodes=True;shader=mat.node_tree.nodes.get('Principled BSDF');shader.inputs['Base Color'].default_value=color;shader.inputs['Roughness'].default_value=.40;foliage_mats.append(mat)
- for ix,x0 in enumerate((-.48,-.24,0,.24,.48)):
-  for iy,y0 in enumerate((-.055,.055)):
-   base=Vector((x0,y0,.338));height=.21
+ plant_clusters=[(-.48,-.075,.82),(-.50,.075,1.00),(-.24,-.085,.94),(-.22,.060,.78),(0,-.055,1.00),(.02,.090,.86),(.25,-.080,.82),(.22,.060,.96),(.48,-.045,.92),(.49,.080,.78)]
+ for ci,(x0,y0,scale) in enumerate(plant_clusters):
+   base=Vector((x0,y0,.338));height=.17+.045*scale
    cyl('Living green planting stem',(x0,y0,.338+height/2),.009,height,'PLANT-STEM',segments=12)
    for k in range(20):
-    a=math.tau*k/20+.27*(ix+iy);tilt=.55+.08*((k+ix)%3)
-    direction=Vector((math.cos(a)*tilt,math.sin(a)*tilt,.82)).normalized()
-    length=.175+.0095*((k+2*ix+iy)%5);width=.085
-    origin=base+Vector((0,0,height*(.34+.25*((k%4)/3))))+direction*.015
+    a=math.tau*k/20+.31*ci+.12*math.sin(ci*1.7)
+    sweep=.32+.32*(.5+.5*math.sin(k*1.43+ci*.91))
+    lift=.72+.20*(.5+.5*math.cos(k*1.17+ci*.73))
+    direction=Vector((math.cos(a)*sweep,math.sin(a)*sweep,lift)).normalized()
+    length=(.132+.0105*((k*5+ci*3)%6))*scale;width=.058+.008*((k*3+ci)%5)
+    origin=base+Vector((0,0,height*(.25+.34*((k%4)/3))))+direction*.012
     side=Vector((-direction.y,direction.x,0)).normalized()
-    start=len(leaf_verts);rows=8;leaf_tones.append((k+ix+iy)%3)
+    start=len(leaf_verts);rows=8;leaf_tones.append((k*7+ci*5+ci*k)%3)
     for surface in (1,-1):
      for r in range(rows):
       t=r/(rows-1);w=width*(math.sin(math.pi*t)**.50)

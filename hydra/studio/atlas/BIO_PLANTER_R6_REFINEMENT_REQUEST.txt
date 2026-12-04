@@ -1,4 +1,4 @@
-HYDRA planter refinement — 2026-12-04
+HYDRA planter refinement — final visual pass — 2026-12-04
 Asset: BIO-PLANTER-001 R6
-Replace the pointed uniform rosettes with layered, broader foliage, green stems, and a continuous lower plinth detail.
+Vary plant cluster position, scale and leaf direction; retain two staggered rows to cover the bed. Remove the lower plinth rails that read as a dark gap in the front view. Keep the nominal 1400 × 600 × 650 mm envelope within 0.5 mm.
 Generate the Blender master, hero/front/top 1080p renders, envelope sheet, and reopen/audit report.
