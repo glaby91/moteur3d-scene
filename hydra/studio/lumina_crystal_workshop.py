@@ -46,6 +46,7 @@ layout=[(-.22,.02,1.65,.29,.43),(-.51,.12,.98,.20,.25),(.40,.16,1.25,.24,.34),(.
 for i,(x,y,z,r,h) in enumerate(layout):
  root=bpy.data.objects.new('CRYSTAL-%02d independent animation root'%(i+1),None);bpy.context.collection.objects.link(root);root.location=(x,y,z)
  N=[5,7,6,5][i]
+ crystal_ring_count=N
  v=[(r*(1+rng.uniform(-.23,.23))*math.cos(math.tau*j/N),r*.73*(1+rng.uniform(-.13,.13))*math.sin(math.tau*j/N),h*rng.uniform(-.32,.32)) for j in range(N)]
  v += [(r*[.16,-.25,.33,-.18][i],-r*.10,h),(-r*.12,r*.10,-h*[1,.83,1.1,.94][i])]
  faces=[(N,j,(j+1)%N) for j in range(N)]+[(N+1,(j+1)%N,j) for j in range(N)]
@@ -95,7 +96,7 @@ for i,(x,y,z,r,h) in enumerate(layout):
  root.rotation_euler=(.08*i,.12*(-1)**i,.22*i);root.keyframe_insert(data_path='rotation_euler',frame=1);root.rotation_euler.z+=math.radians(12 if i%2 else -9);root.keyframe_insert(data_path='rotation_euler',frame=241)
  # A retaining hoop follows the lower third of each crystal; a fine tether reaches the outer cradle.
  scene=bpy.context.scene;scene.frame_set(1);bpy.context.view_layer.update()
- lower_z=v[N+1][2];collar_z=lower_z+h*.26;collar_radius=r*.42
+ lower_z=v[crystal_ring_count+1][2];collar_z=lower_z+h*.26;collar_radius=r*.42
  collar=[(collar_radius*math.cos(math.tau*j/64),collar_radius*math.sin(math.tau*j/64),collar_z) for j in range(65)]
  line('R2 crystal retaining hoop %02d'%(i+1),[collar],.0045,edge,root)
  contact=root.matrix_world@Vector((0,0,collar_z))
