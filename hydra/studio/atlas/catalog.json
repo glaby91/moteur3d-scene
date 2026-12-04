@@ -299,8 +299,27 @@
     },
     {
       "id": "PC-06",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R8 prototype rendu depuis la source suivie; 587 996 triangles et 100/100 contrôles géométriques internes rapportés. Pas d'acceptation d'assemblage ni de validation physique.",
+      "latestGeneration": {
+        "revision": "R8 prototype",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-PC-06-1",
+        "artifactId": 15889104849,
+        "geometryTriangles": 587996,
+        "passedChecks": 100,
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R8 prototype",
+        "score10": 8,
+        "decision": "REWORK_REQUIRED",
+        "note": "Capsule violette 405 nm bien finie, cage optique et couronnes convaincantes; le HUD haut paraît détaché, les interfaces de refroidissement/commande manquent et le vitrage reste légèrement bruité.",
+        "scope": "Examen du rendu fourni; 100/100 contrôles sont géométriques et internes, sans validation physique ou d'assemblage."
+      }
     },
     {
       "id": "CSE-LUMINA-C01",
@@ -2926,13 +2945,13 @@
   },
   "supplementaryAestheticSweep": {
     "id": "HYDRA-AESTHETIC-2026-12-04-15",
-    "status": "IN_PROGRESS",
+    "status": "COMPLETED_REVIEWED_REWORK_REQUIRED",
     "scope": "15 separate records in catalog.json::existing, generated from their latest tracked sources and reviewed as render output becomes available.",
     "workflowRunId": 47413984103,
     "workflowUrl": "https://github.com/glaby91/moteur3d-scene/actions/runs/47413984103",
-    "successfulSourceJobs": 12,
-    "completedRecords": 14,
-    "remainingRecords": 1,
+    "successfulSourceJobs": 13,
+    "completedRecords": 15,
+    "remainingRecords": 0,
     "rotorRetry": {
       "workflowRunId": 47414421621,
       "status": "success",
@@ -2954,17 +2973,21 @@
       "PC-04",
       "PC-05",
       "CSE-LUMINA-C01",
-      "CSE-LUMINA-P01"
+      "CSE-LUMINA-P01",
+      "PC-06"
     ],
     "acceptedForAssembly": false,
-    "remainingAssetIds": [
-      "PC-06"
-    ]
+    "remainingAssetIds": [],
+    "originalRotorJob": {
+      "status": "failure",
+      "reason": "OpenImageDenoiser indisponible sur le runner; relance dédiée R8E réussie avec débruitage désactivé.",
+      "retryWorkflowRunId": 47414421621
+    }
   },
   "latestAestheticReview": {
     "date": "2026-12-04",
-    "scope": "30/30 Atlas records plus 14/15 separate existing records visually reviewed; 1 existing output remains.",
-    "decision": "REVIEW_IN_PROGRESS",
+    "scope": "30/30 Atlas records plus 15/15 separate existing records visually reviewed.",
+    "decision": "REVIEWED_REWORK_REQUIRED",
     "visualAcceptanceThreshold10": 9,
     "atlasAssetsMeetingThreshold": 0,
     "dimensionReviewRequired": [
@@ -2995,14 +3018,12 @@
     },
     "waveB": {
       "assetCount": 15,
-      "status": "QUEUED_AFTER_BASELINE_REVIEW",
+      "status": "READY_FOR_R2_REWORK",
       "reference": "catalog.json::existing",
       "visualReviewRequired": true,
       "acceptedForAssembly": false,
-      "baselineReviewedRecords": 14,
-      "outstandingBaselineRecords": [
-        "PC-06"
-      ]
+      "baselineReviewedRecords": 15,
+      "outstandingBaselineRecords": []
     },
     "designReviewBlockers": [
       "ARC-STAIR-001",
