@@ -626,8 +626,8 @@
       "id": "CLG-HX-001",
       "systemId": "CLG",
       "name": "Échangeur à plaques",
-      "revision": "R5",
-      "status": "REVIEWED_REWORK_REQUIRED",
+      "revision": "R6",
+      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
       "function": "Échange thermique auxiliaire",
       "dimensionsMm": {
         "x": 1200,
@@ -665,8 +665,8 @@
         ],
         "run": 47217659719
       },
-      "requestedRevision": "R5",
-      "latestChange": "R5 générée; fichier Blender rouvert et comptage des triangles vérifié; acceptation artistique en attente.",
+      "requestedRevision": "R6",
+      "latestChange": "R6 : conception reprise selon la stratégie fonction-first; rendu et revue manuelle en attente.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
@@ -674,11 +674,10 @@
         "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
-        "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-CLG-HX-001-R5",
+        "revision": "R6",
+        "status": "queued",
+        "workflow": "hydra-atlas-rework.yml",
+        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
         "acceptedForAssembly": false
       },
       "visualReview": {
@@ -688,7 +687,17 @@
         "decision": "REWORK_REQUIRED",
         "note": "Boîtier à bossages, pas un échangeur visuellement identifiable; plaques et raccords manquent.",
         "scope": "Rendered appearance only; no user or manufacturing acceptance."
-      }
+      },
+      "generationHistory": [
+        {
+          "revision": "R5",
+          "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+          "status": "success",
+          "workflowRunId": 47346256211,
+          "artifactName": "atlas-CLG-HX-001-R5",
+          "acceptedForAssembly": false
+        }
+      ]
     },
     {
       "id": "CLG-TEE-001",
@@ -1041,8 +1050,8 @@
       "id": "CTL-CONSOLE-001",
       "systemId": "CTL",
       "name": "Console de supervision",
-      "revision": "R5",
-      "status": "REVIEWED_REWORK_REQUIRED",
+      "revision": "R6",
+      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
       "function": "Supervision holographique",
       "dimensionsMm": {
         "x": 1800,
@@ -1081,8 +1090,8 @@
         ],
         "run": 47217659719
       },
-      "requestedRevision": "R5",
-      "latestChange": "R5 générée; fichier Blender rouvert et comptage des triangles vérifié; acceptation artistique en attente.",
+      "requestedRevision": "R6",
+      "latestChange": "R6 : conception reprise selon la stratégie fonction-first; rendu et revue manuelle en attente.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
@@ -1090,11 +1099,10 @@
         "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
-        "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-CTL-CONSOLE-001-R5",
+        "revision": "R6",
+        "status": "queued",
+        "workflow": "hydra-atlas-rework.yml",
+        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
         "acceptedForAssembly": false
       },
       "visualReview": {
@@ -1104,14 +1112,24 @@
         "decision": "REWORK_REQUIRED",
         "note": "Les libellés holographiques flottent au-dessus du pupitre au lieu d’être intégrés à un écran.",
         "scope": "Rendered appearance only; no user or manufacturing acceptance."
-      }
+      },
+      "generationHistory": [
+        {
+          "revision": "R5",
+          "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+          "status": "success",
+          "workflowRunId": 47346256211,
+          "artifactName": "atlas-CTL-CONSOLE-001-R5",
+          "acceptedForAssembly": false
+        }
+      ]
     },
     {
       "id": "CTL-JBOX-001",
       "systemId": "CTL",
       "name": "Boîte de jonction",
-      "revision": "R4",
-      "status": "REVIEWED_REWORK_REQUIRED",
+      "revision": "R5",
+      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
       "function": "Jonction de données",
       "dimensionsMm": {
         "x": 300,
@@ -1137,8 +1155,8 @@
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
-      "requestedRevision": "R4",
-      "latestChange": "R4 générée; fichier Blender rouvert et comptage des triangles vérifié; acceptation artistique en attente.",
+      "requestedRevision": "R5",
+      "latestChange": "R5 : conception reprise selon la stratégie fonction-first; rendu et revue manuelle en attente.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
@@ -1146,11 +1164,10 @@
         "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
-        "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-CTL-JBOX-001-R4",
+        "revision": "R5",
+        "status": "queued",
+        "workflow": "hydra-atlas-rework.yml",
+        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
         "acceptedForAssembly": false
       },
       "visualReview": {
@@ -1160,14 +1177,24 @@
         "decision": "REWORK_REQUIRED",
         "note": "Cube blanc presque sans détail; presse-étoupes, vis et repérage manquent.",
         "scope": "Rendered appearance only; no user or manufacturing acceptance."
-      }
+      },
+      "generationHistory": [
+        {
+          "revision": "R4",
+          "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+          "status": "success",
+          "workflowRunId": 47346255701,
+          "artifactName": "atlas-CTL-JBOX-001-R4",
+          "acceptedForAssembly": false
+        }
+      ]
     },
     {
       "id": "BIO-PLANTER-001",
       "systemId": "BIO",
       "name": "Jardinière monumentale",
-      "revision": "R5",
-      "status": "REVIEWED_REWORK_REQUIRED",
+      "revision": "R6",
+      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
       "function": "Support végétal",
       "dimensionsMm": {
         "x": 1400,
@@ -1204,8 +1231,8 @@
         ],
         "run": 47217659719
       },
-      "requestedRevision": "R5",
-      "latestChange": "R5 générée; fichier Blender rouvert et comptage des triangles vérifié; acceptation artistique en attente.",
+      "requestedRevision": "R6",
+      "latestChange": "R6 : conception reprise selon la stratégie fonction-first; rendu et revue manuelle en attente.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
@@ -1213,11 +1240,10 @@
         "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R5",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
-        "status": "success",
-        "workflowRunId": 47346256211,
-        "artifactName": "atlas-BIO-PLANTER-001-R5",
+        "revision": "R6",
+        "status": "queued",
+        "workflow": "hydra-atlas-rework.yml",
+        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
         "acceptedForAssembly": false
       },
       "visualReview": {
@@ -1227,7 +1253,17 @@
         "decision": "REWORK_REQUIRED",
         "note": "Bac vide; aucune plante, motte ni surface de substrat.",
         "scope": "Rendered appearance only; no user or manufacturing acceptance."
-      }
+      },
+      "generationHistory": [
+        {
+          "revision": "R5",
+          "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+          "status": "success",
+          "workflowRunId": 47346256211,
+          "artifactName": "atlas-BIO-PLANTER-001-R5",
+          "acceptedForAssembly": false
+        }
+      ]
     },
     {
       "id": "BIO-FILTER-001",
@@ -1708,8 +1744,8 @@
       "id": "AET-CONV-001",
       "systemId": "AET",
       "name": "Convertisseur fictif",
-      "revision": "R4",
-      "status": "REVIEWED_REWORK_REQUIRED",
+      "revision": "R5",
+      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
       "function": "Conversion énergétique fictive",
       "dimensionsMm": {
         "x": 2200,
@@ -1738,8 +1774,8 @@
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
-      "requestedRevision": "R4",
-      "latestChange": "R4 générée; fichier Blender rouvert et comptage des triangles vérifié; acceptation artistique en attente.",
+      "requestedRevision": "R5",
+      "latestChange": "R5 : conception reprise selon la stratégie fonction-first; rendu et revue manuelle en attente.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
@@ -1747,11 +1783,10 @@
         "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
-        "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-AET-CONV-001-R4",
+        "revision": "R5",
+        "status": "queued",
+        "workflow": "hydra-atlas-rework.yml",
+        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
         "acceptedForAssembly": false
       },
       "visualReview": {
@@ -1761,14 +1796,24 @@
         "decision": "REWORK_REQUIRED",
         "note": "Lit comme une armoire; aucun principe de conversion énergétique ne domine la silhouette.",
         "scope": "Rendered appearance only; no user or manufacturing acceptance."
-      }
+      },
+      "generationHistory": [
+        {
+          "revision": "R4",
+          "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+          "status": "success",
+          "workflowRunId": 47346255701,
+          "artifactName": "atlas-AET-CONV-001-R4",
+          "acceptedForAssembly": false
+        }
+      ]
     },
     {
       "id": "BIO-PLANT-001",
       "systemId": "BIO",
       "name": "Ficus architectural",
-      "revision": "R4",
-      "status": "REVIEWED_REWORK_REQUIRED",
+      "revision": "R5",
+      "status": "GENERATION_PENDING_ARTISTIC_REVIEW",
       "function": "Végétation décorative",
       "dimensionsMm": {
         "x": 1600,
@@ -1793,8 +1838,8 @@
       "toleranceTargetMm": 0.5,
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
-      "requestedRevision": "R4",
-      "latestChange": "R4 générée; fichier Blender rouvert et comptage des triangles vérifié; acceptation artistique en attente.",
+      "requestedRevision": "R5",
+      "latestChange": "R5 : conception reprise selon la stratégie fonction-first; rendu et revue manuelle en attente.",
       "artisticReview": {
         "date": "2026-12-04",
         "decision": "REWORK_REQUIRED",
@@ -1802,11 +1847,10 @@
         "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
       },
       "latestGeneration": {
-        "revision": "R4",
-        "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
-        "status": "success",
-        "workflowRunId": 47346255701,
-        "artifactName": "atlas-BIO-PLANT-001-R4",
+        "revision": "R5",
+        "status": "queued",
+        "workflow": "hydra-atlas-rework.yml",
+        "request": "hydra/studio/atlas/REWORK_REQUEST.txt",
         "acceptedForAssembly": false
       },
       "visualReview": {
@@ -1816,7 +1860,17 @@
         "decision": "REWORK_REQUIRED",
         "note": "Couronne trop clairsemée et tronc exposé; le résultat ne lit pas comme un ficus architectural dense.",
         "scope": "Rendered appearance only; no user or manufacturing acceptance."
-      }
+      },
+      "generationHistory": [
+        {
+          "revision": "R4",
+          "sourceCommit": "1c61a88724e0fdaff32b32b44987dda3e59eca34",
+          "status": "success",
+          "workflowRunId": 47346255701,
+          "artifactName": "atlas-BIO-PLANT-001-R4",
+          "acceptedForAssembly": false
+        }
+      ]
     },
     {
       "id": "ARC-LIFT-001",

@@ -1,0 +1,51 @@
+name: HYDRA priority asset rework
+on:
+  push:
+    branches: [feature/hydra-01-master]
+    paths:
+      - hydra/studio/atlas/REWORK_REQUEST.txt
+      - hydra/studio/atlas/batch01.py
+      - hydra/studio/atlas/batch02.py
+      - hydra/studio/atlas/dimension_fit.py
+      - hydra/studio/atlas/audit_saved_asset.py
+      - hydra/studio/cse_materials_r6.py
+      - .github/workflows/hydra-atlas-rework.yml
+  workflow_dispatch:
+jobs:
+  asset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - asset: CLG-HX-001
+            generator: batch01.py
+            revision: R6
+          - asset: CTL-CONSOLE-001
+            generator: batch01.py
+            revision: R6
+          - asset: BIO-PLANTER-001
+            generator: batch01.py
+            revision: R6
+          - asset: CTL-JBOX-001
+            generator: batch02.py
+            revision: R5
+          - asset: BIO-PLANT-001
+            generator: batch02.py
+            revision: R5
+          - asset: AET-CONV-001
+            generator: batch02.py
+            revision: R5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y blender
+      - run: python3 -m py_compile hydra/studio/atlas/batch01.py hydra/studio/atlas/batch02.py hydra/studio/atlas/dimension_fit.py hydra/studio/atlas/audit_saved_asset.py hydra/studio/cse_materials_r6.py
+      - run: blender --background --python-exit-code 1 --python hydra/studio/atlas/${{ matrix.generator }} -- "$PWD/atlas-output" ${{ matrix.asset }}
+      - run: blender --background --python-exit-code 1 --python hydra/studio/atlas/audit_saved_asset.py -- "$PWD/atlas-output" ${{ matrix.asset }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-${{ matrix.asset }}-${{ matrix.revision }}
+          path: atlas-output/
+          if-no-files-found: error

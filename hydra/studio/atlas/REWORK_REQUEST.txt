@@ -1,0 +1,6 @@
+HYDRA priority asset rework campaign — 2026-12-04
+Strategy: STRATEGIE_GENERATION_R6_R5_20261204.md
+Batch 01 R6: CLG-HX-001, CTL-CONSOLE-001, BIO-PLANTER-001
+Batch 02 R5: CTL-JBOX-001, BIO-PLANT-001, AET-CONV-001
+Generate each Blender master, 1080p hero/front/top views, envelope sheet, and reopen/audit report.
+Do not mark any asset accepted for assembly before manual render review.

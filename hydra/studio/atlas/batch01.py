@@ -105,17 +105,33 @@ elif target=='CLG-TANK-001':
   ring('Nozzle collar',(0,-.84,z),.16,.145,.10,'INOX-D','Y')
   port('LOW' if z<1 else 'HIGH',[0,-.89,z],[0,-1,0])
 elif target=='CLG-HX-001':
- box('Top lifting beam',(0,0,1.75),(1.04,.80,.10),'INOX-D')
- box('Base frame',(0,0,.07),(1.2,.85,.14),'INOX-D')
- for j in range(32):box('Independent exchanger plate',(0,-.31+j*.02,.91),(.86,.012,1.36),'INOX-D',.006)
- for y in (-.36,.36):
-  box('Pressure frame',(0,y,.91),(1.04,.07,1.58),'ALUMION')
-  for x in (-.44,.44):
-   for z in (.27,1.55):cyl('Tie rod',(x,0,z),.019,.80,'INOX-D','Y')
- for x in (-.25,.25):
-  for z in (.48,1.34):
-   ring('Visual nozzle',(x,-.405,z),.12,.095,.04,'BRONZIUM','Y')
-   port('P'+str(len(ports)+1),[x,-.425,z],[0,-1,0],diam=.19)
+ # Exposed plate pack: the repeated corrugated fins and tie frame carry the
+ # exchanger silhouette; no blank face plate hides the working component.
+ box('Lower exchanger skid',(0,0,.075),(1.2,.72,.15),'INOX-D')
+ box('Upper compression beam',(0,0,1.75),(1.08,.36,.10),'INOX-D')
+ box('Rear exchanger tie rail',(0,.39,.93),(1.2,.07,.07),'INOX-D')
+ for x in (-.52,.52):
+  for y in (-.30,.30):
+   cyl('External tie rod',(x,y,.93),.018,1.52,'INOX-D')
+   for z in (.18,1.68):cyl('Bronze locking nut',(x,y,z),.035,.045,'BRONZIUM')
+ # Closely spaced vertical corrugation plates remain visible from the hero view.
+ for j in range(28):
+  x=-.43+j*.03185
+  material='ALUMION' if j%2 else 'INOX-D'
+  o=box('Corrugated heat transfer plate',(x,-.045,.91),(.018,.48,1.38),material,.003)
+  o.rotation_euler.z=.012 if j%2 else -.012
+ # Narrow side rails hold the stack without making it read as a closed cabinet.
+ for x in (-.49,.49):
+  box('Plate pack guide',(x,-.06,.92),(.035,.55,1.48),'ALUMION',.008)
+ # Four visibly hollow, front-facing pipe connections, in two color-coded pairs.
+ for x in (-.31,.31):
+  for z,mat in ((.48,'BRONZIUM'),(1.38,'INOX-D')):
+   ring('Open exchanger pipe neck',(x,-.31,z),.105,.075,.16,mat,'Y')
+   ring('Raised pipe flange',(x,-.395,z),.145,.080,.028,'BRONZIUM','Y')
+   for k in range(8):
+    a=math.tau*k/8
+    cyl('Flange bolt',(x+.121*math.cos(a),-.413,z+.121*math.sin(a)),.009,.025,'INOX-D','Y',12)
+   port('P'+str(len(ports)+1),[x,-.41,z],[0,-1,0],diam=.15)
 elif target=='PWR-CAB-001':
  box('Cabinet plinth',(0,0,.075),(1,.60,.15),'INOX-D')
  box('Cabinet enclosure',(0,.02,1.13),(.98,.54,1.94),'ALUMION')
@@ -126,29 +142,76 @@ elif target=='PWR-CAB-001':
  label('Equipment label','CSE / PWR-001',(0,-.293,1.94))
  port('AUX',[0,.29,.2],[0,1,0],'PWR',None)
 elif target=='CTL-CONSOLE-001':
- box('Console plinth',(0,0,.07),(1.6,.70,.14),'INOX-D')
- for x in (-.53,.53):box('Sculpted console support',(x,0,.50),(.36,.60,.76),'CERAM-X',.04)
- box('Work surface',(0,0,.91),(1.8,.85,.12),'BRONZIUM',.025)
- o=box('Angled instrumentation deck',(0,.19,1.03154),(1.65,.36,.15),'INOX-D');o.rotation_euler.x=.16
- for x in (-.54,0,.54):
-  ring('Projector retainer',(x,.21,1.12),.065,.044,.035,'BRONZIUM')
-  cyl('Optical lens',(x,.21,1.13),.042,.016,'VITRION')
- for i in range(10):cyl('Independent control button',(-.62+i*.14,-.25,.987),.021,.025,'CERAM-X')
- # Holographic display independent of physical envelope.
- holo=canonical_material('CSE-VITRION');p=holo.node_tree.nodes.get('Principled BSDF');p.inputs['Emission Color'].default_value=(.01,.45,.65,1);p.inputs['Emission Strength'].default_value=1.5
- for body,z,size in [('CSE / HYDRA SUPERVISION',1.68,.065),('CLG / ETAT NOMINAL',1.54,.050),('AET / SIMULATION ACTIVE',1.42,.042)]:
-  o=label('HOLO',body,(0,.15,z),size);o.data.materials.clear();o.data.materials.append(holo);o['visual_only']=True
- for j in range(17):
-  o=box('Holographic chart bar',(-.56+j*.07,.15,1.25),(.043,.002,.025+.018*(1+math.sin(j*.7))),'INOX-D',.0004);o.data.materials.clear();o.data.materials.append(holo);o['visual_only']=True
- label('Console identification','CSE / SUPERVISION',(0,-.427,.88))
+ # Physical operator station: screen, bezel, support arms and desk are connected.
+ box('Console plinth',(0,0,.065),(1.6,.70,.13),'INOX-D')
+ for x in (-.53,.53):
+  box('Sculpted console support',(x,.02,.355),(.34,.58,.55),'CERAM-X',.045)
+  for z in (.20,.52):box('Bronze support reveal',(x,-.278,z),(.25,.012,.018),'BRONZIUM',.004)
+ box('Work surface',(0,0,.67),(1.8,.85,.10),'BRONZIUM',.025)
+ # A single, upright instrument display is mounted directly to the work surface.
+ for x in (-.39,.39):
+  box('Monitor mounting arm',(x,.25,.775),(.055,.075,.16),'INOX-D',.012)
+ box('Monitor housing',(0,.27,.94),(1.18,.075,.42),'INOX-D',.025)
+ screen=bpy.data.materials.new('Integrated instrument display');screen.use_nodes=True
+ sn=screen.node_tree.nodes.get('Principled BSDF');sn.inputs['Base Color'].default_value=(.012,.045,.065,1);sn.inputs['Metallic'].default_value=.28;sn.inputs['Roughness'].default_value=.22
+ glow=bpy.data.materials.new('Screen phosphor');glow.use_nodes=True
+ gn=glow.node_tree.nodes.get('Principled BSDF');gn.inputs['Base Color'].default_value=(.10,.72,.82,1);gn.inputs['Emission Color'].default_value=(.02,.52,.65,1);gn.inputs['Emission Strength'].default_value=.8;gn.inputs['Roughness'].default_value=.28
+ box('Flush glass screen',(0,.228,.95),(1.08,.010,.265),'INOX-D',.008).data.materials[0]=screen
+ heading=label('Integrated screen heading','HYDRA  /  SUPERVISION',(0,.221,1.045),.039);heading.data.materials.clear();heading.data.materials.append(glow)
+ status_text=label('Integrated screen status','CLG  NOMINAL     AET  ACTIVE',(0,.221,1.012),.025);status_text.data.materials.clear();status_text.data.materials.append(glow)
+ for j in range(12):
+  h=.035+.11*(.5+.5*math.sin(j*.78))
+  bar=box('Screen chart trace',(-.42+j*.075,.216,.875+h/2),(.026,.006,h),'INOX-D',.002);bar.data.materials.clear();bar.data.materials.append(glow)
+ for x in (-.42,-.14,.14,.42):
+  cyl('Physical operator key',(x,-.28,.729),.024,.025,'CERAM-X')
+  ring('Key bronze bezel',(x,-.28,.742),.031,.024,.012,'BRONZIUM')
+ label('Console identification','CSE / SUPERVISION',(0,-.427,.61),.035)
  port('DATA',[0,.35,.2],[0,1,0],'CTL',None)
 elif target=='BIO-PLANTER-001':
- box('Planter base',(0,0,.075),(1.4,.60,.15),'LITHON',.025)
- for x in (-.675,.675):box('Mineral end wall',(x,0,.375),(.05,.60,.45),'LITHON',.012)
- for y in (-.275,.275):box('Mineral side wall',(0,y,.375),(1.30,.05,.45),'LITHON',.012)
- for y in (-.275,.275):box('Bronze rim',(0,y,.625),(1.4,.05,.05),'BRONZIUM')
- for x in (-.675,.675):box('Bronze end rim',(x,0,.625),(.05,.50,.05),'BRONZIUM')
- box('Illustrative substrate',(0,0,.30),(1.27,.47,.12),'ELASTRON')
+ # The bed is intentionally lower so foliage occupies the remaining envelope.
+ box('Planter base',(0,0,.055),(1.4,.60,.11),'LITHON',.025)
+ for x in (-.675,.675):box('Mineral end wall',(x,0,.215),(.05,.60,.32),'LITHON',.012)
+ for y in (-.275,.275):box('Mineral side wall',(0,y,.215),(1.30,.05,.32),'LITHON',.012)
+ for y in (-.275,.275):box('Bronze rim',(0,y,.385),(1.4,.05,.045),'BRONZIUM')
+ for x in (-.675,.675):box('Bronze end rim',(x,0,.385),(.05,.50,.045),'BRONZIUM')
+ box('Rich visible planting soil',(0,0,.285),(1.27,.47,.10),'ELASTRON',.018)
+ soil=canonical_material('CSE-ELASTRON');soil.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.12,.075,.035,1)
+ # Pebble-sized soil highlights make the fill read as substrate at the review scale.
+ for i in range(32):
+  x=-.59+(i%8)*.168;y=-.19+(i//8)*.12;z=.342+.006*math.sin(i*1.7)
+  bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1,location=(x,y,z));o=bpy.context.object;o.name='Visible soil aggregate';o.scale=(.027,.018,.008);o.data.materials.append(M['LITHON'] if i%3 else M['BRONZIUM'])
+ # Ten compact plant clumps with tapered stems and broad, double-sided leaves.
+ stem_objects=[];leaf_verts=[];leaf_faces=[]
+ for ix,x0 in enumerate((-.48,-.24,0,.24,.48)):
+  for iy,y0 in enumerate((-.055,.055)):
+   base=Vector((x0,y0,.338));height=.20
+   cyl('Upright planting stem',(x0,y0,.338+height/2),.009,height,'BRONZIUM',segments=12)
+   for k in range(14):
+    a=math.tau*k/14+.23*(ix+iy);tilt=.42+.10*((k+ix)%3)
+    direction=Vector((math.cos(a)*tilt,math.sin(a)*tilt,.88)).normalized()
+    length=.209+.005*((k+2*ix+iy)%3);width=.070
+    origin=base+Vector((0,0,height*.48))+direction*.015
+    side=Vector((-direction.y,direction.x,0)).normalized()
+    start=len(leaf_verts);rows=6
+    for surface in (1,-1):
+     for r in range(rows):
+      t=r/(rows-1);w=width*(math.sin(math.pi*t)**.72)
+      ridge=origin+direction*(length*t)+Vector((0,0,.012*math.sin(math.pi*t)*surface))
+      for side_sign in (-1,0,1):
+       point=ridge+side*(w*.5*side_sign)+Vector((0,0,-.009*abs(side_sign)*math.sin(math.pi*t)*surface))
+       leaf_verts.append(tuple(point))
+     base_index=start+(0 if surface==1 else rows*3)
+     for r in range(rows-1):
+      for c in range(2):
+       face=(base_index+r*3+c,base_index+r*3+c+1,base_index+(r+1)*3+c+1,base_index+(r+1)*3+c)
+       leaf_faces.append(face if surface==1 else tuple(reversed(face)))
+ leaf_mesh=bpy.data.meshes.new('Joined broad foliage');leaf_mesh.from_pydata(leaf_verts,[],leaf_faces);leaf_mesh.update()
+ foliage=bpy.data.objects.new('Dense green foliage',leaf_mesh);bpy.context.collection.objects.link(foliage)
+ green=bpy.data.materials.new('Architectural foliage');green.use_nodes=True
+ leaf_shader=green.node_tree.nodes.get('Principled BSDF');leaf_shader.inputs['Base Color'].default_value=(.045,.23,.065,1);leaf_shader.inputs['Roughness'].default_value=.38
+ leaf_mesh.materials.append(green)
+ import bmesh
+ bm=bmesh.new();bm.from_mesh(leaf_mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(leaf_mesh);bm.free()
  port('DRAIN',[0,0,0],[0,0,-1],'BIO',.025)
 elif target=='VENT-GRILLE-001':
  for x in (-.38,.38):box('Grille end frame',(x,0,.2),(.04,.12,.40),'INOX-D')
@@ -180,7 +243,8 @@ for o in scene.objects:
  assert vs and all(math.isfinite(x) for v in vs for x in v)
  coords+=vs;parts.append({'name':o.name,'triangles':len(me.loop_triangles),'materials':[m.name for m in o.data.materials]});ev.to_mesh_clear()
 lo=Vector([min(v[i] for v in coords) for i in range(3)]);hi=Vector([max(v[i] for v in coords) for i in range(3)]);center=(lo+hi)/2;extent=max(hi-lo)
-report={**rec,'revision':'R5','status':'RENDERED_UNREVIEWED','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'envelopeCorrection':envelope_correction,'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','catalog envelope measured','evaluated triangle inventory'],'limitations':'Visual prototype only. Envelope corrections over 1% are deferred and reported for design review; interfaces, mating, function, tolerances and collisions remain unvalidated. Not STEP/CAD or production drawings.'}
+revision='R6' if target in {'CLG-HX-001','CTL-CONSOLE-001','BIO-PLANTER-001'} else 'R5'
+report={**rec,'revision':revision,'status':'RENDERED_UNREVIEWED','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'envelopeCorrection':envelope_correction,'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','catalog envelope measured','evaluated triangle inventory'],'limitations':'Visual prototype only. Envelope corrections over 1% are deferred and reported for design review; interfaces, mating, function, tolerances and collisions remain unvalidated. Not STEP/CAD or production drawings.'}
 (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 # Nominal vs measured dimension sheet, not a manufacturing drawing.
 dim=report['actualSizeMm'];esc=html.escape
@@ -190,8 +254,9 @@ for j,(a,b) in enumerate(((0,2),(0,1),(1,2))):
  svg+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#17283c" stroke-width="2"/><text x="{x}" y="{y+h+25}" font-size="16">{dim[a]:.1f} x {dim[b]:.1f}</text>'
 svg+='<text x="40" y="640" font-size="16">Bounding envelopes only; detailed sections and mating tolerances pending.</text></g></svg>'
 (out/'envelopes.svg').write_text(svg)
-scene.render.engine='CYCLES';scene.cycles.samples=256;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.02;scene.cycles.use_denoising=False
-scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.10,.10,.10)
+preview=__import__('os').environ.get('HYDRA_PREVIEW')=='1'
+scene.render.engine='CYCLES';scene.cycles.samples=32 if preview else 256;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.025 if preview else .02;scene.cycles.use_denoising=False
+scene.render.resolution_x=800 if preview else 1920;scene.render.resolution_y=450 if preview else 1080;scene.render.resolution_percentage=100;scene.world.color=(.10,.10,.10)
 for pos,power,size in [((3,-4,5),1100,4),((-4,1,3),750,3),((1,4,2),550,3)]:
  d=bpy.data.lights.new('Studio light','AREA');d.energy=power*extent**2;d.size=size*extent;o=bpy.data.objects.new('Studio light',d);scene.collection.objects.link(o);o.location=center+Vector(pos)*extent;o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
 d=bpy.data.cameras.new('Review camera');cam=bpy.data.objects.new('Review camera',d);scene.collection.objects.link(cam);scene.camera=cam;d.type='ORTHO'

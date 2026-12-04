@@ -100,9 +100,23 @@ elif target=='PWR-ISO-001':
  cyl('Selector hub',(0,-.10,.23),.06,.025,'INOX-D','Y');box('Selector handle',(0,-.125,.23),(.12,.035,.025),'ELASTRON')
  for x in (-.08,.08):cyl('Cable entry',(x,0,.02),.023,.04,'INOX-D')
 elif target=='CTL-JBOX-001':
- box('Junction enclosure',(0,0,.125),(.30,.14,.25),'ALUMION')
- box('Cover',(0,-.075,.125),(.29,.01,.24),'ALUMION')
- for x in (-.09,0,.09):cyl('Cable gland',(x,0,.012),.018,.024,'ELASTRON')
+ # Compact, readable junction box with a real cover seam, fixing screws,
+ # three front-facing glands and a visible identification plate.
+ box('Junction enclosure',(0,.017,.125),(.30,.11,.25),'ALUMION',.012)
+ box('Removable front cover',(0,-.032,.125),(.294,.015,.244),'INOX-D',.008)
+ for x in (-.088,.088):
+  for z in (.043,.207):
+   cyl('Captive cover screw',(x,-.046,z),.010,.009,'BRONZIUM','Y',16)
+   box('Screw slot',(x,-.051,z),(.011,.002,.002),'INOX-D',.0005)
+ box('Engraved junction label plate',(0,-.043,.171),(.102,.004,.035),'ELASTRON',.003)
+ legend=bpy.data.materials.new('Contrasting junction legend');legend.use_nodes=True
+ legend_shader=legend.node_tree.nodes.get('Principled BSDF');legend_shader.inputs['Base Color'].default_value=(.82,.91,.89,1);legend_shader.inputs['Emission Color'].default_value=(.18,.40,.42,1);legend_shader.inputs['Emission Strength'].default_value=.28
+ legend_text=label('Junction identification','JBX / DATA',(0,-.046,.164),.019);legend_text.data.materials.clear();legend_text.data.materials.append(legend)
+ for x in (-.072,0,.072):
+  cyl('Elastomer gland seal',(x,-.056,.073),.027,.035,'ELASTRON','Y',32)
+  cyl('Hexagonal gland nut',(x,-.074,.073),.030,.018,'BRONZIUM','Y',6)
+  ring('Gland exit collar',(x,-.083,.073),.020,.012,.010,'INOX-D','Y')
+  port('CABLE-'+str(len(ports)+1),[x,-.088,.073],[0,-1,0],'CTL',.012)
 elif target=='FUR-CHAIR-001':
  # A sculpted continuous upholstered seat/back shell with distinct frame.
  def shell(name,rows,mat):
@@ -178,22 +192,33 @@ elif target=='BIO-PLANT-001':
   for face in d.polygons:face.use_smooth=len(face.vertices)==4
  trunk=[(0,0,0),(.05,-.03,.45),(-.035,.035,.92),(.025,.01,1.35),(-.035,.06,1.85),(0,0,2.25)]
  branch(trunk,[.09,.075,.062,.047,.025,.008])
- for k in range(24):
-  a=k*2.399963+rng.uniform(-.35,.35);z=1.05+k*.047;rad=.42+.14*math.sin(math.pi*k/24)
-  root=(.015,0,z);mid=(.48*rad*math.cos(a),.48*rad*math.sin(a),z+.19);tip=(rad*math.cos(a),rad*math.sin(a),z+.42)
+ leaf_vertices=[];leaf_faces=[];leaf_tones=[]
+ from mathutils import Euler
+ leaf_palette=[green]
+ for name,color in [('Botanical leaf midtone',(.045,.22,.035,1)),('Botanical leaf highlight',(.095,.31,.055,1))]:
+  mat=bpy.data.materials.new(name);mat.use_nodes=True;shader=mat.node_tree.nodes.get('Principled BSDF');shader.inputs['Base Color'].default_value=color;shader.inputs['Roughness'].default_value=.38;leaf_palette.append(mat)
+ for k in range(32):
+  a=k*2.399963+rng.uniform(-.35,.35);z=1.03+k*.040;rad=.405+.147*math.sin(math.pi*k/32)
+  root=(.015,0,z);mid=(.48*rad*math.cos(a),.48*rad*math.sin(a),z+.19);tip=(rad*math.cos(a),rad*math.sin(a),z+.38)
   branch([root,mid,tip],[.024,.016,.006])
   for j in range(5):
-   aa=a+(j-2)*.48;end=(tip[0]+.13*math.cos(aa),tip[1]+.13*math.sin(aa),min(2.69,tip[2]+rng.uniform(.10,.18)))
+   aa=a+(j-2)*.48;end=(tip[0]+.15*math.cos(aa),tip[1]+.15*math.sin(aa),min(2.695,tip[2]+rng.uniform(.10,.18)))
    branch([tip,tuple(Vector(tip).lerp(Vector(end),.55)+Vector((0,0,.025))),end],[.006,.004,.0015])
-   for i in range(14):
-    t=rng.random();p=Vector(tip).lerp(Vector(end),t);ang=rng.uniform(0,math.tau);p+=Vector((.06*math.cos(ang),.06*math.sin(ang),rng.uniform(-.05,.05)))
-    L=rng.uniform(.075,.12);W=L*.42;v=[];faces=[]
+   for i in range(18):
+    t=rng.random();p=Vector(tip).lerp(Vector(end),t);ang=rng.uniform(0,math.tau);p+=Vector((.070*math.cos(ang),.070*math.sin(ang),rng.uniform(-.065,.065)))
+    L=rng.uniform(.10,.155);W=L*.50;rotation=(rng.uniform(-.8,.8),rng.uniform(-.6,.6),ang)
+    rot=Euler(rotation,'XYZ').to_matrix();leaf_start=len(leaf_vertices);tone=rng.randrange(3);leaf_tones.append(tone)
     for h in range(9):
      u=h/8;w=W*.5*math.sin(math.pi*u)
-     for c in (-1,0,1):v.append(((u-.5)*L,c*w,.012*math.sin(math.pi*u)*(1-.55*abs(c))))
+     for c in (-1,0,1):
+      v=rot@Vector(((u-.5)*L,c*w,.018*math.sin(math.pi*u)*(1-.55*abs(c))))
+      leaf_vertices.append(tuple(p+v))
     for h in range(8):
-     for c in range(2):faces.append((h*3+c,h*3+c+1,(h+1)*3+c+1,(h+1)*3+c))
-    d=bpy.data.meshes.new('Curved leaf');d.from_pydata(v,[],faces);d.update();o=bpy.data.objects.new('Curved leaf',d);bpy.context.collection.objects.link(o);o.location=p;o.rotation_euler=(rng.uniform(-.8,.8),rng.uniform(-.6,.6),ang);d.materials.append(green)
+     for c in range(2):leaf_faces.append((leaf_start+h*3+c,leaf_start+h*3+c+1,leaf_start+(h+1)*3+c+1,leaf_start+(h+1)*3+c))
+ d=bpy.data.meshes.new('Dense layered ficus canopy');d.from_pydata(leaf_vertices,[],leaf_faces);d.update()
+ leaves=bpy.data.objects.new('Dense layered ficus canopy',d);bpy.context.collection.objects.link(leaves)
+ for mat in leaf_palette:d.materials.append(mat)
+ for poly in d.polygons:poly.material_index=leaf_tones[poly.index//16]
 elif target=='AET-CORE-001':
  # Abstract fictional sculpture, not a physical energy mechanism.
  for z in (.2,5.8):ring('Decorative stationary crown',(0,0,z),1.6,1.18,.4,'INOX-D')
@@ -210,14 +235,46 @@ elif target=='AET-CORE-001':
   for z,r,w in [(1.0,1.42,.22),(2.0,1.36,.18),(3.0,1.32,.15),(4.0,1.36,.18),(5.0,1.42,.22)]:
    o=box('Decorative profiled ceramic shell',(r*math.cos(a),r*math.sin(a),z),(.12,w,.92),'CERAM-X',.04);o.rotation_euler.z=a
 elif target=='AET-CONV-001':
- box('Decorative converter plinth',(0,0,.1),(2.2,1.5,.2),'INOX-D')
- for x in (-.95,.95):box('Independent side frame',(x,0,1.3),(.25,1.35,2.2),'CERAM-X')
- for z in (.35,2.4):box('Decorative enclosure crown',(0,0,z),(2.1,1.4,.4),'BRONZIUM')
- box('Abstract optical window',(0,-.65,1.35),(1.65,.04,1.55),'VITRION')
- for i in range(7):
-  box('Decorative ceramic relief',(-.72+i*.24,.12,1.35),(.16,.18,1.55),'CERAM-X',.035)
- for x in (-.96,.96):
-  for z in (.6,2.1):box('Independent bronze trim',(x,-.69,z),(.08,.025,.24),'BRONZIUM')
+ # Function-first fictional conversion chamber: exposed core, field rings,
+ # paired service columns and four connected process lines dominate the form.
+ foundation=cyl('Circular converter foundation',(0,0,.10),1.10,.20,'INOX-D',segments=192);foundation.scale.y=.6818181818
+ reveal=ring('Foundation bronze reveal',(0,0,.205),1.02,.95,.025,'BRONZIUM');reveal.scale.y=.7352941176
+ for x in (-.91,.91):
+  box('Open converter support tower',(x,0,1.27),(.16,.22,2.28),'CERAM-X',.025)
+  box('Tower front service rail',(x,-.125,1.27),(.09,.025,1.92),'BRONZIUM',.01)
+  for z in (.54,1.26,1.98):
+   cyl('Tower status lamp',(x,-.152,z),.044,.018,'VITRION','Y')
+   ring('Status lamp bezel',(x,-.165,z),.058,.044,.018,'BRONZIUM','Y')
+ box('Upper converter bridge',(0,0,2.52),(1.98,.34,.16),'INOX-D',.025)
+ box('Lower converter bridge',(0,0,.31),(1.88,.32,.12),'BRONZIUM',.018)
+ core=bpy.data.materials.new('Hydra conversion core');core.use_nodes=True
+ core_shader=core.node_tree.nodes.get('Principled BSDF');core_shader.inputs['Base Color'].default_value=(.025,.22,.30,1);core_shader.inputs['Metallic'].default_value=.38;core_shader.inputs['Roughness'].default_value=.2;core_shader.inputs['Emission Color'].default_value=(.01,.22,.32,1);core_shader.inputs['Emission Strength'].default_value=.55
+ field=bpy.data.materials.new('Hydra field phosphor');field.use_nodes=True
+ field_shader=field.node_tree.nodes.get('Principled BSDF');field_shader.inputs['Base Color'].default_value=(.015,.48,.62,1);field_shader.inputs['Emission Color'].default_value=(.01,.65,.82,1);field_shader.inputs['Emission Strength'].default_value=1.2;field_shader.inputs['Roughness'].default_value=.24;M['FIELD']=field
+ bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=48,radius=1,location=(0,0,1.34));core_obj=bpy.context.object;core_obj.name='Visible fictional conversion core';core_obj.scale=(.39,.39,.69);core_obj.data.materials.append(core)
+ def toroidal_field(name,z,radius,minor,mat):
+  bpy.ops.mesh.primitive_torus_add(major_segments=96,minor_segments=20,location=(0,0,z),major_radius=radius,minor_radius=minor)
+  o=bpy.context.object;o.name=name;o.data.materials.append(M[mat])
+  for face in o.data.polygons:face.use_smooth=True
+  return o
+ for z,radius,mat in ((.78,.65,'BRONZIUM'),(1.34,.71,'VITRION'),(1.90,.65,'BRONZIUM')):
+  toroidal_field('Primary toroidal field ring',z,radius,.038,mat)
+  toroidal_field('Inner luminous field ring',z,radius-.115,.018,'FIELD')
+ for j in range(12):
+  a=math.tau*j/12;x=.49*math.cos(a);y=.49*math.sin(a)
+  cyl('Core retaining strut',(x,y,1.34),.018,1.07,'INOX-D')
+ # Four hollow lines visibly run between the service towers and the core.
+ for xsign in (-1,1):
+  for z in (.83,1.83):
+   xc=xsign*.70
+   ring('Open process transfer tube',(xc,0,z),.115,.087,.48,'INOX-D','X')
+   ring('Transfer coupling',(xsign*.88,0,z),.145,.093,.055,'BRONZIUM','X')
+   port('PROCESS-'+str(len(ports)+1),[xsign*.94,0,z],[xsign,0,0],'AET',.17)
+ # Service displays are bolted to the towers, not floating labels.
+ for x in (-.91,.91):
+  bx=x*.91
+  box('Tower instrument panel',(bx,-.139,1.28),(.105,.014,.39),'INOX-D',.009)
+  for z in (1.16,1.26,1.36):cyl('Tower instrument indicator',(bx,-.151,z),.021,.009,'VITRION','Y',24)
 else:raise ValueError(target)
 scene=bpy.context.scene
 if target=='BIO-PLANT-001':
@@ -229,6 +286,9 @@ if target=='BIO-PLANT-001':
    bpy.context.view_layer.objects.active=group[0]
    bpy.ops.object.join()
    group[0].name=prefix+' joined'
+ for obj in [o for o in scene.objects if o.type=='MESH']:
+  obj.location.z+=.012
+  obj.scale.y*=1.0126
 envelope_correction=fit_scene_to_nominal(rec,ports,bpy)
 bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();parts=[];coords=[]
 for o in scene.objects:
@@ -237,7 +297,8 @@ for o in scene.objects:
  assert vs and all(math.isfinite(x) for v in vs for x in v)
  coords+=vs;parts.append({'name':o.name,'triangles':len(me.loop_triangles),'materials':[m.name for m in o.data.materials]});ev.to_mesh_clear()
 lo=Vector([min(v[i] for v in coords) for i in range(3)]);hi=Vector([max(v[i] for v in coords) for i in range(3)]);center=(lo+hi)/2;extent=max(hi-lo)
-report={**rec,'revision':'R4','status':'RENDERED_UNREVIEWED','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'envelopeCorrection':envelope_correction,'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','catalog envelope measured','evaluated triangle inventory'],'limitations':'Visual prototype only. Envelope corrections over 1% are deferred and reported for design review; interfaces, mating, function, tolerances and collisions remain unvalidated. Not STEP/CAD or production drawings.'}
+revision='R5' if target in {'CTL-JBOX-001','BIO-PLANT-001','AET-CONV-001'} else 'R4'
+report={**rec,'revision':revision,'status':'RENDERED_UNREVIEWED','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'envelopeCorrection':envelope_correction,'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','catalog envelope measured','evaluated triangle inventory'],'limitations':'Visual prototype only. Envelope corrections over 1% are deferred and reported for design review; interfaces, mating, function, tolerances and collisions remain unvalidated. Not STEP/CAD or production drawings.'}
 (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 # Nominal vs measured dimension sheet, not a manufacturing drawing.
 dim=report['actualSizeMm'];esc=html.escape
@@ -247,8 +308,9 @@ for j,(a,b) in enumerate(((0,2),(0,1),(1,2))):
  svg+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#17283c" stroke-width="2"/><text x="{x}" y="{y+h+25}" font-size="16">{dim[a]:.1f} x {dim[b]:.1f}</text>'
 svg+='<text x="40" y="640" font-size="16">Bounding envelopes only; detailed sections and mating tolerances pending.</text></g></svg>'
 (out/'envelopes.svg').write_text(svg)
-scene.render.engine='CYCLES';scene.cycles.samples=256;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.02;scene.cycles.use_denoising=False
-scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100;scene.world.color=(.10,.10,.10)
+preview=__import__('os').environ.get('HYDRA_PREVIEW')=='1'
+scene.render.engine='CYCLES';scene.cycles.samples=32 if preview else 256;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.025 if preview else .02;scene.cycles.use_denoising=False
+scene.render.resolution_x=800 if preview else 1920;scene.render.resolution_y=450 if preview else 1080;scene.render.resolution_percentage=100;scene.world.color=(.10,.10,.10)
 for pos,power,size in [((3,-4,5),1100,4),((-4,1,3),750,3),((1,4,2),550,3)]:
  d=bpy.data.lights.new('Studio light','AREA');d.energy=power*extent**2;d.size=size*extent;o=bpy.data.objects.new('Studio light',d);scene.collection.objects.link(o);o.location=center+Vector(pos)*extent;o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
 d=bpy.data.cameras.new('Review camera');cam=bpy.data.objects.new('Review camera',d);scene.collection.objects.link(cam);scene.camera=cam;d.type='ORTHO'
