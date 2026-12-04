@@ -2,11 +2,11 @@
 
 Ce dépôt contient les données de la scène civique de référence de V17 : géométrie, instances, matériaux, textures et caméras. Il ne contient aucun exécutable ni code du moteur.
 
-> **Branche active de la scène :** `main`. La dernière scène publiée est V17.645 ; la candidate `feature/v17.646-mockingjay-visible-placement-001` corrige la position extérieure de l’emblème. Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
+> **Branche active de la scène :** `main`. La dernière scène publiée est V17.646 ; la candidate `feature/v17.647-master-mockingjay-detail-001` repart du maître UHD du Geai moqueur et ouvre la travée centrale en verre et acier. Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
 
 ## Révision publiée
 
-La dernière scène publiée est **V17.645** (`scene-reflect-V17.645`). La candidate V17.646 déplace le relief bronze du Geai moqueur devant le mur-rideau et régénérera le BVH ainsi que les sidecars optiques.
+La dernière scène publiée est **V17.646** (`scene-reflect-V17.646`). La candidate V17.647 reprend le Geai moqueur depuis le maître UHD, supprime sa plaque, suspend le relief sur la trame acier, incruste 53 points lumineux suivant les plumes et remplace les panneaux opaques de la travée par des vitrages clairs.
 
 Le fichier racine `SCENE_VERSION.json` identifie l’archive source épinglée V17.605. Le manifeste `scene-release.json` identifie la base V17.629 ; `reflect-release.json` définit la révision principale avec caches optiques ; le workflow génère le manifeste de sortie de la révision publiée et le place dans l’archive. Pour le moteur et les utilisateurs, le manifeste inclus dans l’asset de release est la référence de la scène livrée.
 
@@ -39,6 +39,11 @@ Dalle continue, cage ascenseur jusqu'au plafond, deux appliques verticales et de
 14 sources existantes ajustées, sans changement géométrique. [Rapport](docs/V17.634-lumieres.md). À utiliser avec moteur V17.026 pour l'émission générique.
 
 
-### V17.645 — emblème bronze du Geai moqueur (branche candidate)
+### V17.647 — maître détaillé, suspentes et façade vitrée
 
-Le relief bronze R5 est monté sur une plaque centrale de façade avec quatre fixations. La géométrie ajoutée compte 36 280 triangles et conserve les UV de l’asset. Le patch et ses contrôles sont décrits dans [la note V17.645](docs/V17.645-mockingjay-facade.md). Aucun build natif n’est lancé automatiquement depuis la branche candidate.
+Le relief maître de 2 195 760 triangles est réduit à 131 736 triangles avec préservation des UV et des détails de gravure. La plaque et ses quatre boulons disparaissent ; deux câbles fins retiennent l’emblème à la traverse métallique. Cinquante-trois petites lentilles émissives suivent les plumes des ailes et de la queue. Les panneaux, bandes décoratives et le personnage de la travée centrale sont retirés, puis neuf vitrages sont ajoutés dans la trame existante. Le workflow natif reconstruit le BVH et l’index optique avant publication. [Rapport V17.647](docs/V17.647-master-mockingjay.md).
+
+### V17.646 — emblème bronze visible
+
+Le relief bronze est déplacé devant le mur-rideau pour qu’il soit visible. Le support sur plaque est retiré par la V17.647.
+

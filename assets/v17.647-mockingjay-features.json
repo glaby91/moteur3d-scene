@@ -1,0 +1,455 @@
+{
+  "format": "csejay-features-v1",
+  "leds": [
+    {
+      "local": [
+        -0.23968,
+        0.2081515,
+        0.03606
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.298,
+        0.2242424,
+        0.0205696
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.248192,
+        0.1818485,
+        0.0351343
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.3068,
+        0.1916667,
+        0.0232615
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.365408,
+        0.2014848,
+        0.0345696
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.424016,
+        0.211303,
+        0.0283648
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.247328,
+        0.1560909,
+        0.0248526
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.3032,
+        0.1590909,
+        0.0303947
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.359072,
+        0.1620909,
+        0.0308463
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.414944,
+        0.1650909,
+        0.0237148
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.23088,
+        0.1308485,
+        0.0343961
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.282,
+        0.1268939,
+        0.0344984
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.33312,
+        0.1229394,
+        0.0320093
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.38424,
+        0.1189848,
+        0.0241153
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.207008,
+        0.1069697,
+        0.0251626
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.2528,
+        0.0981061,
+        0.0317811
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.298592,
+        0.0892424,
+        0.0312821
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.344384,
+        0.0803788,
+        0.030769
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.06368,
+        -0.1823333,
+        0.0231805
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        0.09712,
+        -0.2243333,
+        0.0136109
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        0.036112,
+        -0.1930303,
+        0.033088
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        0.057408,
+        -0.2380303,
+        0.0281606
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        0.078704,
+        -0.2830303,
+        0.0249568
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        -0.02032,
+        -0.1950909,
+        0.0276819
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        -0.03088,
+        -0.2414242,
+        0.0344075
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        -0.04144,
+        -0.2877576,
+        0.0337389
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        0.23968,
+        0.2081515,
+        0.0305171
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.298,
+        0.2242424,
+        0.0215877
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.35632,
+        0.2403333,
+        0.0246043
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.41464,
+        0.2564242,
+        0.0294933
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.248192,
+        0.1818485,
+        0.0337365
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.3068,
+        0.1916667,
+        0.0288694
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.365408,
+        0.2014848,
+        0.0252839
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.424016,
+        0.211303,
+        0.0229996
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.247328,
+        0.1560909,
+        0.0316535
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.3032,
+        0.1590909,
+        0.029177
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.359072,
+        0.1620909,
+        0.0327263
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.23088,
+        0.1308485,
+        0.0235667
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.282,
+        0.1268939,
+        0.0329316
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.33312,
+        0.1229394,
+        0.0366708
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.38424,
+        0.1189848,
+        0.0304875
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.207008,
+        0.1069697,
+        0.0275715
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.2528,
+        0.0981061,
+        0.0342558
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.298592,
+        0.0892424,
+        0.0197084
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        0.344384,
+        0.0803788,
+        0.0195747
+      ],
+      "feature": "wing-feather"
+    },
+    {
+      "local": [
+        -0.036112,
+        -0.1930303,
+        0.0293916
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        -0.057408,
+        -0.2380303,
+        0.0272331
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        -0.078704,
+        -0.2830303,
+        0.0262412
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        0.02032,
+        -0.1950909,
+        0.034902
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        0.03088,
+        -0.2414242,
+        0.0228198
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        0.04144,
+        -0.2877576,
+        0.0221761
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        0.064512,
+        -0.1787576,
+        0.02764
+      ],
+      "feature": "tail-feather"
+    },
+    {
+      "local": [
+        0.099008,
+        -0.2194242,
+        0.0100931
+      ],
+      "feature": "tail-feather"
+    }
+  ],
+  "suspension": [
+    {
+      "local": [
+        -0.084,
+        0.3613636,
+        0.026325
+      ],
+      "anchor": [
+        -1.05,
+        16.95,
+        -3.88
+      ]
+    },
+    {
+      "local": [
+        0.084,
+        0.3613636,
+        0.0268918
+      ],
+      "anchor": [
+        1.05,
+        16.95,
+        -3.88
+      ]
+    }
+  ]
+}
