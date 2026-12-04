@@ -65,6 +65,9 @@ def apply_patch(scene_path):
             "V17.645 plaque placement changed; re-audit before moving it")
     require(relief.get("geometry") == MESH_ID and relief.get("position") == [0, 0, 0],
             "Unexpected V17.645 relief instance transform")
+    instances_by_id = {obj.get("id"): obj for obj in instances_doc.get("instances", [])}
+    require(PLAQUE_ID in instances_by_id and all(bolt_id in instances_by_id for bolt_id in BOLT_IDS),
+            "Mockingjay instances are not present in the patch file")
 
     facade_art = [
         obj for obj in objects
@@ -85,7 +88,7 @@ def apply_patch(scene_path):
     require(camera_doc["position"][2] > camera_doc["target"][2] > facade_front_z,
             "Camera no longer views the facade from its +Z side")
 
-    plaque["position"] = list(NEW_PLATE_POSITION)
+    instances_by_id[PLAQUE_ID]["position"] = list(NEW_PLATE_POSITION)
     plate_back_z = NEW_PLATE_POSITION[2] - OLD_PLATE["size"][2] / 2
     plate_front_z = NEW_PLATE_POSITION[2] + OLD_PLATE["size"][2] / 2
     facade_clearance = plate_back_z - facade_front_z
@@ -142,8 +145,8 @@ def apply_patch(scene_path):
     require(nondegenerate == 36280 and positive_z_faces > 5000,
             "Relief has insufficient outward faces toward the facade camera")
 
-    for bolt_group in bolts:
-        bolt_group[0]["position"][2] = -3.12
+    for bolt_id in BOLT_IDS:
+        instances_by_id[bolt_id]["position"][2] = -3.12
 
     mesh["note"] = "WARP R5 bronze mockingjay relief; translated onto the visible +Z facade side in V17.646."
     dump(geometry_path, geometry_doc)
