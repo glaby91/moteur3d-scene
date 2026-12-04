@@ -26,20 +26,22 @@ def line(name,paths,r,m,parent=None):
  o=bpy.data.objects.new(name,c);bpy.context.collection.objects.link(o);c.materials.append(m);o.parent=parent;return o
 black=material('INOX-D black satin',(.014,.019,.024),.34,.75)
 top=material('Black polished VITRION',(.008,.015,.019),.16,.45)
+bronze=material('BRONZIUM optical bearing',(.46,.26,.12),.34,.88)
 cyan=material('Cyan luminous filament',(.008,.48,.75),.23,0,2.1)
 edge=material('Cyan crystal edge',(.015,.65,.90),.22,0,2.4)
 glass=material('VITRION cyan optical shell',(.06,.68,.85),.08)
 n=glass.node_tree.nodes;l=glass.node_tree.links;p=n.get('Principled BSDF');(p.inputs.get('Transmission Weight') or p.inputs.get('Transmission')).default_value=.82
 tr=n.new('ShaderNodeBsdfTransparent');mix=n.new('ShaderNodeMixShader');mix.inputs[0].default_value=.62;l.new(p.outputs[0],mix.inputs[1]);l.new(tr.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],n.get('Material Output').inputs[0])
 # Open photonic column: visual energy sculpture without enclosing tube.
-box('Black optical foundation',(0,0,.045),(.32,.32,.09),black)
-box('Polished projector face',(0,0,.096),(.30,.30,.012),top)
+box('Black optical foundation',(0,0,.055),(.44,.44,.11),black)
+box('Polished projector face',(0,0,.116),(.42,.42,.014),top)
 def ring(name,r,z,t,m):
  pts=[(r*math.cos(math.tau*j/256),r*math.sin(math.tau*j/256),z) for j in range(257)]
  return line(name,[pts],t,m)
-for r in (.055,.105,.138):ring('Concentric optical aperture',r,.105,.002,edge)
-# Layered soft emissive volume: no visible cage or horizontal guide rings.
-for idx,(radius,density,emission) in enumerate([(.135,.24,1.25),(.092,.34,1.8),(.040,.45,2.4)]):
+for r in (.075,.145,.190):ring('Concentric optical aperture',r,.124,.0025,edge)
+for r in (.198,.211):ring('R2 bronze projector bearing',r,.126,.003,bronze)
+# Layered soft emissive volume: fuller core, still open and uncaged above the base.
+for idx,(radius,density,emission) in enumerate([(.178,.24,1.18),(.130,.34,1.7),(.068,.45,2.25)]):
  m=bpy.data.materials.new('Photon volume layer '+str(idx));m.use_nodes=True;n=m.node_tree.nodes;l=m.node_tree.links;n.clear()
  outnode=n.new('ShaderNodeOutputMaterial');vol=n.new('ShaderNodeVolumePrincipled');vol.inputs['Color'].default_value=(.02,.52,.78,1);vol.inputs['Density'].default_value=density;vol.inputs['Emission Color'].default_value=(.015,.42,.75,1)
  tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=5;tex.inputs['Detail'].default_value=3
@@ -61,11 +63,14 @@ for idx,(radius,density,emission) in enumerate([(.135,.24,1.25),(.092,.34,1.8),(
  for j in range(K):
   for k in range(N):faces.append((j*N+k,j*N+(k+1)%N,(j+1)*N+(k+1)%N,(j+1)*N+k))
  faces.extend([tuple(reversed(range(N))),tuple(K*N+k for k in range(N))]);mesh('Closed photon volume',v,faces,m)
+for i in range(4):
+ a=math.tau*i/4;r=.197
+ line('R2 projector-to-core support fin',[[(r*math.cos(a),r*math.sin(a),.126),(.166*math.cos(a),.166*math.sin(a),.30)]],.0045,bronze)
 for i in range(5):
  phase=math.tau*i/5;pts=[]
  for j in range(241):
-  t=.98*j/240;r=.040+.025*math.sin(math.pi*t)+.009*math.sin(t*math.tau*2+i);a=phase+t*math.tau*.75+.35*math.sin(t*math.tau*3+i);pts.append((r*math.cos(a),r*math.sin(a),.103+2.207*t))
- line('Fine ascending optical stream',[pts],.0009,cyan)
+  t=.98*j/240;r=.060+.030*math.sin(math.pi*t)+.008*math.sin(t*math.tau*2+i);a=phase+t*math.tau*.75+.32*math.sin(t*math.tau*3+i);pts.append((r*math.cos(a),r*math.sin(a),.124+2.186*t))
+ line('R2 broadened ascending optical stream',[pts],.0012,cyan)
 layout=[]
 scene=bpy.context.scene;scene.frame_set(1);scene.frame_end=241
 # Genuine evaluated mesh inventory, excluding studio.
@@ -73,7 +78,7 @@ dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update();parts=[
 for o in scene.objects:
  if o.type not in ('MESH','CURVE'):continue
  ev=o.evaluated_get(dg);m=ev.to_mesh();m.calc_loop_triangles();assert len(m.vertices)>0 and all(math.isfinite(c) for v in m.vertices for c in v.co);parts.append({'name':o.name,'triangles':len(m.loop_triangles)});ev.to_mesh_clear()
-(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-P01','revision':'R5','status':'UNREVIEWED','streams':5,'volumeLayers':3,'heightM':2.312,'pedestalM':[.32,.32,.102],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
+(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-P01','revision':'R6','status':'UNREVIEWED','streams':5,'volumeLayers':3,'heightM':2.312,'pedestalM':[.44,.44,.112],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; widened open luminous core and anchored base details are visual only; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
 ground=material('Studio dark floor',(.075,.085,.09),.28)
 box('Studio ground',(0,0,-.045),(12,12,.08),ground)
 def area(name,p,t,power,size,color):
