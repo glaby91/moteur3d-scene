@@ -10,7 +10,11 @@ V17.633 : vitraux décoratifs transmissifs, exclus des caméras de réflexion pl
 
 V17.634 : ajustement des lumières seulement ; politique optique inchangée hors révision.
 
-## Candidat V17.647 — Geai moqueur maître UHD
+## Référence géométrique — V17.647
 
-La scène V17.647 repart de l’emblème maître bronze satiné. La plaque est retirée, le relief détaillé est suspendu à la façade métallique et cinquante-trois lentilles lumineuses suivent les sillons des ailes et de la queue. La travée centrale reçoit neuf vitrages clairs dans la trame acier conservée. Le workflow publie cette révision uniquement après compilation native, régénération BVH/Z Reflect, vérification des 29 vues et validation de l’archive.
+V17.647 repart de l’emblème maître bronze satiné. La plaque est retirée, le relief détaillé est suspendu à la façade métallique, et la travée centrale reçoit neuf vitrages clairs dans la trame acier conservée.
+
+## V17.648 — constellation lumineuse
+
+Le relief maître, ses deux suspentes et la façade vitrée restent inchangés. La nouvelle carte est raycastée sur les sillons du master et ajoute une constellation dense de lentilles intégrées, plus des accents plus grands et plus brillants. Le workflow publie la révision après compilation native, régénération BVH/Z Reflect, vérification des 29 vues et validation de l’archive.
 

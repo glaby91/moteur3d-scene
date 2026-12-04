@@ -6,7 +6,7 @@ Ce dépôt contient les données de la scène civique de référence de V17 : g�
 
 ## Révision publiée
 
-La dernière scène publiée est **V17.646** (`scene-reflect-V17.646`). La candidate V17.647 reprend le Geai moqueur depuis le maître UHD, supprime sa plaque, suspend le relief sur la trame acier, incruste 53 points lumineux suivant les plumes et remplace les panneaux opaques de la travée par des vitrages clairs.
+V17.647 établit le Geai moqueur détaillé issu du master UHD, sa suspension sur la trame acier et la façade vitrée. V17.648 conserve cette conception et densifie fortement les petites lumières intégrées aux plumes pour un rendu nocturne étincelant.
 
 Le fichier racine `SCENE_VERSION.json` identifie l’archive source épinglée V17.605. Le manifeste `scene-release.json` identifie la base V17.629 ; `reflect-release.json` définit la révision principale avec caches optiques ; le workflow génère le manifeste de sortie de la révision publiée et le place dans l’archive. Pour le moteur et les utilisateurs, le manifeste inclus dans l’asset de release est la référence de la scène livrée.
 
@@ -46,4 +46,8 @@ Le relief maître de 2 195 760 triangles est réduit à 65 870 triangles avec pr
 ### V17.646 — emblème bronze visible
 
 Le relief bronze est déplacé devant le mur-rideau pour qu’il soit visible. Le support sur plaque est retiré par la V17.647.
+
+### V17.648 — constellation lumineuse étincelante
+
+La géométrie du geai reste issue du master V17.647 ; seules ses incrustations lumineuses sont reprises. 160 lentilles blanc chaud, recalées par raycast sur les sillons des ailes et de la queue, dessinent le mouvement des plumes : 145 lentilles principales et 15 éclats d’accent plus grands et plus lumineux. Ces maillages émissifs n’ajoutent aucune source ponctuelle au moteur. La plaque reste supprimée, les deux suspentes acier et les vitrages de façade sont conservés. [Dossier V17.648](docs/V17.648-mockingjay-sparkle.md).
 

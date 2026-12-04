@@ -59,6 +59,8 @@ def parse_args():
     parser.add_argument("--meshbin", required=True, type=Path)
     parser.add_argument("--features", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
+    parser.add_argument("--dense-features", action="store_true",
+                        help="Trace a denser second-pass LED map while leaving the V17.647 map unchanged by default")
     return parser.parse_args(argv)
 
 
@@ -183,7 +185,7 @@ def pixel_to_source(px, py):
     return (px - 625.0) / 1250.0, (527.0 - py) / 1320.0
 
 
-def build_feature_points(mesh, obj, max_depth, features_path: Path):
+def build_feature_points(mesh, obj, max_depth, features_path: Path, dense=False):
     bm = bmesh.new()
     bm.from_mesh(mesh)
     bvh = BVHTree.FromBMesh(bm)
@@ -199,16 +201,20 @@ def build_feature_points(mesh, obj, max_depth, features_path: Path):
         local = source_to_warp(obj.matrix_world @ location, max_depth)
         points.append({"local": [round(x, 7) for x in local], "feature": tag})
 
+    wing_samples = ((0.12, 0.20, 0.28, 0.36, 0.44, 0.52, 0.60, 0.68, 0.76, 0.84, 0.92)
+                    if dense else (0.32, 0.50, 0.68, 0.86))
+    tail_samples = ((0.12, 0.22, 0.32, 0.42, 0.52, 0.62, 0.72, 0.82, 0.92)
+                    if dense else (0.34, 0.56, 0.78))
     for side in (-1, 1):
         for a, b in WING_PATHS:
             if side < 0:
                 a, b = (1250 - a[0], a[1]), (1250 - b[0], b[1])
-            for t in (0.32, 0.50, 0.68, 0.86):
+            for t in wing_samples:
                 try_pixel(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, "wing-feather")
         for a, b in TAIL_PATHS:
             if side < 0:
                 a, b = (1250 - a[0], a[1]), (1250 - b[0], b[1])
-            for t in (0.34, 0.56, 0.78):
+            for t in tail_samples:
                 try_pixel(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, "tail-feather")
 
     # Two narrow suspension hooks meet the raised upper ring from the transom.
@@ -226,7 +232,10 @@ def build_feature_points(mesh, obj, max_depth, features_path: Path):
         k = tuple(round(v, 5) for v in item["local"])
         dedup.setdefault(k, item)
     points = list(dedup.values())
-    require(48 <= len(points) <= 70, f"Expected 48–70 inset LEDs on the bird, got {len(points)}")
+    if dense:
+        require(110 <= len(points) <= 190, f"Expected 110–190 sparkling inlays on the bird, got {len(points)}")
+    else:
+        require(48 <= len(points) <= 70, f"Expected 48–70 inset LEDs on the bird, got {len(points)}")
     bm.free()
     features_path.parent.mkdir(parents=True, exist_ok=True)
     features_path.write_text(json.dumps({"format": "csejay-features-v1", "leds": points, "suspension": mounts},
@@ -245,7 +254,8 @@ def main():
     max_depth = max(p.y for p in original_bounds)
     evaluated, mesh, source_faces = reduce_mesh(obj)
     verts, uvs, faces, outward, degenerate, raw_bytes = pack_mesh(obj, mesh, max_depth, args.meshbin)
-    led_count, mounts = build_feature_points(mesh, obj, max_depth, args.features)
+    led_count, mounts = build_feature_points(mesh, obj, max_depth, args.features,
+                                             dense=args.dense_features)
     report = {
         "revision": PATCH_REVISION,
         "source": args.master.name,
@@ -264,6 +274,7 @@ def main():
             [min_depth, max_depth],
         ],
         "featureLedCount": led_count,
+        "featureDensity": "sparkle-dense" if args.dense_features else "master-baseline",
         "suspensionPoints": mounts,
         "rawMeshBytes": raw_bytes,
         "compressedMeshBytes": args.meshbin.stat().st_size,

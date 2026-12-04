@@ -1,0 +1,58 @@
+{
+  "revision": "V17.647",
+  "source": "embleme_UHD_bronze_satine.glb",
+  "sourceSha256": "1141798c079853ed0ea9d9930eb7a4b624df120edc3b61d2a214bfc3a84483af",
+  "sourceVertices": 1097872,
+  "sourceTriangles": 2195760,
+  "reductionRatio": 0.03,
+  "verticesWithUVSeams": 32928,
+  "triangles": 65870,
+  "discardedDegenerateTriangles": 2,
+  "outwardPositiveZTriangles": 61789,
+  "uvPerVertex": true,
+  "masterBoundsMeters": [
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.3974776268005371,
+      0.3974776268005371
+    ],
+    [
+      -0.04896092414855957,
+      0.0
+    ]
+  ],
+  "featureLedCount": 160,
+  "featureDensity": "sparkle-dense",
+  "suspensionPoints": [
+    {
+      "local": [
+        -0.084,
+        0.3613636,
+        0.0263018
+      ],
+      "anchor": [
+        -1.05,
+        16.95,
+        -3.88
+      ]
+    },
+    {
+      "local": [
+        0.084,
+        0.3613636,
+        0.0269018
+      ],
+      "anchor": [
+        1.05,
+        16.95,
+        -3.88
+      ]
+    }
+  ],
+  "rawMeshBytes": 1449028,
+  "compressedMeshBytes": 904437,
+  "method": "Blender seam-aware collapse reduction from the UHD master; no resculpt or generated substitute."
+}
