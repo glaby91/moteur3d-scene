@@ -24,7 +24,7 @@ from mathutils.bvhtree import BVHTree
 
 
 PATCH_REVISION = "V17.647"
-DECIMATE_RATIO = 0.06
+DECIMATE_RATIO = 0.03
 RELIEF_SCALE = [12.5, 12.5, 3.0]
 RELIEF_POSITION = [0.0, 11.8, -3.14]
 
@@ -92,8 +92,8 @@ def reduce_mesh(obj):
     evaluated = obj.evaluated_get(depsgraph)
     mesh = evaluated.to_mesh(preserve_all_data_layers=True, depsgraph=depsgraph)
     require(mesh is not None, "Blender could not evaluate the reduced master")
-    require(len(mesh.polygons) >= 100_000, "The reduced master lost too much sculpt detail")
-    require(len(mesh.polygons) <= 180_000, "The reduced master is too dense for this scene patch")
+    require(len(mesh.polygons) >= 60_000, "The reduced master lost too much sculpt detail")
+    require(len(mesh.polygons) <= 79_000, "The reduced master exceeds the native imported-mesh face budget")
     require(mesh.uv_layers.active is not None, "The master UV map was lost during reduction")
     return evaluated, mesh, source_faces
 
@@ -122,12 +122,18 @@ def pack_mesh(obj, mesh, max_depth, destination: Path):
             for li in tri_loops:
                 vi = mesh.loops[li].vertex_index
                 uv = uv_layer[li].uv
-                key = (vi, round(float(uv.x), 7), round(float(uv.y), 7))
+                # The collapse modifier can return a few ulps outside the
+                # master's [0,1] UV tile after interpolating at its boundary.
+                u, v = float(uv.x), float(uv.y)
+                require(-1e-4 <= u <= 1.0001 and -1e-4 <= v <= 1.0001,
+                        f"Master UV escaped its source tile: {(u, v)}")
+                u, v = min(1.0, max(0.0, u)), min(1.0, max(0.0, v))
+                key = (vi, round(u, 7), round(v, 7))
                 out_i = lut.get(key)
                 if out_i is None:
                     p = world @ mesh.vertices[vi].co
                     vertices.append(source_to_warp(p, max_depth))
-                    uvs.append((float(uv.x), float(uv.y)))
+                    uvs.append((u, v))
                     out_i = len(vertices) - 1
                     lut[key] = out_i
                 face.append(out_i)
