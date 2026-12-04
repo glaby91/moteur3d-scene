@@ -1,0 +1,27 @@
+name: HYDRA rotor R8E aesthetic review render
+on:
+  push:
+    branches: [feature/hydra-01-master]
+    paths: [hydra/studio/atlas/AESTHETIC_ROTOR_R8E_REQUEST.txt]
+  workflow_dispatch:
+jobs:
+  rotor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y blender
+      - run: python3 -m py_compile hydra/studio/render_saved_asset.py
+      - name: Render tracked R8E source without an optional denoiser
+        run: |
+          set -euo pipefail
+          mkdir -p "$PWD/rotor-output/MEC-ROTOR-001-R8E"
+          gzip -dc hydra/studio/assets/MEC-ROTOR-001/R8E/MEC-ROTOR-001_R8E.blend.gz > "$PWD/rotor-output/MEC-ROTOR-001-R8E/MEC-ROTOR-001_R8E.blend"
+          cp hydra/studio/assets/MEC-ROTOR-001/R8E/{README.md,CHANGELOG.md,R8E-audit.json,evaluated-mesh-scan.json,verification-summary.json} "$PWD/rotor-output/MEC-ROTOR-001-R8E/"
+          blender --background "$PWD/rotor-output/MEC-ROTOR-001-R8E/MEC-ROTOR-001_R8E.blend" --python hydra/studio/render_saved_asset.py -- "$PWD/rotor-output/MEC-ROTOR-001-R8E" MEC-ROTOR-001
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hydra-aesthetic-existing-rotor-r8e-${{ github.run_number }}
+          path: rotor-output/
+          if-no-files-found: error
+          retention-days: 90

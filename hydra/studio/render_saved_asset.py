@@ -13,7 +13,8 @@ scene = bpy.context.scene
 scene.frame_set(1)
 scene.render.engine = "CYCLES"
 scene.cycles.samples = 96
-scene.cycles.use_denoising = True
+# Some headless Blender builds are compiled without OpenImageDenoise.
+scene.cycles.use_denoising = False
 scene.render.resolution_x = 1600
 scene.render.resolution_y = 900
 scene.render.resolution_percentage = 100

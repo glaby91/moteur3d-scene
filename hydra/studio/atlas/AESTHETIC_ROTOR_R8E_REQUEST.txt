@@ -1,0 +1,1 @@
+Reprendre le rendu de contrôle du fichier Blender MEC-ROTOR-001 R8E déjà suivi. Le débruitage optionnel doit rester désactivé sur le runner Blender headless. Ne pas régénérer R8 ni modifier la géométrie R8E.
