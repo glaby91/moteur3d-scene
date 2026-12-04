@@ -1,41 +1,14 @@
-HYDRA — NOUVELLE CAMPAGNE D’UPGRADE ESTHÉTIQUE
+HYDRA — NOUVELLE SÉQUENCE D’UPGRADE ESTHÉTIQUE R2
 Date : 4 décembre 2026
-Périmètre : totalité des 30 assets générés recensés dans batch01 et batch02 du catalogue Atlas.
+Périmètre catalogue : 45 références au total.
+Vague A (lancée par ce changement) : les 30 assets de l’Atlas. Vague B : les 15 références séparées, après clôture du balayage visuel des sources déjà lancé.
 
-Chaque asset est regénéré à la révision indiquée dans catalog.json::requestedRevision. Le générateur applique une passe esthétique dédiée par identifiant : lisibilité de la fonction, hiérarchie des matériaux, détails attachés, fixations, joints, commandes et repères. Les objets fictifs AET restent explicitement des concepts visuels.
+Pour chaque asset Atlas, incrémenter d’une révision la valeur catalog.json::requestedRevision et regénérer le master Blender, les vues hero/front/top en 1920 × 1080, la fiche d’enveloppe et le rapport. La passe R2 ajoute une identité de famille sobre, des repères d’état et des détails attachés à la fonction ; elle renforce en particulier la lecture conceptuelle « entrée électrique → sortie lumineuse » de AET-CONV-001 et l’identité optique de AET-CORE-001.
 
-La campagne produit, pour chaque asset, le fichier Blender, les vues hero/front/top en 1920 × 1080, la fiche d’enveloppe et le rapport de contrôle. Les rendus doivent ensuite être examinés visuellement. Le statut reste GENERATION_PENDING_ARTISTIC_REVIEW / RENDERED_UNREVIEWED jusqu’à cette revue.
+Les assets dont l’enveloppe actuelle dépasse la cote nominale (ARC-STAIR-001, CLG-VALVE-001, FUR-CHAIR-001, PWR-ISO-001) restent signalés pour revue de conception ; ne pas masquer les écarts par une déformation automatique.
 
-Cette opération ne vaut pas validation d’interface, d’assemblage, de fonctionnement, de tolérances ni de fabrication. Les 15 références déjà séparées dans le catalogue ne font pas partie des 30 enregistrements de l’Atlas et ne sont pas déclarées traitées par cette campagne.
+Après génération, examiner manuellement hero/front/top de chaque fichier sauvegardé et relever la géométrie réelle. Seul un rendu inspecté reçoit une note ; aucun asset n’est accepté pour assemblage sans validation explicite.
 
-Assets et révisions demandées :
-- ARC-WALL-001 — R6
-- ARC-FLOOR-001 — R6
-- ARC-DOOR-001 — R6
-- ARC-STAIR-001 — R5
-- ARC-ARCH-001 — R5
-- CLG-PUMP-001 — R6
-- CLG-VALVE-001 — R6
-- CLG-TANK-001 — R6
-- CLG-HX-001 — R7
-- CLG-TEE-001 — R5
-- CLG-RED-001 — R5
-- CLG-SUPPORT-001 — R5
-- PWR-CAB-001 — R6
-- PWR-TRAY-001 — R5
-- PWR-ISO-001 — R5
-- CTL-CONSOLE-001 — R7
-- CTL-JBOX-001 — R6
-- BIO-PLANTER-001 — R7
-- BIO-FILTER-001 — R5
-- FUR-TABLE-001 — R6
-- FUR-CHAIR-001 — R5
-- VENT-GRILLE-001 — R6
-- VENT-DUCT-001 — R5
-- SEC-SAS-001 — R5
-- DEC-MOSAIC-001 — R5
-- AET-CORE-001 — R5
-- AET-CONV-001 — R6
-- BIO-PLANT-001 — R6
-- ARC-LIFT-001 — R5
-- ARC-RAIL-001 — R5
+Vague B couvre les 15 entrées catalog.json::existing : CLG-001, PIPE-ELBOW-001, ARC-COLUMN-001, FUR-BENCH-001, CTL-BUTTON-001, CTL-GAUGE-001, MEC-ROTOR-001, PC-01…PC-06, CSE-LUMINA-C01 et CSE-LUMINA-P01. Le balayage R1 de ces sources se termine avant que les modifications R2 correspondantes soient lancées.
+
+Les AET, PHOTON-CAP et LUMINA restent des concepts visuels fictifs ; cette séquence ne valide ni fonction, ni raccordement, ni performance énergétique, ni fabrication.
