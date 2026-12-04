@@ -167,8 +167,31 @@
     },
     {
       "id": "PC-01",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R8 prototype rendu depuis la source suivie; 587 877 triangles et 100/100 contrôles internes rapportés. Pas d'acceptation d'assemblage ni de validation physique.",
+      "latestGeneration": {
+        "revision": "R8 prototype",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-PC-01-1",
+        "artifactId": 15889456282,
+        "geometryTriangles": 587877,
+        "passedChecks": 100,
+        "nominalEnvelopeMm": [
+          1000,
+          2000
+        ],
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R8 prototype",
+        "score10": 8,
+        "decision": "REWORK_REQUIRED",
+        "note": "Capsule rouge R8, HUD bien lisible, couronne et cage optique détaillées; interfaces de refroidissement/commande absentes et vitrage légèrement bruité.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      }
     },
     {
       "id": "PC-02",
@@ -220,13 +243,59 @@
     },
     {
       "id": "PC-04",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R8 prototype rendu depuis la source suivie; 587 890 triangles et 100/100 contrôles internes rapportés. Pas d'acceptation d'assemblage ni de validation physique.",
+      "latestGeneration": {
+        "revision": "R8 prototype",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-PC-04-1",
+        "artifactId": 15890066263,
+        "geometryTriangles": 587890,
+        "passedChecks": 100,
+        "nominalEnvelopeMm": [
+          500,
+          950
+        ],
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R8 prototype",
+        "score10": 8,
+        "decision": "REWORK_REQUIRED",
+        "note": "Variante verte R8 avec cœur et HUD équilibrés, profil moyen bien proportionné; rendu vitré bruité et interfaces de service manquantes.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      }
     },
     {
       "id": "PC-05",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R8 prototype rendu depuis la source suivie; 587 951 triangles et 100/100 contrôles internes rapportés. Pas d'acceptation d'assemblage ni de validation physique.",
+      "latestGeneration": {
+        "revision": "R8 prototype",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-PC-05-1",
+        "artifactId": 15889696627,
+        "geometryTriangles": 587951,
+        "passedChecks": 100,
+        "nominalEnvelopeMm": [
+          400,
+          700
+        ],
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R8 prototype",
+        "score10": 8,
+        "decision": "REWORK_REQUIRED",
+        "note": "Variante bleu froide avec HUD, empilement de couronnes et cage optique cohérentes; silhouette moins haute, mais connecteurs de service et variation de formes à ajouter.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      }
     },
     {
       "id": "PC-06",
@@ -2645,9 +2714,9 @@
     "scope": "15 separate records in catalog.json::existing, generated from their latest tracked sources and reviewed as render output becomes available.",
     "workflowRunId": 47413984103,
     "workflowUrl": "https://github.com/glaby91/moteur3d-scene/actions/runs/47413984103",
-    "successfulSourceJobs": 6,
-    "completedRecords": 9,
-    "remainingRecords": 6,
+    "successfulSourceJobs": 10,
+    "completedRecords": 12,
+    "remainingRecords": 3,
     "rotorRetry": {
       "workflowRunId": 47414421621,
       "status": "success",
@@ -2664,13 +2733,13 @@
       "CTL-GAUGE-001",
       "MEC-ROTOR-001",
       "PC-02",
-      "PC-03"
+      "PC-03",
+      "PC-01",
+      "PC-04",
+      "PC-05"
     ],
     "acceptedForAssembly": false,
     "remainingAssetIds": [
-      "PC-01",
-      "PC-04",
-      "PC-05",
       "PC-06",
       "CSE-LUMINA-C01",
       "CSE-LUMINA-P01"
@@ -2678,7 +2747,7 @@
   },
   "latestAestheticReview": {
     "date": "2026-12-04",
-    "scope": "30/30 Atlas records plus 9/15 separate existing records visually reviewed; 6 existing outputs remain.",
+    "scope": "30/30 Atlas records plus 12/15 separate existing records visually reviewed; 3 existing outputs remain.",
     "decision": "REVIEW_IN_PROGRESS",
     "visualAcceptanceThreshold10": 9,
     "atlasAssetsMeetingThreshold": 0,
