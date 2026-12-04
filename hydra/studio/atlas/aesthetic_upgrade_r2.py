@@ -3,14 +3,19 @@
 def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math):
     """Add restrained R2 identity and finish cues inside the catalog envelope."""
     raw_dims = rec["dimensionsMm"]
-    raw_parts = raw_dims.lower().replace("×", "x").replace("mm", "").split("x") if isinstance(raw_dims, str) else raw_dims
-    mm_values = []
-    for part in raw_parts:
-        try:
-            mm_values.append(float(str(part).strip().replace(",", ".")))
-        except (TypeError, ValueError):
-            # Catalog arrays can contain literal "x" separators between values.
-            continue
+    if isinstance(raw_dims, dict):
+        raw_parts = [raw_dims.get(axis, raw_dims.get(axis.upper())) for axis in ("x", "y", "z")]
+    elif isinstance(raw_dims, str):
+        raw_parts = raw_dims.lower().replace("×", "x").replace("mm", "").split("x")
+    elif isinstance(raw_dims, (list, tuple)):
+        # Some catalog entries store dimensions as [x, "x", y, "x", z].
+        raw_parts = [part for part in raw_dims if str(part).strip().lower() != "x"]
+    else:
+        raise ValueError(f"Unsupported HYDRA dimension format for {target}: {raw_dims!r}")
+    try:
+        mm_values = [float(str(part).lower().replace("mm", "").strip().replace(",", ".")) for part in raw_parts]
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Invalid HYDRA envelope dimensions for {target}: {raw_dims!r}") from exc
     if len(mm_values) != 3:
         raise ValueError(f"Expected 3 numeric envelope dimensions for {target}, got {raw_dims!r}")
     dims = [v / 1000.0 for v in mm_values]
