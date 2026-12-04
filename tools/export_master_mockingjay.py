@@ -258,6 +258,7 @@ def main():
                                              dense=args.dense_features)
     report = {
         "revision": PATCH_REVISION,
+        "featureRevision": "V17.648" if args.dense_features else PATCH_REVISION,
         "source": args.master.name,
         "sourceSha256": source_sha,
         "sourceVertices": len(original.vertices),

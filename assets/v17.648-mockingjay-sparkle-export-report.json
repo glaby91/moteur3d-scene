@@ -54,5 +54,6 @@
   ],
   "rawMeshBytes": 1449028,
   "compressedMeshBytes": 904437,
-  "method": "Blender seam-aware collapse reduction from the UHD master; no resculpt or generated substitute."
+  "method": "Blender seam-aware collapse reduction from the UHD master; no resculpt or generated substitute.",
+  "featureRevision": "V17.648"
 }
