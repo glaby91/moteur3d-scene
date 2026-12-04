@@ -2,11 +2,11 @@
 
 Ce dépôt contient les données de la scène civique de référence de V17 : géométrie, instances, matériaux, textures et caméras. Il ne contient aucun exécutable ni code du moteur.
 
-> **Branche active de la scène :** `main`. La branche candidate `feature/v17.645-mockingjay-facade-001` ajoute un emblème bronze sur la façade ; elle n’est pas encore publiée. Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
+> **Branche active de la scène :** `main`. La dernière scène publiée est V17.645 ; la candidate `feature/v17.646-mockingjay-visible-placement-001` corrige la position extérieure de l’emblème. Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
 
 ## Révision publiée
 
-La dernière scène publiée est **V17.644** (`scene-reflect-V17.644`). Elle conserve le BVH précalculé et l’index Z Reflect validés. La branche candidate V17.645 ajoute le relief bronze du Geai moqueur ; ses sidecars natifs devront être recalculés avant publication.
+La dernière scène publiée est **V17.645** (`scene-reflect-V17.645`). La candidate V17.646 déplace le relief bronze du Geai moqueur devant le mur-rideau et régénérera le BVH ainsi que les sidecars optiques.
 
 Le fichier racine `SCENE_VERSION.json` identifie l’archive source épinglée V17.605. Le manifeste `scene-release.json` identifie la base V17.629 ; `reflect-release.json` définit la révision principale avec caches optiques ; le workflow génère le manifeste de sortie de la révision publiée et le place dans l’archive. Pour le moteur et les utilisateurs, le manifeste inclus dans l’asset de release est la référence de la scène livrée.
 
