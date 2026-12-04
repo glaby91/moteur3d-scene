@@ -1,5 +1,17 @@
-HYDRA Atlas supplementary visual sweep — existing separate records
-Campaign: HYDRA-AESTHETIC-2026-12-04-15
-Scope: All 15 records currently listed under catalog.json `existing`.
-Render the latest tracked Blender sources for the pipe kit, workshop assets, PHOTON-CAP PC-01…PC-06, both LUMINA assets, and the existing MEC-ROTOR-001 R8E source. Keep higher revisions intact; the rotor task must render the tracked R8E source and must not replace it with workshop R8.
-All outputs are visual concepts only. Preserve review status as unreviewed until hero/front/top are manually examined. Do not mark any asset accepted for assembly.
+HYDRA Atlas supplementary aesthetic upgrade — existing separate records
+Campaign: HYDRA-AESTHETIC-2026-12-04-R2-WAVE-B-15
+Scope: Regenerate and render all 15 records currently listed under catalog.json `existing`, using the latest tracked Blender sources and the R2 targeted geometry/material upgrades already committed.
+
+Required targeted revisions:
+- CLG-001 pipe module v5: keep witness grooves and turned flush end registers within the nominal outer diameter.
+- PIPE-ELBOW-001: add readable flange fasteners at both ends while preserving the R7 route and envelope.
+- ARC-COLUMN-001: render current tracked R10 source; do not replace its geometry.
+- FUR-BENCH-001: add the continuous seat inlay and fixing caps while preserving the R10 nominal envelope.
+- CTL-BUTTON-001: render current tracked source without changing its recognizable emergency-stop layout.
+- CTL-GAUGE-001: mount the display using its bezel, standoffs and lower yoke; eliminate the floating-screen appearance.
+- MEC-ROTOR-001: render the exact tracked R8E source; do not replace it with workshop R8.
+- PHOTON-CAP PC-01…PC-06: use R9 visual updates, add crown supports to attach each HUD and restrained service-socket details inside the envelope. Service sockets are visual concepts only, not validated functional interfaces.
+- CSE-LUMINA-C01: use R5 and visibly retain the crystals with an open cradle, posts and hoops; supports are visual concepts only.
+- CSE-LUMINA-P01: use R6, widen the photonic core and pedestal, and refine optical rings/base fins while preserving the declared dimensions.
+
+Generate the best available dedicated hero, front and top/detail views for all 15 records, plus saved Blender files and reports where the source workflow supports them. Reopen saved files and retain existing geometry/envelope audits. Record limitations clearly: this is a visual concept sweep, not mechanical, electrical, optical, safety, assembly or fabrication validation. Preserve the asset-specific revision and all review/acceptance gates. Do not mark any asset accepted for assembly.
