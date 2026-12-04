@@ -304,13 +304,49 @@
     },
     {
       "id": "CSE-LUMINA-C01",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R4 rendu depuis la source suivie; 128 884 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
+      "latestGeneration": {
+        "revision": "R4",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-lumina-crystal-1",
+        "artifactId": 15888418493,
+        "geometryTriangles": 128884,
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 6,
+        "decision": "REWORK_REQUIRED",
+        "note": "Cristaux lumineux détaillés mais suspendus sans structure de maintien; lecture du rôle et hiérarchie lumineuse encore floues, avec des tracés très fragmentés.",
+        "scope": "Examen du rendu fourni; concept visuel fictif, aucune validation d'assemblage, de performance ou de fabrication."
+      }
     },
     {
       "id": "CSE-LUMINA-P01",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R5 rendu depuis la source suivie; 105 036 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
+      "latestGeneration": {
+        "revision": "R5",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-lumina-column-1",
+        "artifactId": 15889784966,
+        "geometryTriangles": 105036,
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Colonne bleue nette mais trop filiforme et isolée; halo bruité, socle minimal et interfaces absentes, donc le rôle de convertisseur complet n’est pas lisible.",
+        "scope": "Examen du rendu fourni; concept visuel fictif, aucune validation d'assemblage, de performance ou de fabrication."
+      }
     }
   ],
   "records": [
@@ -2894,9 +2930,9 @@
     "scope": "15 separate records in catalog.json::existing, generated from their latest tracked sources and reviewed as render output becomes available.",
     "workflowRunId": 47413984103,
     "workflowUrl": "https://github.com/glaby91/moteur3d-scene/actions/runs/47413984103",
-    "successfulSourceJobs": 10,
-    "completedRecords": 12,
-    "remainingRecords": 3,
+    "successfulSourceJobs": 12,
+    "completedRecords": 14,
+    "remainingRecords": 1,
     "rotorRetry": {
       "workflowRunId": 47414421621,
       "status": "success",
@@ -2916,18 +2952,18 @@
       "PC-03",
       "PC-01",
       "PC-04",
-      "PC-05"
+      "PC-05",
+      "CSE-LUMINA-C01",
+      "CSE-LUMINA-P01"
     ],
     "acceptedForAssembly": false,
     "remainingAssetIds": [
-      "PC-06",
-      "CSE-LUMINA-C01",
-      "CSE-LUMINA-P01"
+      "PC-06"
     ]
   },
   "latestAestheticReview": {
     "date": "2026-12-04",
-    "scope": "30/30 Atlas records plus 12/15 separate existing records visually reviewed; 3 existing outputs remain.",
+    "scope": "30/30 Atlas records plus 14/15 separate existing records visually reviewed; 1 existing output remains.",
     "decision": "REVIEW_IN_PROGRESS",
     "visualAcceptanceThreshold10": 9,
     "atlasAssetsMeetingThreshold": 0,
@@ -2962,7 +2998,11 @@
       "status": "QUEUED_AFTER_BASELINE_REVIEW",
       "reference": "catalog.json::existing",
       "visualReviewRequired": true,
-      "acceptedForAssembly": false
+      "acceptedForAssembly": false,
+      "baselineReviewedRecords": 14,
+      "outstandingBaselineRecords": [
+        "PC-06"
+      ]
     },
     "designReviewBlockers": [
       "ARC-STAIR-001",
