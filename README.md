@@ -2,11 +2,11 @@
 
 Ce dépôt contient les données de la scène civique de référence de V17 : géométrie, instances, matériaux, textures et caméras. Il ne contient aucun exécutable ni code du moteur.
 
-> **Branche active de la scène :** `main`. La branche `codex/v17-623-glass-mosaic` pointe sur le même commit au moment de l’audit. Les branches de package restent archivées et ne sont pas le point de départ de la scène civique ; voir [BRANCH_STATUS.md](BRANCH_STATUS.md).
+> **Branche active de la scène :** `main`. La branche candidate `feature/v17.645-mockingjay-facade-001` ajoute un emblème bronze sur la façade ; elle n’est pas encore publiée. Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
 
 ## Révision publiée
 
-La scène principale est **V17.631** (géométrie V17.629 conservée), avec politique optique intégrée, BVH précalculé et index Z Reflect schema 2. Les cinq plans optiques comprennent l’eau et quatre plans vitrés ; les vitres de l’ascenseur sont exclues des caméras planaires. Les 29 vues de référence ont été contrôlées. La release existante `scene-reflect-V17.631` est promue sans changer son archive ni ses empreintes SHA256.
+La dernière scène publiée est **V17.644** (`scene-reflect-V17.644`). Elle conserve le BVH précalculé et l’index Z Reflect validés. La branche candidate V17.645 ajoute le relief bronze du Geai moqueur ; ses sidecars natifs devront être recalculés avant publication.
 
 Le fichier racine `SCENE_VERSION.json` identifie l’archive source épinglée V17.605. Le manifeste `scene-release.json` identifie la base V17.629 ; `reflect-release.json` définit la révision principale avec caches optiques ; le workflow génère le manifeste de sortie de la révision publiée et le place dans l’archive. Pour le moteur et les utilisateurs, le manifeste inclus dans l’asset de release est la référence de la scène livrée.
 
@@ -37,3 +37,8 @@ Dalle continue, cage ascenseur jusqu'au plafond, deux appliques verticales et de
 
 ### V17.634 — correction éclairage des appliques
 14 sources existantes ajustées, sans changement géométrique. [Rapport](docs/V17.634-lumieres.md). À utiliser avec moteur V17.026 pour l'émission générique.
+
+
+### V17.645 — emblème bronze du Geai moqueur (branche candidate)
+
+Le relief bronze R5 est monté sur une plaque centrale de façade avec quatre fixations. La géométrie ajoutée compte 36 280 triangles et conserve les UV de l’asset. Le patch et ses contrôles sont décrits dans [la note V17.645](docs/V17.645-mockingjay-facade.md). Aucun build natif n’est lancé automatiquement depuis la branche candidate.

@@ -12,6 +12,12 @@ on:
       - 'tools/**'
       - '.github/workflows/publish-reflect-scene.yml'
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish a GitHub Release after the build succeeds
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -66,6 +72,21 @@ jobs:
               git merge-base --is-ancestor "$tag_commit" HEAD
               if [ "$GITHUB_REF_NAME" = 'main' ]; then
                 gh release edit "$tag" --prerelease=false --latest --title 'V17.644 — scène principale CSE WARP'
+              fi
+            elif [ "$tag" = 'scene-reflect-V17.645' ]; then
+              gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > release-api.json
+              python - <<'PY'
+          import json
+          r=json.load(open('release-api.json'))
+          assert r['tag_name']=='scene-reflect-V17.645' and not r['draft'] and not r['prerelease']
+          a={x['name']: x for x in r['assets']}
+          assert a['V17-scene.zip']['size'] > 0
+          assert a['SCENE_VERSION.json']['size'] > 0
+          PY
+              tag_commit=$(git rev-list -n 1 "$tag")
+              git merge-base --is-ancestor "$tag_commit" HEAD
+              if [ "$GITHUB_REF_NAME" = 'main' ]; then
+                gh release edit "$tag" --prerelease=false --latest --title 'V17.645 — scène principale CSE WARP'
               fi
             else
               echo 'Release already exists; increment the scene revision before publishing changes.' >&2
@@ -148,6 +169,7 @@ jobs:
           path: dist-reflect/
           if-no-files-found: error
       - name: Publish new principal scene release
+        if: github.event_name != 'workflow_dispatch' || inputs.publish_release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.inspect.outputs.tag }}
