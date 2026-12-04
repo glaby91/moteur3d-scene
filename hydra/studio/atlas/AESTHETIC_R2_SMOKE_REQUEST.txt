@@ -1,2 +1,3 @@
 HYDRA aesthetic upgrade R2 — smoke check
 Run one representative architecture asset (ARC-WALL-001) and the fictional electric-to-light converter (AET-CONV-001) after fixing catalog dimension parsing. Reopen/audit the saved Blender outputs; keep both unaccepted for assembly pending visual review.
+Retry after parser support for catalog dimension objects (`{x, y, z}`). Generate both representatives and audit the saved files.
