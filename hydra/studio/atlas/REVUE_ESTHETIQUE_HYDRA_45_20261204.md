@@ -8,8 +8,8 @@
 
 - Lot principal : **30/30** scènes R5–R7 générées, artefacts Blender et trois vues déposés, tous les jobs GitHub Actions réussis.
 - Revue visuelle du lot principal : terminée sur les rendus générés. Les notes ci-dessous sont une appréciation visuelle de campagne, pas une acceptation.
-- Balayage complémentaire : 14/15 références disposent désormais d’un rendu examiné; douze jobs de source ont réussi, dont un couvrant deux instruments, et le rotor R8E a réussi sur une relance dédiée après neutralisation du débruiteur OpenImageDenoise absent du runner.
-- Il reste **1/15** référence complémentaire à rendre et examiner : PC-06.
+- Balayage complémentaire : 15/15 références disposent désormais d’un rendu examiné; treize jobs de source ont réussi, dont un couvrant deux instruments, et le rotor R8E a réussi sur une relance dédiée après neutralisation du débruiteur OpenImageDenoise absent du runner.
+- La revue des 15 références complémentaires est terminée.
 - Seuil visuel cible du catalogue : 9/10. À ce stade, **0/30** asset principal atteint ce seuil. Aucune pièce n’est approuvée pour assemblage.
 
 ### Exécutions GitHub Actions
@@ -74,10 +74,11 @@ Ces rendus utilisent les générateurs ou sources déjà suivis dans le dépôt.
 | PC-01 | 8/10 | Capsule rouge R8, HUD bien lisible, couronne et cage optique détaillées; interfaces de refroidissement/commande absentes et vitrage légèrement bruité. |
 | PC-04 | 8/10 | Variante verte R8 avec cœur et HUD équilibrés, profil moyen bien proportionné; rendu vitré bruité et interfaces de service manquantes. |
 | PC-05 | 8/10 | Variante bleu froide avec HUD, empilement de couronnes et cage optique cohérentes; silhouette moins haute, mais connecteurs de service et variation de formes à ajouter. |
+| PC-06 | 8/10 | Capsule violette 405 nm bien finie, cage optique et couronnes convaincantes; le HUD haut paraît détaché, les interfaces de refroidissement/commande manquent et le vitrage reste légèrement bruité. |
 | CSE-LUMINA-C01 | 6/10 | Cristaux lumineux détaillés mais suspendus sans structure de maintien; lecture du rôle et hiérarchie lumineuse encore floues, avec des tracés très fragmentés. |
 | CSE-LUMINA-P01 | 5/10 | Colonne bleue nette mais trop filiforme et isolée; le halo bruité, le socle minimal et l’absence d’interfaces empêchent de lire un convertisseur complet. |
 
-Le rendu PC-06 reste en cours; son contrôle visuel complétera la revue des 15 références.
+Les 15 références séparées sont désormais examinées; aucune n’atteint 9/10. Les capsules PHOTON-CAP sont toutes à 8/10 et nécessitent surtout l’intégration des interfaces de service et du HUD.
 
 ## Contrôle dimensionnel du lot principal
 
@@ -101,4 +102,7 @@ Les autres 26 assets sont dans la tolérance d’enveloppe de 0,5 mm. Les géom�
 
 ## Seconde séquence R2
 
-La vague A de la nouvelle séquence vient d’être lancée pour les 30 assets de l’Atlas. Elle ajoute une identité de famille et des repères de service; AET-CONV-001 reçoit une lecture conceptuelle explicite de l’entrée électrique et de la sortie lumineuse. La vague B reprendra ensuite les 15 références séparées, après fermeture du balayage R1 (PC-06 reste en attente). Les quatre écarts dimensionnels ci-dessus restent des sujets de conception. Les fichiers générés par R2 resteront non acceptés tant que leurs vues n’auront pas été inspectées.
+La vague A de la nouvelle séquence vient d’être lancée pour les 30 assets de l’Atlas. Elle ajoute une identité de famille et des repères de service; AET-CONV-001 reçoit une lecture conceptuelle explicite de l’entrée électrique et de la sortie lumineuse. La vague B peut maintenant reprendre les 15 références séparées à partir des faiblesses observées sur leurs rendus. Les quatre écarts dimensionnels ci-dessus restent des sujets de conception. Les fichiers générés par R2 resteront non acceptés tant que leurs vues n’auront pas été inspectées.
+
+
+Résultat de la vague R1 : 15/15 sources séparées examinées, 0/15 au seuil 9/10. PC-06 (R8 prototype) compte 587 996 triangles et 100/100 contrôles géométriques internes; ces contrôles ne valident ni la fonction, ni l’assemblage, ni les performances. Le job rotor initial a échoué à cause du débruiteur absent du runner, mais le rendu dédié R8E a réussi.
