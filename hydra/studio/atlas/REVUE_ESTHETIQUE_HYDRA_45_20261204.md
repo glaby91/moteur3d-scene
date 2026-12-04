@@ -8,8 +8,8 @@
 
 - Lot principal : **30/30** scènes R5–R7 générées, artefacts Blender et trois vues déposés, tous les jobs GitHub Actions réussis.
 - Revue visuelle du lot principal : terminée sur les rendus générés. Les notes ci-dessous sont une appréciation visuelle de campagne, pas une acceptation.
-- Balayage complémentaire : 6 références générées par cinq jobs réussis; le rotor R8E a réussi sur une relance dédiée après neutralisation du débruiteur OpenImageDenoise absent du runner.
-- Il reste **8/15** références complémentaires à rendre et examiner : PC-01 à PC-06 et les deux sources LUMINA.
+- Balayage complémentaire : 9/15 références disposent désormais d’un rendu examiné; cinq jobs de source ont réussi, dont un couvrant deux instruments, et le rotor R8E a réussi sur une relance dédiée après neutralisation du débruiteur OpenImageDenoise absent du runner.
+- Il reste **6/15** références complémentaires à rendre et examiner : PC-01, PC-04, PC-05, PC-06 et les deux sources LUMINA.
 - Seuil visuel cible du catalogue : 9/10. À ce stade, **0/30** asset principal atteint ce seuil. Aucune pièce n’est approuvée pour assemblage.
 
 ### Exécutions GitHub Actions
@@ -69,8 +69,10 @@ Ces rendus utilisent les générateurs ou sources déjà suivis dans le dépôt.
 | CTL-BUTTON-001 | 8/10 | Arrêt d’urgence immédiatement reconnaissable, avec socle, ressort, collerette et fixations. |
 | CTL-GAUGE-001 | 7/10 | Afficheur et corps lisibles, informations graphiques soignées ; l’écran paraît trop petit et flottant. |
 | MEC-ROTOR-001 | 8/10 | Silhouette annulaire forte, alternance inox/bronze et témoins cyan propres ; concept encore sans intégration complète. |
+| PC-02 | 8/10 | Capsule R8 très travaillée, cage vitrée et HUD lisible; beaux accents cuivrés, mais les interfaces de refroidissement/commande restent absentes et le vitrage garde un léger bruit. |
+| PC-03 | 8/10 | Variante ambre cohérente avec PC-02, HUD et cage optique lisibles; quelques scintillements/bruits dans le vitrage et connecteurs de service manquants. |
 
-Les 8 références restantes seront ajoutées ici dès la fin des rendus PC et LUMINA.
+Les 6 références restantes (PC-01, PC-04, PC-05, PC-06 et les deux sources LUMINA) seront ajoutées ici dès la fin des rendus.
 
 ## Contrôle dimensionnel du lot principal
 

@@ -5,53 +5,164 @@
   "existing": [
     {
       "id": "CLG-001",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "v4 rendu depuis la source suivie; 405 616 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
+      "latestGeneration": {
+        "revision": "v4",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-pipe-kit-1",
+        "artifactId": 15883961273,
+        "geometryTriangles": 405616,
+        "checks": "1000 distinct mating samples (gasket face only)",
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "v4",
+        "score10": 6,
+        "decision": "REWORK_REQUIRED",
+        "note": "Connecteur de tuyauterie propre avec bague de bride ; les détails de fixation et la lecture du rôle restent sommaires.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      }
     },
     {
       "id": "PIPE-ELBOW-001",
       "status": "REVIEWED_REWORK_REQUIRED",
-      "details": "R7 generated from tracked Blender source; 101,888 evaluated triangles and saved-file recount passed; artifact contains four views. Not assembly-approved.",
+      "details": "R7 rendu depuis la source suivie; 101 888 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
       "visualReview": {
         "date": "2026-12-04",
         "reviewedRevision": "R7",
-        "score10": 7,
+        "score10": 8,
         "decision": "REWORK_REQUIRED",
-        "note": "Smooth, continuous and well-framed bend; end fittings are under-detailed and detail view is tightly cropped.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Coude à rayon continu et surfaces propres ; les terminaisons et le cadrage de détail restent à enrichir.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "latestGeneration": {
+        "revision": "R7",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-workshop-networks-1",
+        "artifactId": 15884566707,
+        "geometryTriangles": 101888,
+        "acceptedForAssembly": false
       }
     },
     {
       "id": "ARC-COLUMN-001",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R10 rendu depuis la source suivie; 746 556 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
+      "latestGeneration": {
+        "revision": "R10",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-workshop-architecture-1",
+        "artifactId": 15883841296,
+        "geometryTriangles": 746556,
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R10",
+        "score10": 8,
+        "decision": "REWORK_REQUIRED",
+        "note": "Base, fût cannelé et chapiteau bien hiérarchisés ; ornementation un peu chargée pour une pièce technique.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      }
     },
     {
       "id": "FUR-BENCH-001",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R9 rendu depuis la source suivie; 91 880 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
+      "latestGeneration": {
+        "revision": "R9",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-workshop-furniture-1",
+        "artifactId": 15883561815,
+        "geometryTriangles": 91880,
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R9",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Silhouette fluide mais trop peu détaillée ; appuis et intégration au mobilier HYDRA manquent.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      }
     },
     {
       "id": "CTL-BUTTON-001",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R8 rendu depuis la source suivie; 175 272 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
+      "latestGeneration": {
+        "revision": "R8",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-workshop-instruments-1",
+        "artifactId": 15884487016,
+        "geometryTriangles": 175272,
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R8",
+        "score10": 8,
+        "decision": "REWORK_REQUIRED",
+        "note": "Arrêt d’urgence immédiatement reconnaissable, avec socle, ressort, collerette et fixations.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      }
     },
     {
       "id": "CTL-GAUGE-001",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R8 rendu depuis la source suivie; 178 152 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
+      "latestGeneration": {
+        "revision": "R8",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-workshop-instruments-1",
+        "artifactId": 15884487016,
+        "geometryTriangles": 178152,
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R8",
+        "score10": 7,
+        "decision": "REWORK_REQUIRED",
+        "note": "Afficheur et corps lisibles, informations graphiques soignées ; l’écran paraît trop petit et flottant.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      }
     },
     {
       "id": "MEC-ROTOR-001",
       "status": "REVIEWED_REWORK_REQUIRED",
-      "details": "R8E source, audits and 32,786-operation verification log are in the repository; Blender package artifact is available. Not assembly-approved.",
+      "details": "R8E rendu depuis la source suivie; 138 120 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
       "visualReview": {
         "date": "2026-12-04",
         "reviewedRevision": "R8E",
-        "score10": 8,
+        "score10": 7,
         "decision": "REWORK_REQUIRED",
-        "note": "Best visual polish in this group: strong ring silhouette, cyan indicators and bronze accents; still a concept rather than a complete installation.",
-        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+        "note": "Rendu visuel examiné; amélioration complémentaire requise.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "latestGeneration": {
+        "revision": "R8E",
+        "sourceCommit": "3cbf4cf68bae484f6f1f215598c573427fc3d391",
+        "status": "success",
+        "workflowRunId": 47414421621,
+        "artifactName": "hydra-aesthetic-existing-rotor-r8e-1",
+        "artifactId": 15885092148,
+        "geometryTriangles": 138120,
+        "acceptedForAssembly": false
       }
     },
     {
@@ -61,13 +172,51 @@
     },
     {
       "id": "PC-02",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R8 prototype rendu depuis la source suivie; 587 962 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
+      "latestGeneration": {
+        "revision": "R8 prototype",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-PC-02-1",
+        "artifactId": 15884609403,
+        "geometryTriangles": 587962,
+        "passedChecks": 100,
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R8 prototype",
+        "score10": 8,
+        "decision": "REWORK_REQUIRED",
+        "note": "Capsule photonique très travaillée, avec cage vitrée, chemins optiques et HUD lisible; beaux accents cuivrés, mais les connecteurs de refroidissement/commande restent absents.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      }
     },
     {
       "id": "PC-03",
-      "status": "EXISTING_SEPARATE_RECORD",
-      "details": "Refer to existing workshop reports; not automatically approved"
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R8 prototype rendu depuis la source suivie; 588 020 triangles relevés dans le rapport. Pas d'acceptation d'assemblage.",
+      "latestGeneration": {
+        "revision": "R8 prototype",
+        "sourceCommit": "526f3036bd501c54d826ef2da177ab044d6e7a8f",
+        "status": "success",
+        "workflowRunId": 47413984103,
+        "artifactName": "hydra-aesthetic-existing-PC-03-1",
+        "artifactId": 15888510279,
+        "geometryTriangles": 588020,
+        "passedChecks": 100,
+        "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R8 prototype",
+        "score10": 8,
+        "decision": "REWORK_REQUIRED",
+        "note": "Capsule ambre R8 cohérente avec PC-02, HUD et cage optique lisibles; quelques scintillements/bruits dans le vitrage et connecteurs de service manquants.",
+        "scope": "Examen du rendu fourni; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      }
     },
     {
       "id": "PC-04",
@@ -2496,14 +2645,15 @@
     "scope": "15 separate records in catalog.json::existing, generated from their latest tracked sources and reviewed as render output becomes available.",
     "workflowRunId": 47413984103,
     "workflowUrl": "https://github.com/glaby91/moteur3d-scene/actions/runs/47413984103",
-    "successfulSourceJobs": 5,
-    "completedRecords": 6,
-    "remainingRecords": 8,
+    "successfulSourceJobs": 6,
+    "completedRecords": 9,
+    "remainingRecords": 6,
     "rotorRetry": {
       "workflowRunId": 47414421621,
       "status": "success",
       "artifactId": 15885092148,
-      "artifactName": "hydra-aesthetic-existing-rotor-r8e-1"
+      "artifactName": "hydra-aesthetic-existing-rotor-r8e-1",
+      "reason": "The original render expected OpenImageDenoiser; retry succeeds with denoising disabled."
     },
     "completedRecordsReviewed": [
       "CLG-001",
@@ -2512,13 +2662,23 @@
       "FUR-BENCH-001",
       "CTL-BUTTON-001",
       "CTL-GAUGE-001",
-      "MEC-ROTOR-001"
+      "MEC-ROTOR-001",
+      "PC-02",
+      "PC-03"
     ],
-    "acceptedForAssembly": false
+    "acceptedForAssembly": false,
+    "remainingAssetIds": [
+      "PC-01",
+      "PC-04",
+      "PC-05",
+      "PC-06",
+      "CSE-LUMINA-C01",
+      "CSE-LUMINA-P01"
+    ]
   },
   "latestAestheticReview": {
     "date": "2026-12-04",
-    "scope": "30/30 Atlas records visually reviewed; 7/15 separate existing records rendered/reviewed so far.",
+    "scope": "30/30 Atlas records plus 9/15 separate existing records visually reviewed; 6 existing outputs remain.",
     "decision": "REVIEW_IN_PROGRESS",
     "visualAcceptanceThreshold10": 9,
     "atlasAssetsMeetingThreshold": 0,
@@ -2529,6 +2689,7 @@
       "PWR-ISO-001"
     ],
     "acceptedForAssembly": false,
-    "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md"
+    "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md",
+    "completedSupplementaryAssetsMeetingThreshold": 0
   }
 }
