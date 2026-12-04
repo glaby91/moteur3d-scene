@@ -33,60 +33,64 @@ def prepare(work, source_commit, engine_commit):
     scene=stage/"benchmark-civic/scene.json"
     doc=load(scene)
     require(doc["revision"]==cfg["baseRevision"], "Wrong scene revision")
-    if cfg["revision"] in ("V17.632","V17.633","V17.634","V17.637","V17.638","V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.632","V17.633","V17.634","V17.637","V17.638","V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_632 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.633","V17.634","V17.637","V17.638","V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.633","V17.634","V17.637","V17.638","V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_633 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.634","V17.637","V17.638","V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.634","V17.637","V17.638","V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_634 import apply_patch
         apply_patch(scene)
-    if cfg["revision"] in ("V17.637","V17.638","V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.637","V17.638","V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_637 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.638","V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.638","V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_638 import apply_patch
         apply_patch(scene)
         doc=load(scene)
     policy=load(ROOT/cfg["policy"])
-    if cfg["revision"] in ("V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.639","V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_639 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.640","V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_640 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.641","V17.642","V17.643","V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_641 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.642","V17.643","V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.642","V17.643","V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_642 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.643","V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.643","V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_643 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.644","V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.644","V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_644 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.645","V17.646","V17.647"):
+    if cfg["revision"] in ("V17.645","V17.646","V17.647","V17.648"):
         from apply_scene_v17_645 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"] in ("V17.646","V17.647"):
+    if cfg["revision"] in ("V17.646","V17.647","V17.648"):
         from apply_scene_v17_646 import apply_patch
         apply_patch(scene)
         doc=load(scene)
-    if cfg["revision"]=="V17.647":
+    if cfg["revision"] in ("V17.647","V17.648"):
         from apply_scene_v17_647 import apply_patch
+        apply_patch(scene)
+        doc=load(scene)
+    if cfg["revision"]=="V17.648":
+        from apply_scene_v17_648 import apply_patch
         apply_patch(scene)
         doc=load(scene)
     require(policy["sceneRevision"]==cfg["revision"] and policy["sceneTag"]==cfg["tag"], "Policy release mismatch")
@@ -118,7 +122,7 @@ def package(work, output):
     catalogue=load(pre/"zreflect-candidates.json")
     require(catalogue["revision"]==cfg["revision"] and catalogue["catalogRevision"]==4, "Bad catalogue revision")
     require(121 <= catalogue["counts"]["eligibleObjects"] <= 150 and catalogue["counts"]["planes"]==5,
-            "Unexpected scene optical counts after V17.647 facade glazing")
+            "Unexpected scene optical counts after V17.648 facade glazing and sparkle lights")
     require(all(o["authorized"] and o["material"]!="v614_lift_blue_glass" for o in catalogue["objects"]), "Wrong author selection")
     require(len(catalogue["cameraSimulation"])==29 and all(v["indexParity"] and v["selectedUncapped"]<=2 for v in catalogue["cameraSimulation"]), "Camera regression")
     runtime=load(pre/"zreflect-index.json")["payload"]

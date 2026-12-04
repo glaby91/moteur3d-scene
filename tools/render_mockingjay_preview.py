@@ -1,4 +1,4 @@
-"""Render a Blender maquette from the V17.647 authored scene geometry.
+"""Render a Blender maquette from the authored mockingjay scene geometry.
 
 This is a design preview, not a WARP-engine capture. It renders the exact
 master-derived relief, scene placements, curtain-wall grid, inlays and cables.
@@ -108,8 +108,8 @@ def add_room_backdrop():
 
 
 def setup_camera(scene):
-    data = bpy.data.cameras.new("V17.647 design preview camera")
-    camera = bpy.data.objects.new("V17.647 design preview camera", data)
+    data = bpy.data.cameras.new("Mockingjay design preview camera")
+    camera = bpy.data.objects.new("Mockingjay design preview camera", data)
     bpy.context.collection.objects.link(camera)
     camera.location = (4.5, 11.8, 24.5)
     target = Vector((0, 11.8, -3.85))
@@ -186,6 +186,7 @@ def main():
     args = parse_args()
     scene_path = args.scene.resolve()
     root = scene_path.parent
+    scene_revision = load(scene_path).get("revision", "V17")
     args.out_dir.mkdir(parents=True, exist_ok=True)
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
@@ -202,14 +203,24 @@ def main():
         bronze.node_tree.links.new(texture.outputs["Color"], bronze.node_tree.nodes.get("Principled BSDF").inputs["Base Color"])
     steel = principled("Dark architectural steel", (0.07, 0.095, 0.115), 0.84, 0.29)
     glass = principled("Clear blue-grey facade glass", (0.32, 0.55, 0.70), 0.18, 0.12, 0.58)
-    bronze_lens = emissive("Warm white inlaid feather LEDs", (1.0, 0.80, 0.58), 5.0)
     concrete = principled("Existing facade concrete edges", (0.20, 0.22, 0.23), 0.16, 0.48)
     material_map = {"prp_window_glass": glass, "v8_mullion_dark_steel": steel}
 
     geometry = load(root / "geometry/v17_645-mockingjay.json")["meshes"]
     objects_by_id = {m["id"]: m for m in geometry}
-    bird = mesh_object("Geai moqueur maître — 65 870 triangles", objects_by_id["v645_mockingjay_relief"], bronze, smooth=True)
-    mesh_object("53 lentilles incrustées", objects_by_id["v647_mockingjay_led_inlays"], bronze_lens, smooth=True)
+    bird = mesh_object(f"Geai moqueur maître — {scene_revision}", objects_by_id["v645_mockingjay_relief"], bronze, smooth=True)
+    materials = load(root / "materials/v17_645-mockingjay.json").get("materials", [])
+    material_by_id = {m["id"]: m for m in materials}
+    led_meshes = [m for m in geometry if m["id"].startswith(("v647_mockingjay_led", "v648_mockingjay_led"))]
+    for led in led_meshes:
+        instance_material = next((i["material"] for i in load(root / "instances/v17_645-mockingjay.json")["instances"]
+                                  if i.get("geometry") == led["id"]), None)
+        record = material_by_id.get(instance_material, {})
+        emission = record.get("emission", {})
+        led_color = tuple(emission.get("color", [1.0, 0.88, 0.67]))
+        led_strength = float(emission.get("intensity", 5.0))
+        led_material = emissive(f"LED {led['id']}", led_color, led_strength)
+        mesh_object(f"Inlays from master-relief paths — {led['id']}", led, led_material, smooth=True)
     mesh_object("Suspente acier gauche", objects_by_id["v647_mockingjay_suspension_left"], steel)
     mesh_object("Suspente acier droite", objects_by_id["v647_mockingjay_suspension_right"], steel)
     add_box_instances(root, material_map)
@@ -236,15 +247,16 @@ def main():
               target=(0, 12, -4.0))
     setup_camera(scene)
     scene.render.image_settings.color_mode = "RGBA"
-    render_one(scene, args.out_dir / "V17.647-maquette-jour.png", night=False)
+    render_one(scene, args.out_dir / f"{scene_revision}-maquette-jour.png", night=False)
     # Drop daytime lights before adding the night lighting to keep the two
     # images independent and the night contrast controlled.
     for obj in list(bpy.data.objects):
         if obj.type == "LIGHT":
             bpy.data.objects.remove(obj, do_unlink=True)
-    render_one(scene, args.out_dir / "V17.647-simulation-nuit.png", night=True)
+    render_one(scene, args.out_dir / f"{scene_revision}-simulation-nuit.png", night=True)
     print("Rendered maquette from", scene_path)
-    print("Bird triangles:", len(bird.data.polygons), "LED lens mesh:", len(objects_by_id["v647_mockingjay_led_inlays"]["faces"]))
+    print("Bird triangles:", len(bird.data.polygons), "LED lens meshes:",
+          [(m["id"], len(m["faces"])) for m in led_meshes])
 
 
 if __name__ == "__main__":
