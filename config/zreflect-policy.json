@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sceneRevision": "V17.646",
-  "sceneTag": "scene-reflect-V17.646",
+  "sceneRevision": "V17.647",
+  "sceneTag": "scene-reflect-V17.647",
   "sceneSourceCommit": "f8219501c5513b875591cfe3b916e698783bb4be",
   "materialRules": {
     "v614_lift_blue_glass": {
@@ -40,6 +40,12 @@
     },
     "v645_mockingjay_bronze": {
       "planarReflection": "disabled"
+    },
+    "v647_mockingjay_suspension_steel": {
+      "planarReflection": "disabled"
+    },
+    "v647_mockingjay_led": {
+      "planarReflection": "disabled"
     }
   },
   "sharedProbes": [
@@ -73,5 +79,6 @@
     "globalCatalogueLimit": null,
     "runtimeIndexRequired": true
   },
-  "baseSceneTag": "scene-reflect-V17.644"
+  "baseSceneTag": "scene-reflect-V17.646"
 }
+

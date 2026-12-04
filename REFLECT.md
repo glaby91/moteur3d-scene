@@ -9,3 +9,8 @@ V17.632 : nettoyage géométrique ciblé, politique optique inchangée hors num�
 V17.633 : vitraux décoratifs transmissifs, exclus des caméras de réflexion planaires. Caches régénérés.
 
 V17.634 : ajustement des lumières seulement ; politique optique inchangée hors révision.
+
+## Candidat V17.647 — Geai moqueur maître UHD
+
+La scène V17.647 repart de l’emblème maître bronze satiné. La plaque est retirée, le relief détaillé est suspendu à la façade métallique et cinquante-trois lentilles lumineuses suivent les sillons des ailes et de la queue. La travée centrale reçoit neuf vitrages clairs dans la trame acier conservée. Le workflow publie cette révision uniquement après compilation native, régénération BVH/Z Reflect, vérification des 29 vues et validation de l’archive.
+
