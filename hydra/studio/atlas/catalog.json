@@ -1,6 +1,6 @@
 {
   "project": "CSE HYDRA-00-ALPHA",
-  "revision": "R3",
+  "revision": "R4",
   "scope": "Initial expandable inventory, not exhaustive scene bill of materials",
   "existing": [
     {
@@ -85,7 +85,7 @@
       "systemId": "ARC",
       "name": "Panneau mural modulaire",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Habillage monumental démontable",
       "dimensionsMm": {
         "x": 1200,
@@ -124,14 +124,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Ceramic pilasters, reduced bronze"
+      "latestChange": "Ceramic pilasters, reduced bronze",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "ARC-FLOOR-001",
       "systemId": "ARC",
       "name": "Dalle de sol",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Continuité du dallage",
       "dimensionsMm": {
         "x": 1200,
@@ -168,14 +174,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "ARC-DOOR-001",
       "systemId": "ARC",
       "name": "Porte de galerie",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Accès piéton",
       "dimensionsMm": {
         "x": 1600,
@@ -215,14 +227,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "ARC-STAIR-001",
       "systemId": "ARC",
       "name": "Volée escalier",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Circulation verticale",
       "dimensionsMm": {
         "x": 1500,
@@ -250,14 +268,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "ARC-ARCH-001",
       "systemId": "ARC",
       "name": "Arc monumental",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Encadrement architectural",
       "dimensionsMm": {
         "x": 3600,
@@ -285,14 +309,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "CLG-PUMP-001",
       "systemId": "CLG",
       "name": "Pompe centrifuge",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Circulation du refroidissement",
       "dimensionsMm": {
         "x": 1800,
@@ -334,14 +364,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "CLG-VALVE-001",
       "systemId": "CLG",
       "name": "Vanne d’isolement",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Isolement visuel du réseau",
       "dimensionsMm": {
         "x": 650,
@@ -381,14 +417,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "CLG-TANK-001",
       "systemId": "CLG",
       "name": "Réservoir tampon",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Réserve du circuit auxiliaire",
       "dimensionsMm": {
         "x": 1800,
@@ -428,14 +470,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "CLG-HX-001",
       "systemId": "CLG",
       "name": "Échangeur à plaques",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Échange thermique auxiliaire",
       "dimensionsMm": {
         "x": 1200,
@@ -474,14 +522,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "CLG-TEE-001",
       "systemId": "CLG",
       "name": "Té de raccordement",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Division du réseau",
       "dimensionsMm": {
         "x": 900,
@@ -506,14 +560,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "CLG-RED-001",
       "systemId": "CLG",
       "name": "Réducteur concentrique",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Transition de diamètre",
       "dimensionsMm": {
         "x": 500,
@@ -538,14 +598,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "CLG-SUPPORT-001",
       "systemId": "CLG",
       "name": "Support de tuyauterie",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Support démontable",
       "dimensionsMm": {
         "x": 600,
@@ -573,14 +639,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "PWR-CAB-001",
       "systemId": "PWR",
       "name": "Armoire électrique",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Distribution auxiliaire",
       "dimensionsMm": {
         "x": 1000,
@@ -620,14 +692,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "PWR-TRAY-001",
       "systemId": "PWR",
       "name": "Chemin de câbles",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Acheminement des câbles",
       "dimensionsMm": {
         "x": 2000,
@@ -654,14 +732,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "PWR-ISO-001",
       "systemId": "PWR",
       "name": "Sectionneur local",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Isolation électrique visuelle",
       "dimensionsMm": {
         "x": 300,
@@ -689,14 +773,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "CTL-CONSOLE-001",
       "systemId": "CTL",
       "name": "Console de supervision",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Supervision holographique",
       "dimensionsMm": {
         "x": 1800,
@@ -736,14 +826,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Deck adjustment and floating chart"
+      "latestChange": "Deck adjustment and floating chart",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "CTL-JBOX-001",
       "systemId": "CTL",
       "name": "Boîte de jonction",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Jonction de données",
       "dimensionsMm": {
         "x": 300,
@@ -770,14 +866,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "BIO-PLANTER-001",
       "systemId": "BIO",
       "name": "Jardinière monumentale",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Support végétal",
       "dimensionsMm": {
         "x": 1400,
@@ -815,14 +917,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "BIO-FILTER-001",
       "systemId": "BIO",
       "name": "Filtre irrigation",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Filtration décorative indépendante",
       "dimensionsMm": {
         "x": 500,
@@ -850,14 +958,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "FUR-TABLE-001",
       "systemId": "FUR",
       "name": "Table de contrôle",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Poste de travail",
       "dimensionsMm": {
         "x": 1600,
@@ -895,14 +1009,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Sculpted oval worktop and twin curved pedestals"
+      "latestChange": "Sculpted oval worktop and twin curved pedestals",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "FUR-CHAIR-001",
       "systemId": "FUR",
       "name": "Siège opérateur",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Assise ergonomique",
       "dimensionsMm": {
         "x": 650,
@@ -931,14 +1051,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Profiled seat and back, new pedestal and armrests"
+      "latestChange": "Profiled seat and back, new pedestal and armrests",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "VENT-GRILLE-001",
       "systemId": "VENT",
       "name": "Grille de ventilation",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Diffusion d’air",
       "dimensionsMm": {
         "x": 800,
@@ -975,14 +1101,20 @@
         "run": 47217659719
       },
       "requestedRevision": "R4",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "VENT-DUCT-001",
       "systemId": "VENT",
       "name": "Gaine rectangulaire",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Distribution d’air",
       "dimensionsMm": {
         "x": 1600,
@@ -1008,14 +1140,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "SEC-SAS-001",
       "systemId": "SEC",
       "name": "Module de sas",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Séparation des zones",
       "dimensionsMm": {
         "x": 2400,
@@ -1044,14 +1182,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "DEC-MOSAIC-001",
       "systemId": "DEC",
       "name": "Panneau mosaïque",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Décoration monumentale",
       "dimensionsMm": {
         "x": 2400,
@@ -1079,14 +1223,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "AET-CORE-001",
       "systemId": "AET",
       "name": "Cœur Aeternium fictif",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Représentation fictive abstraite",
       "dimensionsMm": {
         "x": 3200,
@@ -1114,14 +1264,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Abstract decorative ceramic casing"
+      "latestChange": "Abstract decorative ceramic casing",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "AET-CONV-001",
       "systemId": "AET",
       "name": "Convertisseur fictif",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Conversion énergétique fictive",
       "dimensionsMm": {
         "x": 2200,
@@ -1151,14 +1307,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "BIO-PLANT-001",
       "systemId": "BIO",
       "name": "Ficus architectural",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Végétation décorative",
       "dimensionsMm": {
         "x": 1600,
@@ -1184,14 +1346,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Irregular trunk, tapered branches, 1680 curved leaves"
+      "latestChange": "Irregular trunk, tapered branches, 1680 curved leaves",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "ARC-LIFT-001",
       "systemId": "ARC",
       "name": "Ascenseur panoramique",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Circulation verticale",
       "dimensionsMm": {
         "x": 2400,
@@ -1220,14 +1388,20 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     },
     {
       "id": "ARC-RAIL-001",
       "systemId": "ARC",
       "name": "Garde-corps",
       "revision": "R1",
-      "status": "FABRICATION_REQUESTED_NOT_REVIEWED",
+      "status": "REVIEWED",
       "function": "Protection visuelle des circulations",
       "dimensionsMm": {
         "x": 2000,
@@ -1255,7 +1429,13 @@
       "validationEvidence": [],
       "limits": "Provisional visual concept; not manufacturing certification; no final placement",
       "requestedRevision": "R3",
-      "latestChange": "Regression render; no new geometry correction in this campaign"
+      "latestChange": "Regression render; no new geometry correction in this campaign",
+      "artisticReview": {
+        "date": "2026-12-04",
+        "decision": "REWORK_REQUIRED",
+        "acceptedForAssembly": false,
+        "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md"
+      }
     }
   ],
   "batch01": [
@@ -1309,5 +1489,15 @@
     "pc01": "45af797b9e212139736a975eca52a97719c9699e",
     "luminaP01": "4fed2fbf6863844f2558515888db4cc230e28e32",
     "scope": "Six atlas assets modified; two independent optical references modified; remaining assets rerendered for regression; no artistic acceptance."
+  },
+  "latestReview": {
+    "date": "2026-12-04",
+    "scope": "30 R1 atlas prototypes",
+    "decision": "REVIEWED_REWORK_REQUIRED",
+    "acceptedForAssembly": false,
+    "report": "hydra/studio/validation_artistique_assets_en_attente_20261204.md",
+    "blenderVersion": "4.3.2",
+    "dimensionMismatches": 9,
+    "triangleCountDiscrepancies": 2
   }
 }
