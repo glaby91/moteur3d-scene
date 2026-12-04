@@ -10,6 +10,8 @@ Référentiel évolutif des assets indépendants UHD. Le catalogue initial conti
 ## Campagne de reprise HYDRA (4 décembre 2026)
 Le lot 01 contient douze prototypes R5 et le lot 02 dix-huit prototypes R4. Chaque tâche produit trois rendus Blender 1920×1080, un fichier `.blend`, une enveloppe mesurée et une nomenclature évaluée. Le contrôle final rouvre chaque fichier `.blend` et recompte sa géométrie; un écart de comptage arrête la tâche. Les corrections dimensionnelles automatiques restent limitées à 1 % par axe. Au-delà, le modèle conserve sa géométrie et le rapport marque l'enveloppe comme nécessitant une revue de conception. Cette campagne ne constitue pas une acceptation artistique.
 
+La revue des rendus de ces 30 assets et des deux assets autonomes est consignée dans [REVUE_VISUELLE_R4_R5_20261204.md](REVUE_VISUELLE_R4_R5_20261204.md).
+
 Les dessins SVG restent des rectangles d'enveloppe, pas des plans industriels. Les raccords illustratifs ne garantissent pas la continuité d'un réseau. Le réservoir, la pompe, la vanne et l'échangeur ne disposent pas de validation hydraulique; les armoires ne disposent pas de schémas électriques validés. Les textures sont procédurales et partagent la bibliothèque CSE R6. Les matériaux fictifs restent fictifs.
 ## Validation
 Statuts distincts: PLANNED, CODED, RENDERED_UNREVIEWED, REVIEWED, USER_ACCEPTED. Un succès GitHub ne signifie pas une acceptation. Objectif dimensionnel 0,5 mm pour interfaces nominales définies; toute différence est à signaler. Aucun assemblage général ou décimation avant validation. Aucun changement de WARP. STEP uniquement à partir de véritables solides CAO.

@@ -10,8 +10,16 @@
     },
     {
       "id": "PIPE-ELBOW-001",
-      "status": "RENDERED_UNREVIEWED",
-      "details": "R7 generated from tracked Blender source; 101,888 evaluated triangles and saved-file recount passed; artifact contains four views. Not assembly-approved."
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R7 generated from tracked Blender source; 101,888 evaluated triangles and saved-file recount passed; artifact contains four views. Not assembly-approved.",
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R7",
+        "score10": 7,
+        "decision": "REWORK_REQUIRED",
+        "note": "Smooth, continuous and well-framed bend; end fittings are under-detailed and detail view is tightly cropped.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+      }
     },
     {
       "id": "ARC-COLUMN-001",
@@ -35,8 +43,16 @@
     },
     {
       "id": "MEC-ROTOR-001",
-      "status": "RENDERED_UNREVIEWED",
-      "details": "R8E source, audits and 32,786-operation verification log are in the repository; Blender package artifact is available. Not assembly-approved."
+      "status": "REVIEWED_REWORK_REQUIRED",
+      "details": "R8E source, audits and 32,786-operation verification log are in the repository; Blender package artifact is available. Not assembly-approved.",
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R8E",
+        "score10": 8,
+        "decision": "REWORK_REQUIRED",
+        "note": "Best visual polish in this group: strong ring silhouette, cyan indicators and bronze accents; still a concept rather than a complete installation.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
+      }
     },
     {
       "id": "PC-01",
@@ -85,7 +101,7 @@
       "systemId": "ARC",
       "name": "Panneau mural modulaire",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Habillage monumental démontable",
       "dimensionsMm": {
         "x": 1200,
@@ -138,6 +154,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-ARC-WALL-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Habillage vertical répétitif et plat; panneaux, joints et attaches ne structurent pas la façade.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -145,7 +169,7 @@
       "systemId": "ARC",
       "name": "Dalle de sol",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Continuité du dallage",
       "dimensionsMm": {
         "x": 1200,
@@ -196,6 +220,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-ARC-FLOOR-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 4,
+        "decision": "REWORK_REQUIRED",
+        "note": "Échantillon de dalle net mais presque sans information visuelle; joints et raccords manquent.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -203,7 +235,7 @@
       "systemId": "ARC",
       "name": "Porte de galerie",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Accès piéton",
       "dimensionsMm": {
         "x": 1600,
@@ -257,6 +289,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-ARC-DOOR-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 6,
+        "decision": "REWORK_REQUIRED",
+        "note": "Porte double lisible; cadres, poignées et seuil sont trop discrets.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -264,7 +304,7 @@
       "systemId": "ARC",
       "name": "Volée escalier",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Circulation verticale",
       "dimensionsMm": {
         "x": 1500,
@@ -306,6 +346,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-ARC-STAIR-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 7,
+        "decision": "REWORK_REQUIRED",
+        "note": "Bonne silhouette; garde-corps dominant et palier absent des vues.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -313,7 +361,7 @@
       "systemId": "ARC",
       "name": "Arc monumental",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Encadrement architectural",
       "dimensionsMm": {
         "x": 3600,
@@ -355,6 +403,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-ARC-ARCH-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 6,
+        "decision": "REWORK_REQUIRED",
+        "note": "Arche propre mais générique; les voussoirs répétés ne donnent pas de signature CSE.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -362,7 +418,7 @@
       "systemId": "CLG",
       "name": "Pompe centrifuge",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Circulation du refroidissement",
       "dimensionsMm": {
         "x": 1800,
@@ -418,6 +474,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-CLG-PUMP-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 7,
+        "decision": "REWORK_REQUIRED",
+        "note": "Motopompe immédiatement reconnaissable; le moteur, la volute et le socle composent bien.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -425,7 +489,7 @@
       "systemId": "CLG",
       "name": "Vanne d’isolement",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Isolement visuel du réseau",
       "dimensionsMm": {
         "x": 650,
@@ -479,6 +543,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-CLG-VALVE-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 7,
+        "decision": "REWORK_REQUIRED",
+        "note": "Vanne et volant bien lisibles; corps et tige restent sommaires.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -486,7 +558,7 @@
       "systemId": "CLG",
       "name": "Réservoir tampon",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Réserve du circuit auxiliaire",
       "dimensionsMm": {
         "x": 1800,
@@ -540,6 +612,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-CLG-TANK-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 6,
+        "decision": "REWORK_REQUIRED",
+        "note": "Bonne silhouette cylindrique; corps trop vide sans niveau, évent ni détail de vidange.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -547,7 +627,7 @@
       "systemId": "CLG",
       "name": "Échangeur à plaques",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Échange thermique auxiliaire",
       "dimensionsMm": {
         "x": 1200,
@@ -600,6 +680,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-CLG-HX-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 3,
+        "decision": "REWORK_REQUIRED",
+        "note": "Boîtier à bossages, pas un échangeur visuellement identifiable; plaques et raccords manquent.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -607,7 +695,7 @@
       "systemId": "CLG",
       "name": "Té de raccordement",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Division du réseau",
       "dimensionsMm": {
         "x": 900,
@@ -646,6 +734,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-CLG-TEE-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Té reconnaissable; extrémités nues et assemblage non suggéré.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -653,7 +749,7 @@
       "systemId": "CLG",
       "name": "Réducteur concentrique",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Transition de diamètre",
       "dimensionsMm": {
         "x": 500,
@@ -692,6 +788,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-CLG-RED-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Forme de réducteur lisible mais trop lisse; lèvres, épaisseurs et brides manquent.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -699,7 +803,7 @@
       "systemId": "CLG",
       "name": "Support de tuyauterie",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Support démontable",
       "dimensionsMm": {
         "x": 600,
@@ -741,6 +845,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-CLG-SUPPORT-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Support circulaire reconnaissable; serrage et points de fixation restent ambigus.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -748,7 +860,7 @@
       "systemId": "PWR",
       "name": "Armoire électrique",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Distribution auxiliaire",
       "dimensionsMm": {
         "x": 1000,
@@ -802,6 +914,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-PWR-CAB-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 7,
+        "decision": "REWORK_REQUIRED",
+        "note": "Armoire propre avec poignées et grilles visibles; repères et détails de panneaux à enrichir.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -809,7 +929,7 @@
       "systemId": "PWR",
       "name": "Chemin de câbles",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Acheminement des câbles",
       "dimensionsMm": {
         "x": 2000,
@@ -850,6 +970,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-PWR-TRAY-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Échelle métallique identifiable; coudes, jonctions, couvercles et suspentes absents.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -857,7 +985,7 @@
       "systemId": "PWR",
       "name": "Sectionneur local",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Isolation électrique visuelle",
       "dimensionsMm": {
         "x": 300,
@@ -899,6 +1027,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-PWR-ISO-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Sélecteur lisible, boîtier blanc sans repérage de position ni détails de raccordement.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -906,7 +1042,7 @@
       "systemId": "CTL",
       "name": "Console de supervision",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Supervision holographique",
       "dimensionsMm": {
         "x": 1800,
@@ -960,6 +1096,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-CTL-CONSOLE-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 4,
+        "decision": "REWORK_REQUIRED",
+        "note": "Les libellés holographiques flottent au-dessus du pupitre au lieu d’être intégrés à un écran.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -967,7 +1111,7 @@
       "systemId": "CTL",
       "name": "Boîte de jonction",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Jonction de données",
       "dimensionsMm": {
         "x": 300,
@@ -1008,6 +1152,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-CTL-JBOX-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 2,
+        "decision": "REWORK_REQUIRED",
+        "note": "Cube blanc presque sans détail; presse-étoupes, vis et repérage manquent.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1015,7 +1167,7 @@
       "systemId": "BIO",
       "name": "Jardinière monumentale",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Support végétal",
       "dimensionsMm": {
         "x": 1400,
@@ -1067,6 +1219,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-BIO-PLANTER-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 2,
+        "decision": "REWORK_REQUIRED",
+        "note": "Bac vide; aucune plante, motte ni surface de substrat.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1074,7 +1234,7 @@
       "systemId": "BIO",
       "name": "Filtre irrigation",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Filtration décorative indépendante",
       "dimensionsMm": {
         "x": 500,
@@ -1116,6 +1276,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-BIO-FILTER-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Capsule brillante propre; média filtrant et chemin entrée-sortie ne sont pas lisibles.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1123,7 +1291,7 @@
       "systemId": "FUR",
       "name": "Table de contrôle",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Poste de travail",
       "dimensionsMm": {
         "x": 1600,
@@ -1175,6 +1343,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-FUR-TABLE-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 7,
+        "decision": "REWORK_REQUIRED",
+        "note": "Forme sculpturale réussie et belle lecture des piètements; assemblages à montrer.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1182,7 +1358,7 @@
       "systemId": "FUR",
       "name": "Siège opérateur",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Assise ergonomique",
       "dimensionsMm": {
         "x": 650,
@@ -1225,6 +1401,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-FUR-CHAIR-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 7,
+        "decision": "REWORK_REQUIRED",
+        "note": "Silhouette ergonomique claire et bonne séparation des matériaux; base visuelle solide mais générique.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1232,7 +1416,7 @@
       "systemId": "VENT",
       "name": "Grille de ventilation",
       "revision": "R5",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Diffusion d’air",
       "dimensionsMm": {
         "x": 800,
@@ -1283,6 +1467,14 @@
         "workflowRunId": 47346256211,
         "artifactName": "atlas-VENT-GRILLE-001-R5",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R5",
+        "score10": 7,
+        "decision": "REWORK_REQUIRED",
+        "note": "Lames régulières et cadre net; interface de montage à ajouter.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1290,7 +1482,7 @@
       "systemId": "VENT",
       "name": "Gaine rectangulaire",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Distribution d’air",
       "dimensionsMm": {
         "x": 1600,
@@ -1330,6 +1522,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-VENT-DUCT-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 4,
+        "decision": "REWORK_REQUIRED",
+        "note": "Tronçon rectangulaire nu qui ressemble à un caisson; brides, renforts et suspentes absents.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1337,7 +1537,7 @@
       "systemId": "SEC",
       "name": "Module de sas",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Séparation des zones",
       "dimensionsMm": {
         "x": 2400,
@@ -1380,6 +1580,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-SEC-SAS-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Volume vitré propre; portes, circulation et interverrouillage du sas ne se lisent pas.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1387,7 +1595,7 @@
       "systemId": "DEC",
       "name": "Panneau mosaïque",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Décoration monumentale",
       "dimensionsMm": {
         "x": 2400,
@@ -1429,6 +1637,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-DEC-MOSAIC-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Grille pâle avec onde noire pixelisée; palette et encadrement doivent être plus riches.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1436,7 +1652,7 @@
       "systemId": "AET",
       "name": "Cœur Aeternium fictif",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Représentation fictive abstraite",
       "dimensionsMm": {
         "x": 3200,
@@ -1478,6 +1694,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-AET-CORE-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 7,
+        "decision": "REWORK_REQUIRED",
+        "note": "Silhouette en cage intéressante; le cœur interne se perd dans les anneaux et montants.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1485,7 +1709,7 @@
       "systemId": "AET",
       "name": "Convertisseur fictif",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Conversion énergétique fictive",
       "dimensionsMm": {
         "x": 2200,
@@ -1529,6 +1753,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-AET-CONV-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 4,
+        "decision": "REWORK_REQUIRED",
+        "note": "Lit comme une armoire; aucun principe de conversion énergétique ne domine la silhouette.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1536,7 +1768,7 @@
       "systemId": "BIO",
       "name": "Ficus architectural",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Végétation décorative",
       "dimensionsMm": {
         "x": 1600,
@@ -1576,6 +1808,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-BIO-PLANT-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 4,
+        "decision": "REWORK_REQUIRED",
+        "note": "Couronne trop clairsemée et tronc exposé; le résultat ne lit pas comme un ficus architectural dense.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1583,7 +1823,7 @@
       "systemId": "ARC",
       "name": "Ascenseur panoramique",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Circulation verticale",
       "dimensionsMm": {
         "x": 2400,
@@ -1626,6 +1866,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-ARC-LIFT-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Volume vitré propre, mais portes, rails et mécanisme ne se lisent pas.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     },
     {
@@ -1633,7 +1881,7 @@
       "systemId": "ARC",
       "name": "Garde-corps",
       "revision": "R4",
-      "status": "RENDERED_UNREVIEWED",
+      "status": "REVIEWED_REWORK_REQUIRED",
       "function": "Protection visuelle des circulations",
       "dimensionsMm": {
         "x": 2000,
@@ -1675,6 +1923,14 @@
         "workflowRunId": 47346255701,
         "artifactName": "atlas-ARC-RAIL-001-R4",
         "acceptedForAssembly": false
+      },
+      "visualReview": {
+        "date": "2026-12-04",
+        "reviewedRevision": "R4",
+        "score10": 5,
+        "decision": "REWORK_REQUIRED",
+        "note": "Garde-corps compréhensible mais très dépouillé; ancrages et embouts absents.",
+        "scope": "Rendered appearance only; no user or manufacturing acceptance."
       }
     }
   ],
@@ -1800,8 +2056,34 @@
         "PWR-ISO-001",
         "CTL-CONSOLE-001"
       ],
-      "acceptedForAssembly": false
+      "acceptedForAssembly": false,
+      "visualAcceptanceThreshold10": 9,
+      "assetsMeetingVisualThreshold": 0
     },
-    "note": "Renders, measured reports and editable Blender files are in the workflow artifacts. Corrections over 1% per axis were deferred to preserve geometry; seven nominal envelope discrepancies remain explicitly marked for design review."
+    "note": "Visual review completed from the generated renders. Technical CI passed, but all 30 Atlas prototypes remain below the final visual threshold; no asset is approved for assembly. Seven catalog-envelope discrepancies also remain flagged.",
+    "visualReviewStatus": "REVIEWED_REWORK_REQUIRED",
+    "visualReviewReport": "hydra/studio/atlas/REVUE_VISUELLE_R4_R5_20261204.md"
+  },
+  "latestVisualReview": {
+    "date": "2026-12-04",
+    "scope": "30 Atlas R4/R5 assets; PIPE-ELBOW-001 R7; MEC-ROTOR-001 R8E",
+    "viewsInspected": {
+      "atlas": "hero/front/top",
+      "pipeElbow": "perspective/front/top/detail",
+      "rotor": "hero/top"
+    },
+    "visualAcceptanceThreshold10": 9,
+    "assetsMeetingThreshold": 0,
+    "decision": "REVIEWED_REWORK_REQUIRED",
+    "acceptedForAssembly": false,
+    "report": "hydra/studio/atlas/REVUE_VISUELLE_R4_R5_20261204.md",
+    "priorityAssets": [
+      "BIO-PLANTER-001",
+      "CTL-JBOX-001",
+      "CTL-CONSOLE-001",
+      "CLG-HX-001",
+      "BIO-PLANT-001",
+      "AET-CONV-001"
+    ]
   }
 }
