@@ -1,5 +1,5 @@
-18 provisional visual prototypes; measured reports and 54 views; no final assembly.
-
-R2 geometry and artistic corrections; all 18 references re-rendered for regression.
-
-R3 profiled seating, irregular tree branching and abstract architectural core casing. Verify geometry and render.
+Batch02 R4: eighteen visual prototypes regenerated from the reviewed R3 source.
+Apply catalog-envelope correction only when every axis scale adjustment is at most 1%; carry ports through the same coordinate transform. Preserve geometry and flag larger dimensional discrepancies for design review.
+The mosaic must use a joined surface mesh with per-face material assignments; the tree must consolidate branch and leaf geometry.
+Reports and artifact names must use R4 consistently. Three 1920x1080 Blender views and a measured report are required for every asset.
+This remains a visual rework pass; no assembly, manufacturing approval, or interface validation is claimed.

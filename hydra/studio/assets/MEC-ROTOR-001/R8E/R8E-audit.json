@@ -1,0 +1,28 @@
+{
+  "revision": "R8E corrected thin-part bevels",
+  "blender": "4.3.2",
+  "asset_mesh_objects": 236,
+  "triangles": 49256,
+  "bounds_dimensions_m": [
+    3.2799999713897705,
+    3.2799999713897705,
+    1.0740000009536743
+  ],
+  "nonmanifold_base_edges": 0,
+  "loose_vertices": 0,
+  "zero_area_faces": 0,
+  "missing_material_objects": [],
+  "decimation_objects": [],
+  "checks": {
+    "opens_in_blender_4_3_2": true,
+    "bounds_match_R8B_target_3_28x3_28x1_074m": true,
+    "zero_decimation_modifiers": true,
+    "all_asset_meshes_have_materials": true,
+    "zero_nonmanifold_base_edges": true,
+    "zero_loose_vertices": true,
+    "zero_area_faces": true,
+    "hero_render_exists": true,
+    "top_render_exists": true
+  },
+  "all_checks_pass": true
+}

@@ -1,0 +1,28 @@
+name: HYDRA MEC-ROTOR-001 R8E package
+on:
+  push:
+    branches: [feature/hydra-01-master]
+    paths:
+      - hydra/studio/R8E_EXPORT_REQUEST.txt
+      - hydra/studio/assets/MEC-ROTOR-001/R8E/**
+      - .github/workflows/hydra-rotor-r8e.yml
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y blender
+      - name: Prepare and open the Blender source
+        run: |
+          mkdir -p "$RUNNER_TEMP/r8e"
+          gzip -dc hydra/studio/assets/MEC-ROTOR-001/R8E/MEC-ROTOR-001_R8E.blend.gz > "$RUNNER_TEMP/r8e/MEC-ROTOR-001_R8E.blend"
+          cp hydra/studio/assets/MEC-ROTOR-001/R8E/{README.md,CHANGELOG.md,R8E-audit.json,evaluated-mesh-scan.json,verification-summary.json,verification-32786.jsonl.gz} "$RUNNER_TEMP/r8e/"
+          blender --background "$RUNNER_TEMP/r8e/MEC-ROTOR-001_R8E.blend" --python-expr "import bpy; print('R8E opened:', bpy.data.filepath, 'objects:', len(bpy.context.scene.objects))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MEC-ROTOR-001-R8E
+          path: ${{ runner.temp }}/r8e/
+          if-no-files-found: error
+          retention-days: 90

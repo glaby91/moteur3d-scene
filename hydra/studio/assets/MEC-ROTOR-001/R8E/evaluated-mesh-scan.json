@@ -1,0 +1,9 @@
+{
+  "asset": "MEC-ROTOR-001",
+  "revision": "R8E corrected thin-part bevels",
+  "blender": "4.3.2",
+  "evaluated_triangle_count": 138120,
+  "degenerate_triangle_count": 0,
+  "scan_scope": "all evaluated asset mesh triangles; studio floor excluded",
+  "result": "PASS"
+}

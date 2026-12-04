@@ -4,7 +4,9 @@ from pathlib import Path
 from mathutils import Vector
 from collections import Counter
 sys.path.insert(0,str(Path(__file__).parent.parent))
+sys.path.insert(0,str(Path(__file__).parent))
 from cse_materials_r6 import canonical_material
+from dimension_fit import fit_scene_to_nominal
 out=Path(sys.argv[sys.argv.index('--')+1]);target=sys.argv[sys.argv.index('--')+2]
 catalog=json.loads(Path(__file__).with_name('catalog.json').read_text())
 rec=next(x for x in catalog['records'] if x['id']==target)
@@ -137,11 +139,24 @@ elif target=='SEC-SAS-001':
  for y in (-1.05,1.05):
   for x in (-.55,.55):box('Transparent door leaf',(x,y,1.45),(1.06,.04,2.65),'VITRION')
 elif target=='DEC-MOSAIC-001':
- box('Mosaic support',(0,0,.8),(2.4,.07,1.6),'LITHON')
- for i in range(40):
-  for j in range(26):
-   mat='BRONZIUM' if abs(math.sin(i*.27)*12+13-j)<1.2 else 'CERAM-X' if (i+j)%5 else 'LITHON'
-   box('Individual tessera',(-1.17+i*.06,-.04,.03+j*.06),(.057,.014,.057),mat,.001)
+ box('Mosaic mineral backing',(0,0,.8),(2.4,.084,1.6),'LITHON',.004)
+ columns,rows=40,26
+ dx,dz=2.4/columns,1.6/rows
+ vertices=[];faces=[];material_ids=[]
+ for i in range(columns):
+  for j in range(rows):
+   x0=-1.2+i*dx+.0025;x1=-1.2+(i+1)*dx-.0025
+   z0=j*dz+.0025;z1=(j+1)*dz-.0025
+   first=len(vertices)
+   vertices.extend([(x0,-.048,z0),(x1,-.048,z0),(x1,-.048,z1),(x0,-.048,z1)])
+   faces.append((first,first+1,first+2,first+3))
+   motif=abs(math.sin(i*.27)*12+13-j)<1.2
+   material_ids.append(1 if motif else 0 if (i+j)%5 else 2)
+ mesh=bpy.data.meshes.new('Joined tessera field');mesh.from_pydata(vertices,[],faces);mesh.update()
+ tile_field=bpy.data.objects.new('Modular ceramic mosaic relief',mesh);bpy.context.collection.objects.link(tile_field)
+ for material in (M['CERAM-X'],M['BRONZIUM'],M['LITHON']):mesh.materials.append(material)
+ for polygon,material_id in zip(mesh.polygons,material_ids):polygon.material_index=material_id
+ tile_field['cell_count']=columns*rows;tile_field['construction']='single joined surface mesh with per-face material assignments'
 elif target=='BIO-FILTER-001':
  ring('Filter vessel',(0,0,.45),.23,.21,.76,'VITRION')
  for z in (.05,.85):cyl('Filter end cover',(0,0,z),.25,.10,'INOX-D')
@@ -204,14 +219,25 @@ elif target=='AET-CONV-001':
  for x in (-.96,.96):
   for z in (.6,2.1):box('Independent bronze trim',(x,-.69,z),(.08,.025,.24),'BRONZIUM')
 else:raise ValueError(target)
-scene=bpy.context.scene;bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();parts=[];coords=[]
+scene=bpy.context.scene
+if target=='BIO-PLANT-001':
+ for prefix in ('Tapered branch','Curved leaf'):
+  group=[obj for obj in scene.objects if obj.type=='MESH' and obj.name.startswith(prefix)]
+  if len(group)>1:
+   bpy.ops.object.select_all(action='DESELECT')
+   for obj in group:obj.select_set(True)
+   bpy.context.view_layer.objects.active=group[0]
+   bpy.ops.object.join()
+   group[0].name=prefix+' joined'
+envelope_correction=fit_scene_to_nominal(rec,ports,bpy)
+bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();parts=[];coords=[]
 for o in scene.objects:
  if o.type not in ('MESH','CURVE','FONT') or o.get('visual_only'):continue
  ev=o.evaluated_get(dg);me=ev.to_mesh();me.calc_loop_triangles();vs=[ev.matrix_world@v.co for v in me.vertices]
  assert vs and all(math.isfinite(x) for v in vs for x in v)
  coords+=vs;parts.append({'name':o.name,'triangles':len(me.loop_triangles),'materials':[m.name for m in o.data.materials]});ev.to_mesh_clear()
 lo=Vector([min(v[i] for v in coords) for i in range(3)]);hi=Vector([max(v[i] for v in coords) for i in range(3)]);center=(lo+hi)/2;extent=max(hi-lo)
-report={**rec,'revision':'R3','status':'UNREVIEWED_VISUAL_PROTOTYPE','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','triangle inventory'],'limitations':'No verified pressure/electrical ratings, collision or port mating test; some geometry decorative and some interfaces not modeled; not STEP/CAD or production drawings.'}
+report={**rec,'revision':'R4','status':'RENDERED_UNREVIEWED','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'envelopeCorrection':envelope_correction,'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','catalog envelope measured','evaluated triangle inventory'],'limitations':'Visual prototype only. Envelope corrections over 1% are deferred and reported for design review; interfaces, mating, function, tolerances and collisions remain unvalidated. Not STEP/CAD or production drawings.'}
 (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 # Nominal vs measured dimension sheet, not a manufacturing drawing.
 dim=report['actualSizeMm'];esc=html.escape

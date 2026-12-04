@@ -1,0 +1,1 @@
+Regenerate PIPE-ELBOW-001 R7 from the tracked Blender source; publish the editable .blend, measured report, and four real Blender views. Keep interface mating and artistic acceptance explicitly unvalidated.

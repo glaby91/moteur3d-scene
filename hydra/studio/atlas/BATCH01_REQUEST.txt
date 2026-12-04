@@ -1,7 +1,4 @@
-Batch01 R1: twelve independent visual prototypes, 36 actual renders, measured reports and envelope sheets. No scene assembly.
-
-R2 dimensional corrections and optical interface; compare actual reports.
-
-R3 wall envelope and relief, table material detailing; regression renders.
-
-R4 sculptural furniture, ceramic pilasters and console chart; verify envelopes.
+Batch01 R5: twelve visual prototypes regenerated from the reviewed R4 source.
+Apply catalog-envelope correction only when every axis scale adjustment is at most 1%; carry ports through the same coordinate transform. Preserve geometry and flag larger dimensional discrepancies for design review.
+Reports and artifact names must use R5 consistently. Three 1920x1080 Blender views and a measured report are required for every asset.
+This remains a visual rework pass; no assembly, manufacturing approval, or interface validation is claimed.

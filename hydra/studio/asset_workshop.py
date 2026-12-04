@@ -59,7 +59,9 @@ def sweep(n,points,r,m):
  for b,p in zip(s.bezier_points,points):b.co=p;b.handle_left_type='AUTO';b.handle_right_type='AUTO'
  o=bpy.data.objects.new(n,c);bpy.context.scene.collection.objects.link(o);c.materials.append(m);return o
 def hollow_elbow(m):
- v=[];f=[];N=384;K=384;R=.45
+ # 192 axial by 128 circumferential samples keep the 290 mm bore smooth at
+ # 1080p while avoiding the six-hundred-thousand-triangle R6 oversampling.
+ v=[];f=[];N=192;K=128;R=.45
  for i in range(N+1):
   a=math.pi/2*i/N
   for r in (.157,.145):
@@ -157,8 +159,8 @@ def build(id,M):
    if node.type=='BUMP':clean.node_tree.nodes.remove(node)
   hollow_elbow(clean)
   for loc,axis in [((.45,0,0),'Y'),((0,.45,0),'X')]:
-   annular('Machined end collar',[(.145,-.009),(.145,.009),(.155,.009),(.159,.005),(.159,-.005),(.155,-.009)],S,location=loc,axis=axis)
-  return '90 degree hollow elbow; visual bore 290 mm',{'bendRadiusM':.45,'insideDiameterM':.29,'outsideDiameterM':.314},[{'position':[.45,0,0],'direction':[0,-1,0]},{'position':[0,.45,0],'direction':[-1,0,0]}]
+   annular('Machined end collar',[(.145,-.009),(.145,.009),(.155,.009),(.159,.005),(.159,-.005),(.155,-.009)],S,segments=128,location=loc,axis=axis)
+  return '90 degree hollow elbow; visual bore 290 mm',{'bendRadiusM':.45,'insideDiameterM':.29,'outsideDiameterM':.314},[{'type':'CLG proposed','position':[.45,0,0],'direction':[0,1,0],'nominalBoreM':.29,'outsideDiameterM':.314,'status':'proposed; no mating validation'},{'type':'CLG proposed','position':[0,.45,0],'direction':[-1,0,0],'nominalBoreM':.29,'outsideDiameterM':.314,'status':'proposed; no mating validation'}]
  if id=='CTL-BUTTON-001':
   box('Mounting plate',(0,0,.002),(.042,.042,.004),A,.002)
   cyl('Threaded housing core',(0,0,-.010),.0114,.025,S);helix('Housing thread',(0,0,-.0175),.0115,.0015,11,.00035,S);torus('Retention ring',(0,0,.006),.0145,.002,B)
@@ -441,7 +443,7 @@ for id in families[family]:
  assert parts and all(p['finite'] and p['triangles']>0 for p in parts)
  lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)));hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)));center=(lo+hi)/2;extent=max(hi-lo)
  if id=='CTL-GAUGE-001':center.z=.09;extent=.31
- report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R10','furniture':'R9','networks':'R6','machines':'R8','instruments':'R8'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'UNREVIEWED','limits':'Corrected fabrication candidate; no external CAD, physical certification, 1000 iterations or artistic acceptance claimed.'}
+ report={'id':id,'function':desc,'designDimensions':dimensions,'actualBoundsM':[list(lo),list(hi)],'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'revision':{'architecture':'R10','furniture':'R9','networks':'R7','machines':'R8','instruments':'R8'}[family],'axisConvention':'Blender Z-up; convert (x,y,z) to (x,z,-y) for WARP','status':'RENDERED_UNREVIEWED','limits':'Regenerated Blender source; no external CAD, physical certification, 1000 iterations, interface mating or artistic acceptance claimed.'}
  if id=='CTL-BUTTON-001':
   root=bpy.data.objects.get('Button moving group');scene.frame_set(1);a=root.location.z;scene.frame_set(25);b=root.location.z;scene.frame_set(1);report['animatedTravelM']=abs(b-a);assert abs(report['animatedTravelM']-.0035)<1e-7
   # Sample moving cap clearance from mounting plate using evaluated world bounds.

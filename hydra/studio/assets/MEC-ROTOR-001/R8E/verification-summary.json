@@ -1,0 +1,34 @@
+{
+  "asset": "MEC-ROTOR-001",
+  "revision": "R8E corrected thin-part bevels",
+  "blender": "4.3.2",
+  "controls_total": 32786,
+  "evaluated_surface_integrity_checks": 16393,
+  "evaluated_bvh_ray_simulations": 16393,
+  "unique_sampled_triangles": 16393,
+  "unique_ray_directions": 16393,
+  "ray_hits": 16393,
+  "ray_misses": 0,
+  "passed": 32786,
+  "failed": 0,
+  "evaluated_triangle_count": 138120,
+  "mesh_objects": 236,
+  "surface_triangle_area_m2_min": 5.782874491196683e-08,
+  "surface_triangle_area_m2_max": 0.07918534433683194,
+  "bounds_m": [
+    3.2799999713897705,
+    3.2799999713897705,
+    1.0740000009536743
+  ],
+  "target_bounds_m": [
+    3.28,
+    3.28,
+    1.074
+  ],
+  "bounds_error_m": [
+    -2.8610229296788248e-08,
+    -2.8610229296788248e-08,
+    9.53674250681047e-10
+  ],
+  "issues": []
+}
