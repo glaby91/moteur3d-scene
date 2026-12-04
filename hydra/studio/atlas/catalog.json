@@ -390,6 +390,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Les joints et attaches structurent mieux le panneau, mais la façade reste très plane et répétitive.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -466,6 +472,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Le cadre et la trame donnent une lecture modulaire ; l’échantillon isolé reste trop dépouillé pour une finition 9/10.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -545,6 +557,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Seuil, montant central et lecteur clarifient l’usage ; ferrures et profondeur des ouvrants restent discrètes.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -612,6 +630,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "La volée, les marches et les garde-corps sont lisibles ; l’enveloppe dépasse encore le nominal.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -679,6 +703,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Le claveautage rend l’arche plus crédible, mais la pièce reste un élément isolé sans raccords architecturaux.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -760,6 +790,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Pompe, moteur, accouplement et points de fixation se distinguent bien ; l’ensemble manque encore de détails de service.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -839,6 +875,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Volant, brides et boulonnerie donnent une silhouette industrielle convaincante ; hauteur hors cote à corriger.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -918,6 +960,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "La cuve inox et son voyant de niveau se lisent bien ; piquages, instrumentation et soudures restent limités.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -1006,7 +1054,13 @@
           "artifactName": "atlas-CLG-HX-001-R5",
           "acceptedForAssembly": false
         }
-      ]
+      ],
+      "r2GenerationRequest": {
+        "revision": "R8",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
+      }
     },
     {
       "id": "CLG-TEE-001",
@@ -1070,6 +1124,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Le té est propre et lisible, avec des bandes de finition ; les extrémités manquent de vraies brides ou détails d’assemblage.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -1134,6 +1194,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Le réducteur est propre mais presque entièrement lisse ; les portées et transitions ne sont pas assez mises en valeur.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -1201,6 +1267,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Le berceau et le socle sont identifiables ; il manque le détail de serrage et l’intégration au réseau.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -1280,6 +1352,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Les deux baies, portes et grilles sont différenciées ; la façade pourrait mieux montrer charnières et interfaces.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -1346,6 +1424,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Les rails et séparateurs améliorent la lecture du cheminement, mais l’objet reste trop fin et peu détaillé.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -1413,6 +1497,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "La commande et l’étiquette sont lisibles ; le boîtier reste sommaire et dépasse l’enveloppe sur la profondeur.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -1502,7 +1592,13 @@
           "artifactName": "atlas-CTL-CONSOLE-001-R5",
           "acceptedForAssembly": false
         }
-      ]
+      ],
+      "r2GenerationRequest": {
+        "revision": "R8",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
+      }
     },
     {
       "id": "CTL-JBOX-001",
@@ -1578,7 +1674,13 @@
           "artifactName": "atlas-CTL-JBOX-001-R4",
           "acceptedForAssembly": false
         }
-      ]
+      ],
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
+      }
     },
     {
       "id": "BIO-PLANTER-001",
@@ -1665,7 +1767,13 @@
           "artifactName": "atlas-BIO-PLANTER-001-R5",
           "acceptedForAssembly": false
         }
-      ]
+      ],
+      "r2GenerationRequest": {
+        "revision": "R8",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
+      }
     },
     {
       "id": "BIO-FILTER-001",
@@ -1732,6 +1840,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Les étages filtrants se distinguent mieux ; le sens du flux et la maintenance ne sont pas encore évidents.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -1809,6 +1923,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Silhouette sculpturale et écran intégré donnent une identité claire ; détails de commandes et assemblages encore rares.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -1877,6 +1997,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Assise, accoudoirs et piètement sont propres ; les coutures restent fines et l’enveloppe est trop étroite.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -1953,6 +2079,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Les ailettes, fixations et commande rendent la grille immédiatement lisible ; profondeur et mécanisme restent schématiques.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -2018,6 +2150,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Nervures et joints allègent la gaine, mais le grand volume rectangulaire reste monotone.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -2086,6 +2224,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Le sas vitré et ses montants sont cohérents ; les interfaces de porte et les équipements de sécurité manquent.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -2153,6 +2297,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "La frise turquoise et bronze crée un motif lisible dans la mosaïque ; le panneau manque de contexte de pose.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -2220,6 +2370,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Le cœur lumineux, les colliers et la cage forment un point focal fort ; concept fictif sans interfaces d’entrée ou de sortie.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -2299,7 +2455,13 @@
           "artifactName": "atlas-AET-CONV-001-R4",
           "acceptedForAssembly": false
         }
-      ]
+      ],
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
+      }
     },
     {
       "id": "BIO-PLANT-001",
@@ -2374,7 +2536,13 @@
           "artifactName": "atlas-BIO-PLANT-001-R4",
           "acceptedForAssembly": false
         }
-      ]
+      ],
+      "r2GenerationRequest": {
+        "revision": "R7",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
+      }
     },
     {
       "id": "ARC-LIFT-001",
@@ -2442,6 +2610,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "La cabine vitrée et la structure métallique se lisent bien ; rails, porte et commandes restent sommaires.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     },
     {
@@ -2509,6 +2683,12 @@
         "decision": "REWORK_REQUIRED",
         "note": "Le garde-corps vitré est propre ; les attaches sont peu visibles et la composition manque de support architectural.",
         "scope": "Examen visuel des rendus de campagne; aucune acceptation utilisateur, d'assemblage ou de fabrication."
+      },
+      "r2GenerationRequest": {
+        "revision": "R6",
+        "status": "QUEUED_R2_AESTHETIC_REWORK",
+        "sourceFile": "hydra/studio/atlas/aesthetic_upgrade_r2.py",
+        "acceptedForAssembly": false
       }
     }
   ],
@@ -2760,5 +2940,36 @@
     "acceptedForAssembly": false,
     "report": "hydra/studio/atlas/REVUE_ESTHETIQUE_HYDRA_45_20261204.md",
     "completedSupplementaryAssetsMeetingThreshold": 0
+  },
+  "aestheticUpgradeCampaignR2": {
+    "id": "HYDRA-AESTHETIC-2026-12-04-R2-45",
+    "requestedDate": "2026-12-04",
+    "status": "WAVE_A_GENERATION_PENDING",
+    "scope": "All 45 catalogued references; Wave A regenerates all 30 Atlas assets with a second detail/material pass. Wave B will upgrade the 15 separate references after the current source render sweep is visually closed.",
+    "assetCount": 45,
+    "waveA": {
+      "assetCount": 30,
+      "requestedRevisions": "one revision above each current requestedRevision",
+      "workflowPaths": [
+        ".github/workflows/hydra-atlas-batch01.yml",
+        ".github/workflows/hydra-atlas-batch02.yml"
+      ],
+      "visualReviewRequired": true,
+      "acceptedForAssembly": false
+    },
+    "waveB": {
+      "assetCount": 15,
+      "status": "QUEUED_AFTER_BASELINE_REVIEW",
+      "reference": "catalog.json::existing",
+      "visualReviewRequired": true,
+      "acceptedForAssembly": false
+    },
+    "designReviewBlockers": [
+      "ARC-STAIR-001",
+      "CLG-VALVE-001",
+      "FUR-CHAIR-001",
+      "PWR-ISO-001"
+    ],
+    "designIntent": "Improve common industrial finish, readable ID/service cues, and the fictional electric-input/light-output hierarchy. No claimed physical performance."
   }
 }
