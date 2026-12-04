@@ -1,0 +1,72 @@
+name: HYDRA Atlas existing assets aesthetic sweep
+on:
+  push:
+    branches: [feature/hydra-01-master]
+    paths: [hydra/studio/atlas/AESTHETIC_EXISTING_REQUEST.txt]
+  workflow_dispatch:
+jobs:
+  asset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        task: [pipe-kit, workshop-networks, workshop-instruments, workshop-architecture, workshop-furniture, rotor-r8e, PC-01, PC-02, PC-03, PC-04, PC-05, PC-06, lumina-crystal, lumina-column]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y blender
+      - run: python3 -m py_compile hydra/studio/asset_workshop.py hydra/studio/audit_asset_workshop.py hydra/studio/photon_cap_r8.py hydra/studio/lumina_crystal_workshop.py hydra/studio/lumina_column_workshop.py hydra/studio/pipe_kit.py hydra/studio/render_saved_asset.py
+      - name: Generate the latest tracked visual source
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PWD/existing-output"
+          case "$TASK" in
+            workshop-*)
+              family="${TASK#workshop-}"
+              blender --background --python-exit-code 1 --python hydra/studio/asset_workshop.py -- "$PWD/existing-output" "$family"
+              ;;
+            pipe-kit)
+              blender --background --python-exit-code 1 --python hydra/studio/pipe_kit.py -- "$PWD/existing-output/CLG-001"
+              ;;
+            rotor-r8e)
+              mkdir -p "$PWD/existing-output/MEC-ROTOR-001-R8E"
+              gzip -dc hydra/studio/assets/MEC-ROTOR-001/R8E/MEC-ROTOR-001_R8E.blend.gz > "$PWD/existing-output/MEC-ROTOR-001-R8E/MEC-ROTOR-001_R8E.blend"
+              cp hydra/studio/assets/MEC-ROTOR-001/R8E/{README.md,CHANGELOG.md,R8E-audit.json,evaluated-mesh-scan.json,verification-summary.json} "$PWD/existing-output/MEC-ROTOR-001-R8E/"
+              blender --background "$PWD/existing-output/MEC-ROTOR-001-R8E/MEC-ROTOR-001_R8E.blend" --python hydra/studio/render_saved_asset.py -- "$PWD/existing-output/MEC-ROTOR-001-R8E" MEC-ROTOR-001
+              ;;
+            PC-0[1-6])
+              blender --background --python-exit-code 1 --python hydra/studio/photon_cap_r8.py -- "$PWD/existing-output" "$TASK"
+              ;;
+            lumina-crystal)
+              blender --background --python-exit-code 1 --python hydra/studio/lumina_crystal_workshop.py -- "$PWD/existing-output/CSE-LUMINA-C01"
+              ;;
+            lumina-column)
+              blender --background --python-exit-code 1 --python hydra/studio/lumina_column_workshop.py -- "$PWD/existing-output/CSE-LUMINA-P01"
+              ;;
+            *) echo "Unsupported HYDRA asset task: $TASK" >&2; exit 2 ;;
+          esac
+      - name: Audit workshop family output
+        if: startsWith(matrix.task, 'workshop-')
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          set -euo pipefail
+          family="${TASK#workshop-}"
+          case "$family" in
+            networks) assets="PIPE-ELBOW-001" ;;
+            instruments) assets="CTL-BUTTON-001 CTL-GAUGE-001" ;;
+            architecture) assets="ARC-COLUMN-001" ;;
+            furniture) assets="FUR-BENCH-001" ;;
+          esac
+          for asset in $assets; do
+            blender --background --python-exit-code 1 --python hydra/studio/audit_asset_workshop.py -- "$PWD/existing-output" "$asset"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hydra-aesthetic-existing-${{ matrix.task }}-${{ github.run_number }}
+          path: existing-output/
+          if-no-files-found: error
+          retention-days: 90

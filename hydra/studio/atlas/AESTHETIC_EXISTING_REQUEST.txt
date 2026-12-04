@@ -1,0 +1,5 @@
+HYDRA Atlas supplementary visual sweep — existing separate records
+Campaign: HYDRA-AESTHETIC-2026-12-04-15
+Scope: All 15 records currently listed under catalog.json `existing`.
+Render the latest tracked Blender sources for the pipe kit, workshop assets, PHOTON-CAP PC-01…PC-06, both LUMINA assets, and the existing MEC-ROTOR-001 R8E source. Keep higher revisions intact; the rotor task must render the tracked R8E source and must not replace it with workshop R8.
+All outputs are visual concepts only. Preserve review status as unreviewed until hero/front/top are manually examined. Do not mark any asset accepted for assembly.

@@ -1,7 +1,7 @@
 # HYDRA — stratégie esthétique Atlas, campagne 30 assets
 
 **Date :** 4 décembre 2026  
-**Périmètre :** les 30 enregistrements générés des lots batch01 et batch02.
+**Périmètre de cette campagne :** les 30 enregistrements générés des lots batch01 et batch02. Un balayage complémentaire `HYDRA-AESTHETIC-2026-12-04-15` est ajouté pour les 15 références séparées de `catalog.json::existing`.
 
 ## Direction visuelle
 
@@ -27,4 +27,4 @@ Les rendus visent 1920 × 1080. La correction automatique d’enveloppe reste li
 
 ## Limites
 
-Cette passe traite l’apparence de tous les 30 assets actuellement recensés, mais le catalogue décrit une collection extensible et non une nomenclature exhaustive de la scène. Les 15 références séparées restent hors lot. Aucune géométrie n’est certifiée pour les raccordements, la fonction, les collisions ou la fabrication. Aucun asset ne sera accepté pour assemblage avant revue visuelle explicite.
+Cette campagne améliore les 30 assets des deux lots; le balayage complémentaire contrôle les 15 références séparées à partir de leurs générateurs suivis. Le catalogue décrit une collection extensible et non une nomenclature exhaustive de la scène. Aucune géométrie n’est certifiée pour les raccordements, la fonction, les collisions ou la fabrication. Aucun asset ne sera accepté pour assemblage avant revue visuelle explicite.

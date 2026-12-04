@@ -20,3 +20,6 @@ Raccords et supports, circulation verticale, réseaux auxiliaires, instrumentati
 
 ## Nouvelle séquence esthétique — 30 assets (4 décembre 2026)
 La campagne `HYDRA-AESTHETIC-2026-12-04-30` reprend les 30 enregistrements des lots batch01 et batch02. Elle ajoute une passe dédiée par asset, puis produit trois vues 1920×1080 et un fichier Blender contrôlé par réouverture. Les révisions demandées sont dans `catalog.json::requestedRevision`; l'avancement et les défauts visuels restent à consigner après examen réel des rendus. La séquence n'inclut pas les 15 références déjà suivies séparément et ne vaut aucune acceptation pour assemblage.
+
+## Balayage esthétique complémentaire — 15 références (4 décembre 2026)
+La campagne `HYDRA-AESTHETIC-2026-12-04-15` produit et contrôle aussi les 15 références de `catalog.json::existing`. Elle utilise les générateurs spécialisés actuellement suivis pour le kit de tuyauterie, les assets d'atelier, les modules PHOTON-CAP et LUMINA. Le rotor utilise exclusivement son fichier R8E suivi et ne redescend pas vers la génération R8 de l'atelier. Ces rendus restent à examiner avant toute nouvelle décision artistique. Avec les deux lots de 30, le balayage couvre les 45 références cataloguées, sans prétendre couvrir toute la nomenclature de la scène.
