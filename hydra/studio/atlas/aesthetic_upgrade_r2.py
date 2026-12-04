@@ -1,0 +1,149 @@
+"""Second targeted aesthetic pass for HYDRA Atlas assets (visual only)."""
+
+def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math):
+    """Add restrained R2 identity and finish cues inside the catalog envelope."""
+    dims = [float(v) / 1000.0 for v in rec["dimensionsMm"]]
+    dx, dy, dz = dims
+    if not (dx > 0 and dy > 0 and dz > 0):
+        raise ValueError(f"Invalid HYDRA envelope for {target}: {dims}")
+
+    enamel = bpy.data.materials.new("HYDRA R2 deep enamel")
+    enamel.diffuse_color = (.018, .055, .068, 1)
+    enamel.use_nodes = True
+    p = enamel.node_tree.nodes.get("Principled BSDF")
+    p.inputs["Base Color"].default_value = (.018, .055, .068, 1)
+    p.inputs["Metallic"].default_value = .42
+    p.inputs["Roughness"].default_value = .26
+    M["HYDRA-R2-ENAMEL"] = enamel
+
+    bio = bpy.data.materials.new("HYDRA R2 botanical green")
+    bio.diffuse_color = (.12, .32, .12, 1)
+    bio.use_nodes = True
+    bp = bio.node_tree.nodes.get("Principled BSDF")
+    bp.inputs["Base Color"].default_value = (.12, .32, .12, 1)
+    bp.inputs["Metallic"].default_value = .18
+    bp.inputs["Roughness"].default_value = .34
+    M["HYDRA-R2-BIO"] = bio
+
+    def front_badge(x=0.0, z=None, front=None, width=None, height=None, caption=None, accent=None):
+        """A low profile ID plate and two flush retaining fasteners."""
+        if dz < .16:
+            return False
+        h = min(.080, max(.044, dz * .045)) if height is None else height
+        w = min(.38, dx * .50) if width is None else width
+        w = min(w, dx * .78)
+        if w < .075 or h > dz * .40:
+            return False
+        t = min(.012, max(.004, dy * .025))
+        yfront = -dy / 2 if front is None else front
+        zc = max(h / 2 + .006, dz * .13) if z is None else z
+        zc = min(dz - h / 2 - .003, zc)
+        if zc <= h / 2 or yfront > -t / 2:
+            return False
+        box(f"R2 HYDRA enamel ID plate — {target}", (x, yfront + t / 2, zc), (w, t, h), "HYDRA-R2-ENAMEL", .006)
+        box(f"R2 bronze index line — {target}", (x, yfront - .0001, zc + h * .31), (w * .72, .001, max(.003, h * .07)), "BRONZIUM", .001)
+        short = caption or target.replace("-001", "").replace("-", " / ")
+        label(f"R2 engraved ID — {target}", short, (x, yfront - .0002, zc - h * .12), min(.020, h * .30))
+        for sx in (-1, 1):
+            cyl(f"R2 flush plate fastener — {target}", (x + sx * w * .42, yfront + t / 2, zc - h * .28), min(.009, h * .12), t, "BRONZIUM", "Y", 16)
+        light_x = x + w * .30
+        cyl(f"R2 live-state indicator — {target}", (light_x, yfront + t / 2, zc + h * .05), min(.010, h * .14), t * .72, accent or "VITRION", "Y", 24)
+        return True
+
+    family = target.split("-")[0]
+    accent = "VITRION" if family in ("PWR", "CTL", "VENT", "AET") else ("HYDRA-R2-BIO" if family == "BIO" else "BRONZIUM")
+    notes = []
+
+    if target == "ARC-FLOOR-001":
+        r = min(dx, dy) * .095
+        ring("R2 floor datum medallion", (0, 0, dz - .002), r, r * .88, .002, "BRONZIUM", "Z", 96)
+        for x in (-.34, .34):
+            for y in (-.34, .34):
+                cyl("R2 flush illuminated floor waypoint", (x, y, dz - .003), .014, .002, "VITRION", "Z", 32)
+        plaque = box("R2 floor module index", (0, 0, dz - .004), (.22, .095, .002), "HYDRA-R2-ENAMEL", .003)
+        txt = label("R2 floor engraving", "HYDRA / FLR", (0, 0, dz - .002), .018)
+        txt.rotation_euler = (0, 0, 0)
+        notes.append("surface datum, inlaid index and wayfinding points")
+    elif target == "AET-CORE-001":
+        front_badge(z=.24, width=.48, height=.105, front=-dy / 2 + .015, caption="LUMEN CORE", accent="VITRION")
+        for z in (.72, 1.15, 4.85, 5.28):
+            ring("R2 restrained optical crown tracer", (0, 0, z), .98, .967, .008, "VITRION", "Z", 128)
+        notes.append("optical-concept identity and restrained crown tracers")
+    elif target == "AET-CONV-001":
+        for x, name, cap in ((-.91, "ELECTRIC IN", "E >"), (.91, "LIGHT OUT", "L >")):
+            box(f"R2 conversion path legend — {name}", (x, -.151, .78), (.205, .012, .15), "HYDRA-R2-ENAMEL", .008)
+            label(f"R2 conversion path text — {name}", cap, (x, -.158, .77), .024)
+            for k in range(3):
+                cyl(f"R2 conversion path state — {name}", (x + (k - 1) * .048, -.157, .695), .012, .006, "VITRION" if k == 1 else "BRONZIUM", "Y", 20)
+        ring("R2 conversion output aperture", (0, 0, 2.40), .20, .174, .018, "VITRION", "Z", 96)
+        notes.append("fictional electric-input/light-output path visibly labelled")
+    else:
+        front_badge(accent=accent)
+        notes.append("flush identification plate with active-state cue")
+
+    # Add one family-specific visual cue. Its geometry remains within the nominal
+    # envelope, and every energy label remains explicitly conceptual.
+    if target.startswith("CLG-") and target != "CLG-001":
+        if dz > .35 and dx > .20:
+            zc = min(dz * .38, dz - .04)
+            width = min(dx * .30, .30)
+            y = -dy / 2
+            box(f"R2 circuit flow index — {target}", (0, y + .003, zc), (width, .006, .018), "BRONZIUM", .004)
+            cyl(f"R2 service-state cyan mark — {target}", (0, y + .003, zc + .035), .014, .006, "VITRION", "Y", 24)
+            notes.append("thermal-circuit service cue")
+    elif target.startswith("PWR-"):
+        if target != "PWR-TRAY-001" and dz > .25:
+            y = -dy / 2
+            zc = min(dz * .25, dz - .04)
+            for i, mat in enumerate(("VITRION", "BRONZIUM", "VITRION")):
+                cyl(f"R2 electrical state pin — {target}", ((i - 1) * .034, y + .004, zc), .010, .007, mat, "Y", 20)
+            notes.append("three-state electrical service indicator")
+    elif target.startswith("CTL-"):
+        y = -dy / 2
+        zc = min(dz * .23, dz - .04)
+        if dz > .22:
+            for x, mat in ((-.035, "VITRION"), (.035, "BRONZIUM")):
+                ring(f"R2 control-status bezel — {target}", (x, y + .003, zc), .021, .014, .006, "BRONZIUM", "Y", 32)
+                cyl(f"R2 control-status lamp — {target}", (x, y + .003, zc), .013, .005, mat, "Y", 24)
+            notes.append("paired operation and service indicators")
+    elif target.startswith("BIO-"):
+        if dz > .25:
+            y = -dy / 2
+            x = dx * .31
+            zc = min(dz * .16, dz - .035)
+            ring(f"R2 botanical seal — {target}", (x, y + .004, zc), .025, .017, .006, "BRONZIUM", "Y", 40)
+            cyl(f"R2 botanical status point — {target}", (x, y + .004, zc), .014, .006, "HYDRA-R2-BIO", "Y", 24)
+            notes.append("subtle botanical status mark")
+    elif target.startswith("VENT-"):
+        if dz > .20:
+            y = -dy / 2
+            zc = min(dz * .75, dz - .025)
+            for x in (-dx * .24, 0, dx * .24):
+                box(f"R2 airflow datum — {target}", (x, y + .003, zc), (min(.05, dx * .10), .006, .008), "VITRION", .002)
+            notes.append("three airflow datum marks")
+    elif target.startswith("ARC-") and target != "ARC-FLOOR-001":
+        if dz > .25:
+            y = -dy / 2
+            zc = min(dz * .90, dz - .025)
+            box(f"R2 architectural crown reveal — {target}", (0, y + .003, zc), (min(dx * .55, .50), .006, .009), "BRONZIUM", .002)
+            notes.append("upper architectural reveal")
+    elif target.startswith("SEC-"):
+        if dz > .25:
+            y = -dy / 2
+            for zc, mat in ((dz * .60, "VITRION"), (dz * .56, "BRONZIUM")):
+                cyl(f"R2 interlock state — {target}", (dx * .39, y + .004, zc), .018, .007, mat, "Y", 24)
+            notes.append("door interlock state pair")
+    elif target.startswith("DEC-"):
+        if dx > .25 and dz > .25:
+            y = -dy / 2
+            for zc in (.22 * dz, .78 * dz):
+                box(f"R2 mosaic edge glint — {target}", (0, y + .003, zc), (dx * .72, .006, .008), "BRONZIUM", .002)
+            notes.append("paired mosaic frame glints")
+    elif target.startswith("FUR-"):
+        if dz > .35:
+            y = -dy / 2
+            zc = min(dz * .42, dz - .04)
+            box(f"R2 furniture finish line — {target}", (0, y + .003, zc), (dx * .32, .006, .006), "BRONZIUM", .002)
+            notes.append("continuous furniture finish line")
+
+    return "R2: " + "; ".join(notes)
