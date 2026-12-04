@@ -7,6 +7,7 @@ sys.path.insert(0,str(Path(__file__).parent.parent))
 sys.path.insert(0,str(Path(__file__).parent))
 from cse_materials_r6 import canonical_material
 from dimension_fit import fit_scene_to_nominal
+from aesthetic_upgrade import apply_aesthetic_upgrade
 out=Path(sys.argv[sys.argv.index('--')+1]);target=sys.argv[sys.argv.index('--')+2]
 catalog=json.loads(Path(__file__).with_name('catalog.json').read_text())
 rec=next(x for x in catalog['records'] if x['id']==target)
@@ -289,6 +290,7 @@ if target=='BIO-PLANT-001':
  for obj in [o for o in scene.objects if o.type=='MESH']:
   obj.location.z+=.012
   obj.scale.y*=1.0126
+aesthetic_upgrade_note=apply_aesthetic_upgrade(target,M,box,cyl,ring,flange,label,bpy,math)
 envelope_correction=fit_scene_to_nominal(rec,ports,bpy)
 bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();parts=[];coords=[]
 for o in scene.objects:
@@ -297,8 +299,8 @@ for o in scene.objects:
  assert vs and all(math.isfinite(x) for v in vs for x in v)
  coords+=vs;parts.append({'name':o.name,'triangles':len(me.loop_triangles),'materials':[m.name for m in o.data.materials]});ev.to_mesh_clear()
 lo=Vector([min(v[i] for v in coords) for i in range(3)]);hi=Vector([max(v[i] for v in coords) for i in range(3)]);center=(lo+hi)/2;extent=max(hi-lo)
-revision='R5' if target in {'CTL-JBOX-001','BIO-PLANT-001','AET-CONV-001'} else 'R4'
-report={**rec,'revision':revision,'status':'RENDERED_UNREVIEWED','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'envelopeCorrection':envelope_correction,'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','catalog envelope measured','evaluated triangle inventory'],'limitations':'Visual prototype only. Envelope corrections over 1% are deferred and reported for design review; interfaces, mating, function, tolerances and collisions remain unvalidated. Not STEP/CAD or production drawings.'}
+revision=rec.get('requestedRevision',rec['revision'])
+report={**rec,'revision':revision,'status':'RENDERED_UNREVIEWED','actualBoundsM':[list(lo),list(hi)],'actualSizeMm':list((hi-lo)*1000),'envelopeCorrection':envelope_correction,'aestheticUpgrade':aesthetic_upgrade_note,'ports':ports,'parts':parts,'triangles':sum(p['triangles'] for p in parts),'bom':dict(Counter(p['name'].split('.')[0] for p in parts)),'validationEvidence':['finite evaluated vertices','catalog envelope measured','evaluated triangle inventory'],'limitations':'Visual prototype only. Envelope corrections over 1% are deferred and reported for design review; interfaces, mating, function, tolerances and collisions remain unvalidated. Not STEP/CAD or production drawings.'}
 (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 # Nominal vs measured dimension sheet, not a manufacturing drawing.
 dim=report['actualSizeMm'];esc=html.escape

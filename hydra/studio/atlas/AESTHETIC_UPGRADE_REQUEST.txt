@@ -1,0 +1,41 @@
+HYDRA — NOUVELLE CAMPAGNE D’UPGRADE ESTHÉTIQUE
+Date : 4 décembre 2026
+Périmètre : totalité des 30 assets générés recensés dans batch01 et batch02 du catalogue Atlas.
+
+Chaque asset est regénéré à la révision indiquée dans catalog.json::requestedRevision. Le générateur applique une passe esthétique dédiée par identifiant : lisibilité de la fonction, hiérarchie des matériaux, détails attachés, fixations, joints, commandes et repères. Les objets fictifs AET restent explicitement des concepts visuels.
+
+La campagne produit, pour chaque asset, le fichier Blender, les vues hero/front/top en 1920 × 1080, la fiche d’enveloppe et le rapport de contrôle. Les rendus doivent ensuite être examinés visuellement. Le statut reste GENERATION_PENDING_ARTISTIC_REVIEW / RENDERED_UNREVIEWED jusqu’à cette revue.
+
+Cette opération ne vaut pas validation d’interface, d’assemblage, de fonctionnement, de tolérances ni de fabrication. Les 15 références déjà séparées dans le catalogue ne font pas partie des 30 enregistrements de l’Atlas et ne sont pas déclarées traitées par cette campagne.
+
+Assets et révisions demandées :
+- ARC-WALL-001 — R6
+- ARC-FLOOR-001 — R6
+- ARC-DOOR-001 — R6
+- ARC-STAIR-001 — R5
+- ARC-ARCH-001 — R5
+- CLG-PUMP-001 — R6
+- CLG-VALVE-001 — R6
+- CLG-TANK-001 — R6
+- CLG-HX-001 — R7
+- CLG-TEE-001 — R5
+- CLG-RED-001 — R5
+- CLG-SUPPORT-001 — R5
+- PWR-CAB-001 — R6
+- PWR-TRAY-001 — R5
+- PWR-ISO-001 — R5
+- CTL-CONSOLE-001 — R7
+- CTL-JBOX-001 — R6
+- BIO-PLANTER-001 — R7
+- BIO-FILTER-001 — R5
+- FUR-TABLE-001 — R6
+- FUR-CHAIR-001 — R5
+- VENT-GRILLE-001 — R6
+- VENT-DUCT-001 — R5
+- SEC-SAS-001 — R5
+- DEC-MOSAIC-001 — R5
+- AET-CORE-001 — R5
+- AET-CONV-001 — R6
+- BIO-PLANT-001 — R6
+- ARC-LIFT-001 — R5
+- ARC-RAIL-001 — R5

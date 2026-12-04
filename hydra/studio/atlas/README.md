@@ -17,3 +17,6 @@ Les dessins SVG restent des rectangles d'enveloppe, pas des plans industriels. L
 Statuts distincts: PLANNED, CODED, RENDERED_UNREVIEWED, REVIEWED, USER_ACCEPTED. Un succès GitHub ne signifie pas une acceptation. Objectif dimensionnel 0,5 mm pour interfaces nominales définies; toute différence est à signaler. Aucun assemblage général ou décimation avant validation. Aucun changement de WARP. STEP uniquement à partir de véritables solides CAO.
 ## Prochains lots
 Raccords et supports, circulation verticale, réseaux auxiliaires, instrumentation, sécurité, végétation, mosaïques, mobilier et représentations abstraites du système énergétique fictif.
+
+## Nouvelle séquence esthétique — 30 assets (4 décembre 2026)
+La campagne `HYDRA-AESTHETIC-2026-12-04-30` reprend les 30 enregistrements des lots batch01 et batch02. Elle ajoute une passe dédiée par asset, puis produit trois vues 1920×1080 et un fichier Blender contrôlé par réouverture. Les révisions demandées sont dans `catalog.json::requestedRevision`; l'avancement et les défauts visuels restent à consigner après examen réel des rendus. La séquence n'inclut pas les 15 références déjà suivies séparément et ne vaut aucune acceptation pour assemblage.
