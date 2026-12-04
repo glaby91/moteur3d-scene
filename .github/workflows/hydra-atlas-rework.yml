@@ -2,14 +2,7 @@ name: HYDRA priority asset rework
 on:
   push:
     branches: [feature/hydra-01-master]
-    paths:
-      - hydra/studio/atlas/REWORK_REQUEST.txt
-      - hydra/studio/atlas/batch01.py
-      - hydra/studio/atlas/batch02.py
-      - hydra/studio/atlas/dimension_fit.py
-      - hydra/studio/atlas/audit_saved_asset.py
-      - hydra/studio/cse_materials_r6.py
-      - .github/workflows/hydra-atlas-rework.yml
+    paths: [hydra/studio/atlas/REWORK_REQUEST.txt]
   workflow_dispatch:
 jobs:
   asset:

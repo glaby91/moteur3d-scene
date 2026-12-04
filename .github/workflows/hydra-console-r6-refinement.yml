@@ -1,0 +1,23 @@
+name: HYDRA console R6 refinement
+on:
+  push:
+    branches: [feature/hydra-01-master]
+    paths:
+      - hydra/studio/atlas/CONSOLE_R6_REFINEMENT_REQUEST.txt
+      - hydra/studio/atlas/batch01.py
+  workflow_dispatch:
+jobs:
+  console:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y blender
+      - run: python3 -m py_compile hydra/studio/atlas/batch01.py hydra/studio/atlas/dimension_fit.py hydra/studio/atlas/audit_saved_asset.py hydra/studio/cse_materials_r6.py
+      - run: blender --background --python-exit-code 1 --python hydra/studio/atlas/batch01.py -- "$PWD/atlas-output" CTL-CONSOLE-001
+      - run: blender --background --python-exit-code 1 --python hydra/studio/atlas/audit_saved_asset.py -- "$PWD/atlas-output" CTL-CONSOLE-001
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-CTL-CONSOLE-001-R6-refined
+          path: atlas-output/
+          if-no-files-found: error

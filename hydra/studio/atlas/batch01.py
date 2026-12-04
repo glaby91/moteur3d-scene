@@ -162,10 +162,12 @@ elif target=='CTL-CONSOLE-001':
  for j in range(12):
   h=.035+.11*(.5+.5*math.sin(j*.78))
   bar=box('Screen chart trace',(-.42+j*.075,.216,.875+h/2),(.026,.006,h),'INOX-D',.002);bar.data.materials.clear();bar.data.materials.append(glow)
+ control_pad=box('Integrated operator control pad',(0,-.14,.731),(1.18,.36,.018),'INOX-D',.012);control_pad.data.materials[0]=screen
  for x in (-.42,-.14,.14,.42):
-  cyl('Physical operator key',(x,-.28,.729),.024,.025,'CERAM-X')
-  ring('Key bronze bezel',(x,-.28,.742),.031,.024,.012,'BRONZIUM')
- label('Console identification','CSE / SUPERVISION',(0,-.427,.61),.035)
+  cyl('Physical operator key',(x,-.28,.754),.024,.022,'CERAM-X')
+  ring('Key bronze bezel',(x,-.28,.765),.031,.024,.010,'BRONZIUM')
+ bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=.027,location=(.52,-.13,.758));trackball=bpy.context.object;trackball.name='Physical operator trackball';trackball.data.materials.append(M['BRONZIUM'])
+ ring('Trackball bezel',(.52,-.13,.744),.049,.030,.012,'INOX-D')
  port('DATA',[0,.35,.2],[0,1,0],'CTL',None)
 elif target=='BIO-PLANTER-001':
  # The bed is intentionally lower so foliage occupies the remaining envelope.

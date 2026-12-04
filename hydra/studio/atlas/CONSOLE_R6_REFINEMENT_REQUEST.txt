@@ -1,0 +1,4 @@
+HYDRA console refinement — 2026-12-04
+Asset: CTL-CONSOLE-001 R6
+Remove the unsupported front inscription; integrate the operator controls and trackball on a physical control pad.
+Generate the Blender master, hero/front/top 1080p renders, envelope sheet, and reopen/audit report.
