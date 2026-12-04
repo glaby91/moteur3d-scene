@@ -34,6 +34,13 @@ tr=n.new('ShaderNodeBsdfTransparent');mix=n.new('ShaderNodeMixShader');mix.input
 box('Independent black projector pedestal',(0,0,.065),(1.3,.85,.13),black)
 box('Polished optical top',(0,0,.135),(1.27,.82,.018),top)
 bpy.ops.mesh.primitive_cylinder_add(vertices=192,radius=.13,depth=.008,location=(0,0,.149));o=bpy.context.object;o.name='Recessed luminous projector aperture';o.data.materials.append(cyan)
+# R2: an open bronze cradle rises from the pedestal around the four independent crystals.
+cradle_posts=[(-.61,0),(.61,0),(0,-.39),(0,.39)]
+for i,(x,y) in enumerate(cradle_posts):
+ line('R2 pedestal-anchored crystal cradle post %02d'%i,[[(x,y,.145),(x,y,2.13)]],.0055,edge)
+for z in (.19,.66,1.22,1.72,2.13):
+ rail=[(.61*math.cos(math.tau*j/128),.39*math.sin(math.tau*j/128),z) for j in range(129)]
+ line('R2 continuous oval crystal cradle rail', [rail], .0036, black)
 # Layout inferred from reference; dimensions in metres are provisional.
 layout=[(-.22,.02,1.65,.29,.43),(-.51,.12,.98,.20,.25),(.40,.16,1.25,.24,.34),(.05,-.13,.53,.23,.29)]
 for i,(x,y,z,r,h) in enumerate(layout):
@@ -86,13 +93,23 @@ for i,(x,y,z,r,h) in enumerate(layout):
  ramp=n.new('ShaderNodeMapRange');ramp.inputs['To Min'].default_value=.55;ramp.inputs['To Max'].default_value=.97;l.new(noise.outputs['Fac'],ramp.inputs['Value']);l.new(ramp.outputs[0],mx.inputs[0]);l.new(p.outputs[0],mx.inputs[1]);l.new(tr.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n.get('Material Output').inputs[0])
  o=mesh('Organic fracture membranes',sheets,sf,veil);o.parent=root
  root.rotation_euler=(.08*i,.12*(-1)**i,.22*i);root.keyframe_insert(data_path='rotation_euler',frame=1);root.rotation_euler.z+=math.radians(12 if i%2 else -9);root.keyframe_insert(data_path='rotation_euler',frame=241)
+ # A retaining hoop follows the lower third of each crystal; a fine tether reaches the outer cradle.
+ scene=bpy.context.scene;scene.frame_set(1);bpy.context.view_layer.update()
+ lower_z=v[N+1][2];collar_z=lower_z+h*.26;collar_radius=r*.42
+ collar=[(collar_radius*math.cos(math.tau*j/64),collar_radius*math.sin(math.tau*j/64),collar_z) for j in range(65)]
+ line('R2 crystal retaining hoop %02d'%(i+1),[collar],.0045,edge,root)
+ contact=root.matrix_world@Vector((0,0,collar_z))
+ post=min(cradle_posts,key=lambda p:(p[0]-contact.x)**2+(p[1]-contact.y)**2)
+ direction=Vector((post[0]-contact.x,post[1]-contact.y,0)).normalized()
+ tip=contact+direction*collar_radius*1.04
+ line('R2 pedestal-to-crystal support tether %02d'%(i+1),[(post[0],post[1],contact.z),tuple(tip)],.0032,black)
 scene=bpy.context.scene;scene.frame_set(1);scene.frame_end=241
 # Genuine evaluated mesh inventory, excluding studio.
 dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update();parts=[]
 for o in scene.objects:
  if o.type not in ('MESH','CURVE'):continue
  ev=o.evaluated_get(dg);m=ev.to_mesh();m.calc_loop_triangles();assert len(m.vertices)>0 and all(math.isfinite(c) for v in m.vertices for c in v.co);parts.append({'name':o.name,'triangles':len(m.loop_triangles)});ev.to_mesh_clear()
-(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-C01','revision':'R4','status':'UNREVIEWED','crystals':4,'layoutM':layout,'pedestalM':[1.3,.85,.144],'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; fictional suspension; no collision or visual acceptance yet; procedural material and line art.'},indent=2))
+(out/'report.json').write_text(json.dumps({'id':'CSE-LUMINA-C01','revision':'R5','status':'UNREVIEWED','crystals':4,'layoutM':layout,'pedestalM':[1.3,.85,.144],'supportFrameM':{'width':1.22,'depth':.78,'height':2.13,'tethers':4},'parts':parts,'triangles':sum(p['triangles'] for p in parts),'limits':'Provisional dimensions; open visual cradle and tethers are illustrative supports; no mechanical contact validation or visual acceptance yet; procedural material and line art.'},indent=2))
 ground=material('Studio dark floor',(.075,.085,.09),.28)
 box('Studio ground',(0,0,-.045),(12,12,.08),ground)
 def area(name,p,t,power,size,color):
