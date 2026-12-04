@@ -13,4 +13,4 @@ Vague B couvre les 15 entrées catalog.json::existing : CLG-001, PIPE-ELBOW-001,
 
 Les AET, PHOTON-CAP et LUMINA restent des concepts visuels fictifs ; cette séquence ne valide ni fonction, ni raccordement, ni performance énergétique, ni fabrication.
 
-Relance finale de la vague A après le smoke R2, les correctifs de surface et l’alignement des 30 requestedRevision sur les révisions R2 : régénérer les 30 assets de l’Atlas sur la branche avec les styles R2 validés. Examiner manuellement hero/front/top; conserver l’état non accepté tant que la revue n’est pas faite.
+Relance finale de la vague A après l’alignement des 30 requestedRevision sur les révisions R2 et la correction d’ancrage des détails : régénérer les 30 assets de l’Atlas sur la branche avec les styles R2 validés. Les badges ne sont créés que lorsque leur emprise repose sur une vraie surface de l’objet. Examiner manuellement hero/front/top; conserver l’état non accepté tant que la revue n’est pas faite.
