@@ -106,3 +106,15 @@ La vague A de la nouvelle séquence vient d’être lancée pour les 30 assets d
 
 
 Résultat de la vague R1 : 15/15 sources séparées examinées, 0/15 au seuil 9/10. PC-06 (R8 prototype) compte 587 996 triangles et 100/100 contrôles géométriques internes; ces contrôles ne valident ni la fonction, ni l’assemblage, ni les performances. Le job rotor initial a échoué à cause du débruiteur absent du runner, mais le rendu dédié R8E a réussi.
+
+
+## Contrôle visuel R2 — smoke final
+
+Le 4 décembre 2026, j’ai ouvert et examiné les vues 1080p finales des deux assets smoke, puis contrôlé le fichier .blend sauvegardé et le rapport d’audit. Les deux audits confirment le recomptage des triangles et l’enveloppe nominale; ces résultats ne constituent pas une validation fonctionnelle ou de fabrication.
+
+| Asset | Note R2 | Avis | Contrôle visuel |
+|---|---:|---|---|
+| ARC-WALL-001 | 8/10 | REWORK_REQUIRED | Les quatre cassettes émaillées, leurs halos bronze et les lignes ion-glass donnent enfin un rythme lisible à la façade. Les larges surfaces claires restent très vides et l’intégration au bâti n’est pas montrée. |
+| AET-CONV-001 | 8/10 | REWORK_REQUIRED | Le cœur lumineux, les anneaux et les deux mentions « ELECTRIC IN » / « LIGHT OUT » rendent le principe fictif compréhensible. Il reste un concept visuel : aucun mécanisme de conversion réel n’est démontré. |
+
+Aucun des deux assets n’est accepté pour assemblage. La revue manuelle des 30 rendus de la vague complète reste à faire.
