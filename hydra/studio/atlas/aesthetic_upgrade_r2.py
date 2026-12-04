@@ -23,8 +23,8 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
     if not (dx > 0 and dy > 0 and dz > 0):
         raise ValueError(f"Invalid HYDRA envelope for {target}: {dims}")
 
-    # Anchor additions to the current visible surface, since nominal envelopes
-    # do not include every existing rail, screw, or trim detail.
+    # Measure the actual front face at each detail position. A nominal global
+    # front Y can put badges in open doorways or above sparse furniture frames.
     from mathutils import Vector
     bpy.context.view_layer.update()
     front_y_values = [
@@ -34,6 +34,32 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
         for corner in obj.bound_box
     ]
     surface_front_y = min(front_y_values) if front_y_values else -dy / 2
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    ray_direction = Vector((0.0, 1.0, 0.0))
+    ray_origin_y = surface_front_y - max(0.10, dy * 0.10)
+    ray_distance = max(2.0, dy + 1.5)
+
+    def front_surface_at(x, z):
+        origin = Vector((x, ray_origin_y, z))
+        hit, location, _normal, _face, obj, _matrix = bpy.context.scene.ray_cast(
+            depsgraph, origin, ray_direction, distance=ray_distance
+        )
+        if not hit or obj is None or obj.type != "MESH" or obj.get("visual_only"):
+            return None
+        return float(location.y)
+
+    def flat_detail_y(x, z, width, height=0.0, depth=0.006, tolerance=0.015):
+        # Require mesh support across the full badge footprint before adding it.
+        samples = []
+        for ox in (-0.40, 0.0, 0.40):
+            for oz in ((-0.35, 0.0, 0.35) if height > 0 else (0.0,)):
+                y = front_surface_at(x + ox * width, z + oz * height)
+                if y is None:
+                    return None
+                samples.append(y)
+        if max(samples) - min(samples) > tolerance:
+            return None
+        return sorted(samples)[len(samples) // 2] + depth * 0.5 - 0.001
 
     enamel = bpy.data.materials.new("HYDRA R2 deep enamel")
     enamel.diffuse_color = (.018, .055, .068, 1)
@@ -74,10 +100,12 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
         if w < .075 or h > dz * .40:
             return False
         t = min(.012, max(.004, dy * .025))
-        yfront = surface_front_y if front is None else front
         zc = max(h / 2 + .006, dz * .13) if z is None else z
         zc = min(dz - h / 2 - .003, zc)
-        if zc <= h / 2 or yfront > -t / 2:
+        if zc <= h / 2:
+            return False
+        yfront = flat_detail_y(x, zc, w, h, t) if front is None else front
+        if yfront is None or yfront > -t / 2:
             return False
         box(f"R2 HYDRA enamel ID plate — {target}", (x, yfront + t / 2, zc), (w, t, h), "HYDRA-R2-ENAMEL", .006)
         box(f"R2 bronze index line — {target}", (x, yfront - .0001, zc + h * .31), (w * .72, .001, max(.003, h * .07)), "BRONZIUM", .001)
@@ -104,7 +132,7 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
         txt.rotation_euler = (0, 0, 0)
         notes.append("surface datum, inlaid index and wayfinding points")
     elif target == "AET-CORE-001":
-        front_badge(z=.24, width=.48, height=.105, front=surface_front_y, caption="LUMEN CORE", accent="VITRION")
+        front_badge(z=.24, width=.48, height=.105, caption="LUMEN CORE", accent="VITRION")
         for z in (.72, 1.15, 4.85, 5.28):
             ring("R2 restrained optical crown tracer", (0, 0, z), .98, .967, .008, "VITRION", "Z", 128)
         notes.append("optical-concept identity and restrained crown tracers")
@@ -134,8 +162,8 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
                 label("R2 cassette series marking", "H / 03", (0, surface_front_y - .0001, z + .12), .060)
         notes.append("four art-deco enamel cassettes with bronze halos and ion-glass details")
     else:
-        front_badge(accent=accent)
-        notes.append("flush identification plate with active-state cue")
+        badge_added = front_badge(accent=accent)
+        notes.append("surface-attached identification plate with active-state cue" if badge_added else "identification plate omitted where the surface does not support it")
 
     # Add one family-specific visual cue. Its geometry remains within the nominal
     # envelope, and every energy label remains explicitly conceptual.
