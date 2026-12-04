@@ -41,7 +41,7 @@ Dalle continue, cage ascenseur jusqu'au plafond, deux appliques verticales et de
 
 ### V17.647 — maître détaillé, suspentes et façade vitrée
 
-Le relief maître de 2 195 760 triangles est réduit à 131 736 triangles avec préservation des UV et des détails de gravure. La plaque et ses quatre boulons disparaissent ; deux câbles fins retiennent l’emblème à la traverse métallique. Cinquante-trois petites lentilles émissives suivent les plumes des ailes et de la queue. Les panneaux, bandes décoratives et le personnage de la travée centrale sont retirés, puis neuf vitrages sont ajoutés dans la trame existante. Le workflow natif reconstruit le BVH et l’index optique avant publication. [Rapport V17.647](docs/V17.647-master-mockingjay.md).
+Le relief maître de 2 195 760 triangles est réduit à 65 870 triangles avec préservation des UV et des détails de gravure, sous le budget natif de 80 000 faces par maillage. La plaque et ses quatre boulons disparaissent ; deux câbles fins retiennent l’emblème à la traverse métallique. Cinquante-trois petites lentilles émissives suivent les plumes des ailes et de la queue. Les panneaux, bandes décoratives et le personnage de la travée centrale sont retirés, puis neuf vitrages sont ajoutés dans la trame existante. Le workflow natif reconstruit le BVH et l’index optique avant publication. [Rapport V17.647](docs/V17.647-master-mockingjay.md).
 
 ### V17.646 — emblème bronze visible
 

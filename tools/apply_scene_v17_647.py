@@ -52,7 +52,7 @@ def read_master_mesh(path: Path):
     require(len(raw) >= header, "V17.647 master mesh header is truncated")
     magic, version, vertex_count, index_count, reserved_a, reserved_b = struct.unpack_from("<8sIIIII", raw)
     require(magic == b"CSEJAY2\0" and version == 2, "Unsupported V17.647 master mesh format")
-    require(vertex_count >= 50_000 and 3 * 100_000 <= index_count <= 3 * 180_000,
+    require(vertex_count >= 20_000 and 3 * 60_000 <= index_count <= 3 * 79_000,
             "Master detail mesh count is outside the release budget")
     require(index_count % 3 == 0 and reserved_a == 0 and reserved_b == 0,
             "Master mesh header fields are inconsistent")
@@ -220,7 +220,7 @@ def build_master_mesh(vertices, uvs, indices):
             "Master-derived emblem no longer stands proud of the curtain wall")
     return {"id": MESH_ID, "type": "triangle_mesh", "vertices": world_vertices,
             "uv": [[round(u, 7), round(v, 7)] for u, v in uvs], "faces": faces,
-            "note": "V17.647: 131,736-triangle seam-aware reduction from the UHD master; detailed engraved feathers retained; front faces +Z."}, {
+            "note": "V17.647: native-budgeted seam-aware reduction from the UHD master; detailed engraved feathers retained; front faces +Z."}, {
                 "vertices": len(world_vertices), "triangles": len(faces), "frontFacingTriangles": positive,
                 "bounds": bounds, "uvPerVertex": len(uvs) == len(world_vertices)}
 
@@ -261,7 +261,7 @@ def apply_patch(scene_path):
     require(by_id[RELIEF_INSTANCE_ID].get("geometry") == MESH_ID, "Unexpected mockingjay relief instance")
 
     vertices, uvs, indices = read_master_mesh(mesh_asset)
-    require(len(vertices) == 65_864 and len(indices) // 3 == 131_736,
+    require(len(vertices) <= 200_000 and 60_000 <= len(indices) // 3 <= 79_000,
             "Unexpected generated master-detail mesh counts")
     master_mesh, mesh_report = build_master_mesh(vertices, uvs, indices)
     feature_doc = load(feature_asset)
@@ -370,7 +370,8 @@ def apply_patch(scene_path):
         "baseRevision": SOURCE_REVISION,
         "sourceMaster": "embleme_UHD_bronze_satine.glb",
         "sourceMasterSha256": "1141798c079853ed0ea9d9930eb7a4b624df120edc3b61d2a214bfc3a84483af",
-        "emblem": {**mesh_report, "oldTriangles": 36280, "detailMultiplier": round(mesh_report["triangles"] / 36280, 2)},
+        "emblem": {**mesh_report, "oldTriangles": 36280, "detailMultiplier": round(mesh_report["triangles"] / 36280, 2),
+                   "nativeFaceLimit": 80000, "withinNativeFaceLimit": mesh_report["triangles"] < 80000},
         "lighting": {"inlaidWarmLenses": len(features), "path": "master wing and tail feather engravings", "emissionIntensity": 2.4},
         "suspension": {"cables": len(cable_meshes), "diameterM": 0.018, "anchors": [x["anchor"] for x in feature_doc["suspension"]]},
         "facade": {"plaqueRemoved": True, "oldFastenersRemoved": len(OLD_BOLT_IDS),

@@ -208,7 +208,7 @@ def main():
 
     geometry = load(root / "geometry/v17_645-mockingjay.json")["meshes"]
     objects_by_id = {m["id"]: m for m in geometry}
-    bird = mesh_object("Geai moqueur maître — 131 736 triangles", objects_by_id["v645_mockingjay_relief"], bronze, smooth=True)
+    bird = mesh_object("Geai moqueur maître — 65 870 triangles", objects_by_id["v645_mockingjay_relief"], bronze, smooth=True)
     mesh_object("53 lentilles incrustées", objects_by_id["v647_mockingjay_led_inlays"], bronze_lens, smooth=True)
     mesh_object("Suspente acier gauche", objects_by_id["v647_mockingjay_suspension_left"], steel)
     mesh_object("Suspente acier droite", objects_by_id["v647_mockingjay_suspension_right"], steel)
