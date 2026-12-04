@@ -16,5 +16,5 @@ V17.647 repart de l’emblème maître bronze satiné. La plaque est retirée, l
 
 ## V17.648 — constellation lumineuse
 
-Le relief maître, ses deux suspentes et la façade vitrée restent inchangés. La nouvelle carte est raycastée sur les sillons du master et ajoute une constellation dense de lentilles intégrées, plus des accents plus grands et plus brillants. Le workflow publie la révision après compilation native, régénération BVH/Z Reflect, vérification des 29 vues et validation de l’archive.
+Le relief maître, ses deux suspentes et la façade vitrée restent inchangés. La nouvelle carte est raycastée sur les sillons du master et ajoute une constellation de 160 lentilles intégrées, dont 15 accents plus grands et plus brillants. Le workflow a publié cette révision après compilation native, régénération BVH/Z Reflect, vérification des 29 vues et validation de l’archive.
 
