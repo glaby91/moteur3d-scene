@@ -23,3 +23,8 @@ La première revue des rendus de CLG-001, PIPE-ELBOW-001, ARC-COLUMN-001, FUR-BE
 5. Conserver `acceptedForAssembly=false` partout jusqu’à validation explicite.
 
 Les AET, PHOTON-CAP et LUMINA représentent des concepts fictifs. Aucun fonctionnement ni rendement électrique/lumineux n’est démontré.
+
+
+### Correctifs issus du contrôle visuel R2
+
+Le premier smoke a révélé que plusieurs repères de face étaient cachés derrière les lisses déjà présentes. La passe R2 a donc été reprise avant la vague complète : les ajouts se calent maintenant sur la surface réelle du maillage; la façade ARC-WALL reçoit quatre cassettes émaillées contrastées avec halos bronze et détails ion-glass; le convertisseur porte des mentions plus lisibles « ELECTRIC IN » et « LIGHT OUT ». Le parseur accepte les enveloppes en objet, liste ou chaîne. Les aperçus locaux de ces deux assets conservent leur enveloppe nominale après audit. Une nouvelle exécution de smoke en rendu final précède la vague Atlas.
