@@ -2,7 +2,7 @@
 
 Ce dépôt contient les données de la scène civique de référence de V17 : géométrie, instances, matériaux, textures et caméras. Il ne contient aucun exécutable ni code du moteur.
 
-> **Branche active de la scène :** `main`. La dernière scène publiée est V17.647 ; la révision `feature/v17.648-mockingjay-sparkle-001` densifie les lumières du Geai moqueur. Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
+> **Branche active de la scène :** `main`. La dernière scène publiée est V17.648 : le Geai moqueur détaillé est suspendu devant la façade vitrée et dessiné par 160 points lumineux. Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
 
 ## Révision publiée
 
