@@ -7,3 +7,5 @@ R3 organic optical corrections.
 R4 optical correction.
 
 R5 retry: preserve the crystal ring vertex count for lower retaining hoops; run the latest R5 source and verify all three saved review renders.
+
+R5 retry 2: pass the tether polyline as one path object to the line helper and rerun the three views.
