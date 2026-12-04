@@ -23,6 +23,18 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
     if not (dx > 0 and dy > 0 and dz > 0):
         raise ValueError(f"Invalid HYDRA envelope for {target}: {dims}")
 
+    # Anchor additions to the current visible surface, since nominal envelopes
+    # do not include every existing rail, screw, or trim detail.
+    from mathutils import Vector
+    bpy.context.view_layer.update()
+    front_y_values = [
+        (obj.matrix_world @ Vector(corner)).y
+        for obj in bpy.context.scene.objects
+        if obj.type == "MESH" and not obj.get("visual_only")
+        for corner in obj.bound_box
+    ]
+    surface_front_y = min(front_y_values) if front_y_values else -dy / 2
+
     enamel = bpy.data.materials.new("HYDRA R2 deep enamel")
     enamel.diffuse_color = (.018, .055, .068, 1)
     enamel.use_nodes = True
@@ -41,6 +53,17 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
     bp.inputs["Roughness"].default_value = .34
     M["HYDRA-R2-BIO"] = bio
 
+    ion = bpy.data.materials.new("HYDRA R2 ion glass")
+    ion.diffuse_color = (.012, .34, .46, 1)
+    ion.use_nodes = True
+    ip = ion.node_tree.nodes.get("Principled BSDF")
+    ip.inputs["Base Color"].default_value = (.012, .34, .46, 1)
+    ip.inputs["Metallic"].default_value = .22
+    ip.inputs["Roughness"].default_value = .20
+    ip.inputs["Emission Color"].default_value = (.01, .52, .76, 1)
+    ip.inputs["Emission Strength"].default_value = 1.35
+    M["HYDRA-R2-ION"] = ion
+
     def front_badge(x=0.0, z=None, front=None, width=None, height=None, caption=None, accent=None):
         """A low profile ID plate and two flush retaining fasteners."""
         if dz < .16:
@@ -51,7 +74,7 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
         if w < .075 or h > dz * .40:
             return False
         t = min(.012, max(.004, dy * .025))
-        yfront = -dy / 2 if front is None else front
+        yfront = surface_front_y if front is None else front
         zc = max(h / 2 + .006, dz * .13) if z is None else z
         zc = min(dz - h / 2 - .003, zc)
         if zc <= h / 2 or yfront > -t / 2:
@@ -81,18 +104,35 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
         txt.rotation_euler = (0, 0, 0)
         notes.append("surface datum, inlaid index and wayfinding points")
     elif target == "AET-CORE-001":
-        front_badge(z=.24, width=.48, height=.105, front=-dy / 2 + .015, caption="LUMEN CORE", accent="VITRION")
+        front_badge(z=.24, width=.48, height=.105, front=surface_front_y, caption="LUMEN CORE", accent="VITRION")
         for z in (.72, 1.15, 4.85, 5.28):
             ring("R2 restrained optical crown tracer", (0, 0, z), .98, .967, .008, "VITRION", "Z", 128)
         notes.append("optical-concept identity and restrained crown tracers")
     elif target == "AET-CONV-001":
-        for x, name, cap in ((-.91, "ELECTRIC IN", "E >"), (.91, "LIGHT OUT", "L >")):
-            box(f"R2 conversion path legend — {name}", (x, -.151, .78), (.205, .012, .15), "HYDRA-R2-ENAMEL", .008)
-            label(f"R2 conversion path text — {name}", cap, (x, -.158, .77), .024)
+        for x, name in ((-.91, "ELECTRIC IN"), (.91, "LIGHT OUT")):
+            box(f"R2 conversion path legend — {name}", (x, -.151, .78), (.34, .012, .15), "HYDRA-R2-ENAMEL", .008)
+            path_text = label(f"R2 conversion path text — {name}", name, (x, -.158, .77), .032)
+            path_text.data.materials.clear()
+            path_text.data.materials.append(M["HYDRA-R2-ION"])
             for k in range(3):
                 cyl(f"R2 conversion path state — {name}", (x + (k - 1) * .048, -.157, .695), .012, .006, "VITRION" if k == 1 else "BRONZIUM", "Y", 20)
         ring("R2 conversion output aperture", (0, 0, 2.40), .20, .174, .018, "VITRION", "Z", 96)
         notes.append("fictional electric-input/light-output path visibly labelled")
+    elif target == "ARC-WALL-001":
+        for i in range(1, 5):
+            z = .375 + i * .75
+            box(f"R2 art-deco enamel cassette {i + 1:02d}", (0, surface_front_y + .007, z), (.54, .014, .48), "HYDRA-R2-ENAMEL", .012)
+            for x in (-.25, .25):
+                box(f"R2 cassette bronze stile {i + 1:02d}", (x, surface_front_y + .001, z), (.009, .002, .40), "BRONZIUM", .002)
+            box(f"R2 cassette cyan light guide {i + 1:02d}", (0, surface_front_y + .001, z), (.025, .002, .32), "HYDRA-R2-ION", .004)
+            ring(f"R2 cassette bronze halo {i + 1:02d}", (0, surface_front_y + .003, z), .145, .132, .006, "BRONZIUM", "Y", 72)
+            ring(f"R2 cassette ion-glass tracer {i + 1:02d}", (0, surface_front_y + .002, z), .108, .100, .004, "HYDRA-R2-ION", "Y", 72)
+            cyl(f"R2 cassette luminous nucleus {i + 1:02d}", (0, surface_front_y + .004, z), .039, .008, "HYDRA-R2-ION", "Y", 48)
+            for dz_local in (-.17, .17):
+                cyl(f"R2 cassette flush bronze pin {i + 1:02d}", (0, surface_front_y + .001, z + dz_local), .012, .002, "BRONZIUM", "Y", 24)
+            if i == 2:
+                label("R2 cassette series marking", "H / 03", (0, surface_front_y - .0001, z + .12), .060)
+        notes.append("four art-deco enamel cassettes with bronze halos and ion-glass details")
     else:
         front_badge(accent=accent)
         notes.append("flush identification plate with active-state cue")
@@ -103,19 +143,19 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
         if dz > .35 and dx > .20:
             zc = min(dz * .38, dz - .04)
             width = min(dx * .30, .30)
-            y = -dy / 2
+            y = surface_front_y
             box(f"R2 circuit flow index — {target}", (0, y + .003, zc), (width, .006, .018), "BRONZIUM", .004)
             cyl(f"R2 service-state cyan mark — {target}", (0, y + .003, zc + .035), .014, .006, "VITRION", "Y", 24)
             notes.append("thermal-circuit service cue")
     elif target.startswith("PWR-"):
         if target != "PWR-TRAY-001" and dz > .25:
-            y = -dy / 2
+            y = surface_front_y
             zc = min(dz * .25, dz - .04)
             for i, mat in enumerate(("VITRION", "BRONZIUM", "VITRION")):
                 cyl(f"R2 electrical state pin — {target}", ((i - 1) * .034, y + .004, zc), .010, .007, mat, "Y", 20)
             notes.append("three-state electrical service indicator")
     elif target.startswith("CTL-"):
-        y = -dy / 2
+        y = surface_front_y
         zc = min(dz * .23, dz - .04)
         if dz > .22:
             for x, mat in ((-.035, "VITRION"), (.035, "BRONZIUM")):
@@ -124,7 +164,7 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
             notes.append("paired operation and service indicators")
     elif target.startswith("BIO-"):
         if dz > .25:
-            y = -dy / 2
+            y = surface_front_y
             x = dx * .31
             zc = min(dz * .16, dz - .035)
             ring(f"R2 botanical seal — {target}", (x, y + .004, zc), .025, .017, .006, "BRONZIUM", "Y", 40)
@@ -132,32 +172,32 @@ def apply_aesthetic_upgrade_r2(target, rec, M, box, cyl, ring, label, bpy, math)
             notes.append("subtle botanical status mark")
     elif target.startswith("VENT-"):
         if dz > .20:
-            y = -dy / 2
+            y = surface_front_y
             zc = min(dz * .75, dz - .025)
             for x in (-dx * .24, 0, dx * .24):
                 box(f"R2 airflow datum — {target}", (x, y + .003, zc), (min(.05, dx * .10), .006, .008), "VITRION", .002)
             notes.append("three airflow datum marks")
     elif target.startswith("ARC-") and target != "ARC-FLOOR-001":
         if dz > .25:
-            y = -dy / 2
+            y = surface_front_y
             zc = min(dz * .90, dz - .025)
             box(f"R2 architectural crown reveal — {target}", (0, y + .003, zc), (min(dx * .55, .50), .006, .009), "BRONZIUM", .002)
             notes.append("upper architectural reveal")
     elif target.startswith("SEC-"):
         if dz > .25:
-            y = -dy / 2
+            y = surface_front_y
             for zc, mat in ((dz * .60, "VITRION"), (dz * .56, "BRONZIUM")):
                 cyl(f"R2 interlock state — {target}", (dx * .39, y + .004, zc), .018, .007, mat, "Y", 24)
             notes.append("door interlock state pair")
     elif target.startswith("DEC-"):
         if dx > .25 and dz > .25:
-            y = -dy / 2
+            y = surface_front_y
             for zc in (.22 * dz, .78 * dz):
                 box(f"R2 mosaic edge glint — {target}", (0, y + .003, zc), (dx * .72, .006, .008), "BRONZIUM", .002)
             notes.append("paired mosaic frame glints")
     elif target.startswith("FUR-"):
         if dz > .35:
-            y = -dy / 2
+            y = surface_front_y
             zc = min(dz * .42, dz - .04)
             box(f"R2 furniture finish line — {target}", (0, y + .003, zc), (dx * .32, .006, .006), "BRONZIUM", .002)
             notes.append("continuous furniture finish line")
