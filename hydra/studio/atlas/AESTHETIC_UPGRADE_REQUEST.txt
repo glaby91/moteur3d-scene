@@ -12,3 +12,5 @@ Après génération, examiner manuellement hero/front/top de chaque fichier sauv
 Vague B couvre les 15 entrées catalog.json::existing : CLG-001, PIPE-ELBOW-001, ARC-COLUMN-001, FUR-BENCH-001, CTL-BUTTON-001, CTL-GAUGE-001, MEC-ROTOR-001, PC-01…PC-06, CSE-LUMINA-C01 et CSE-LUMINA-P01. Le balayage R1 de ces sources se termine avant que les modifications R2 correspondantes soient lancées.
 
 Les AET, PHOTON-CAP et LUMINA restent des concepts visuels fictifs ; cette séquence ne valide ni fonction, ni raccordement, ni performance énergétique, ni fabrication.
+
+Relance finale de la vague A après le smoke R2 et les correctifs de surface : régénérer les 30 assets de l’Atlas sur la branche avec les styles R2 validés. Examiner manuellement hero/front/top; conserver l’état non accepté tant que la revue n’est pas faite.
