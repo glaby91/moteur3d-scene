@@ -1,0 +1,9 @@
+HYDRA Blender scene study R2
+
+Source asset runs:
+- Wave A batch 1: 47436385407
+- Wave A batch 2: 47436385768
+- Wave B aesthetic upgrade: 47439299684
+- Lumina crystal R5 retry: 47447536428
+
+Build the 45-asset multi-level visual scene, run the 100-placement/lightwell/wall/lighting checks, reopen the saved .blend in a second Blender process, and render the review cameras. The scene is a concept study; it is not a structural, mechanical, electrical, optical, or fabrication validation.

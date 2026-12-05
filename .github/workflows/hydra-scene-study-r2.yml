@@ -1,0 +1,105 @@
+name: HYDRA Blender scene R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      wave_a_run_1:
+        description: Wave A asset run 1
+        required: true
+        default: '47436385407'
+      wave_a_run_2:
+        description: Wave A asset run 2
+        required: true
+        default: '47436385768'
+      wave_b_run:
+        description: Wave B asset run
+        required: true
+        default: '47439299684'
+      lumina_crystal_run:
+        description: Lumina crystal retry run
+        required: true
+        default: '47447536428'
+  push:
+    paths:
+      - .github/workflows/hydra-scene-study-r2.yml
+      - hydra/studio/atlas/assemble_scene_r2.py
+      - hydra/studio/atlas/verify_scene_r2.py
+      - hydra/studio/atlas/render_scene_r2.py
+      - hydra/studio/atlas/SCENE_R2_REQUEST.txt
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  build-scene:
+    runs-on: ubuntu-latest
+    env:
+      WAVE_A_RUN_1: ${{ inputs.wave_a_run_1 || '47436385407' }}
+      WAVE_A_RUN_2: ${{ inputs.wave_a_run_2 || '47436385768' }}
+      WAVE_B_RUN: ${{ inputs.wave_b_run || '47439299684' }}
+      LUMINA_CRYSTAL_RUN: ${{ inputs.lumina_crystal_run || '47447536428' }}
+    steps:
+      - name: Checkout scene tools
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y blender
+
+      - name: Download Wave A assets 1
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.WAVE_A_RUN_1 }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: hydra-inputs/wave-a-1
+
+      - name: Download Wave A assets 2
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.WAVE_A_RUN_2 }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: hydra-inputs/wave-a-2
+
+      - name: Download Wave B assets
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.WAVE_B_RUN }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: hydra-inputs/wave-b
+
+      - name: Download Lumina crystal R5
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.LUMINA_CRYSTAL_RUN }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: hydra-inputs/lumina-crystal
+
+      - name: Build and audit 45 assets
+        env:
+          HYDRA_AUDIT_ONLY: '1'
+        run: >-
+          blender -b --python-exit-code 1 --python hydra/studio/atlas/assemble_scene_r2.py --
+          hydra-scene-output hydra-inputs/wave-a-1 hydra-inputs/wave-a-2
+          hydra-inputs/wave-b hydra-inputs/lumina-crystal
+
+      - name: Reopen and verify saved Blender project
+        run: >-
+          blender -b --python-exit-code 1 --python hydra/studio/atlas/verify_scene_r2.py --
+          hydra-scene-output/HYDRA-ALPHA-R2-scene-study.blend hydra-scene-output
+
+      - name: Render review views
+        run: >-
+          blender -b --python-exit-code 1 --python hydra/studio/atlas/render_scene_r2.py --
+          hydra-scene-output/HYDRA-ALPHA-R2-scene-study.blend hydra-scene-output
+          hero section controls energy process
+
+      - name: Upload scene, audit, and renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: hydra-scene-study-r2
+          path: hydra-scene-output/
+          if-no-files-found: error
