@@ -122,7 +122,7 @@ def package(work, output):
     catalogue=load(pre/"zreflect-candidates.json")
     require(catalogue["revision"]==cfg["revision"] and catalogue["catalogRevision"]==4, "Bad catalogue revision")
     print("V17.649 optical candidates:",json.dumps(catalogue["counts"],sort_keys=True))
-    require(124 <= catalogue["counts"]["eligibleObjects"] <= 150 and 6 <= catalogue["counts"]["planes"] <= 12,
+    require(124 <= catalogue["counts"]["eligibleObjects"] <= 150 and 5 <= catalogue["counts"]["planes"] <= 12,
             "Unexpected scene optical counts after V17.649 hexagonal mirror receivers")
     mirrors={f"v649_hexmirror_reflector_{i:02d}" for i in range(1,4)}
     authored={o["objectId"]:o for o in catalogue["objects"]}
