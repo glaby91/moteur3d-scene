@@ -53,5 +53,5 @@ La géométrie du geai reste issue du master V17.647 ; seules ses incrustations 
 
 ### V17.649 — miroirs hexagonaux suspendus
 
-Trois miroirs à face plane, d’ouverture réfléchissante 4 m (sommet à sommet), sont suspendus devant le vitrage latéral ouest du hall, tournés vers le bassin. Leurs cadres aluminium et six câbles acier sont des objets distincts ; seule la face argentée est inscrite en candidat `planarReflection=auto` pour Z Escargot. La fresque du mur de fond reste dégagée. Cette intégration vérifie des récepteurs plans supplémentaires ; elle ne prétend pas résoudre les reflets d’une surface d’eau ondulée. [Dossier V17.649](docs/V17.649-miroirs-hexagonaux.md).
+Trois miroirs à face plane, d’ouverture réfléchissante 4 m (sommet à sommet), sont suspendus devant le vitrage latéral ouest du hall, tournés vers le bassin. Leurs cadres aluminium et six câbles acier sont des objets distincts ; seule la face argentée est explicitement inscrite comme récepteur `planarReflection=enabled` pour Z Escargot. La fresque du mur de fond reste dégagée. Cette intégration vérifie des récepteurs plans supplémentaires ; elle ne prétend pas résoudre les reflets d’une surface d’eau ondulée. [Dossier V17.649](docs/V17.649-miroirs-hexagonaux.md).
 

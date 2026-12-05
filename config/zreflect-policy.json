@@ -51,7 +51,7 @@
       "planarReflection": "disabled"
     },
     "v649_hexmirror_silver": {
-      "planarReflection": "auto"
+      "planarReflection": "enabled"
     },
     "v649_hexmirror_frame_metal": {
       "planarReflection": "disabled"

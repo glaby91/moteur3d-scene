@@ -122,15 +122,18 @@ def package(work, output):
     catalogue=load(pre/"zreflect-candidates.json")
     require(catalogue["revision"]==cfg["revision"] and catalogue["catalogRevision"]==4, "Bad catalogue revision")
     print("V17.649 optical candidates:",json.dumps(catalogue["counts"],sort_keys=True))
+    mirror_objects=[o for o in catalogue["objects"] if o["material"]=="v649_hexmirror_silver"
+                    and "Miroirs hexagonaux suspendus" in o.get("zoneHint","")]
+    rejected_mirrors=[o for o in catalogue["rejected"] if "v649" in o.get("objectId","")
+                      or "hexmirror" in o.get("objectId","").lower()]
+    print("V17.649 mirror optical entries:",json.dumps({"candidates":mirror_objects,"rejected":rejected_mirrors},ensure_ascii=False))
     require(124 <= catalogue["counts"]["eligibleObjects"] <= 150 and 5 <= catalogue["counts"]["planes"] <= 12,
             "Unexpected scene optical counts after V17.649 hexagonal mirror receivers")
-    mirrors={f"v649_hexmirror_reflector_{i:02d}" for i in range(1,4)}
-    authored={o["objectId"]:o for o in catalogue["objects"]}
-    require(mirrors <= authored.keys(), "One or more V17.649 mirror receivers are absent from the optical catalogue")
-    require(all(authored[x]["authorized"] and authored[x]["material"]=="v649_hexmirror_silver"
-                and authored[x]["permission"]=="auto" and authored[x]["transmissionPercent"]>0
-                for x in mirrors), "Wrong V17.649 mirror authorisation or runtime transmission")
-    mirror_indices={i for i,o in enumerate(catalogue["objects"]) if o["objectId"] in mirrors}
+    require(len(mirror_objects)==3 and len({x["objectId"] for x in mirror_objects})==3,
+            "Expected all three V17.649 mirror receivers in the optical catalogue")
+    require(all(o["authorized"] and o["permission"]=="enabled" and o["transmissionPercent"]>0
+                for o in mirror_objects), "Wrong V17.649 mirror authorisation or runtime transmission")
+    mirror_indices={i for i,o in enumerate(catalogue["objects"]) if o in mirror_objects}
     represented={i for plane in catalogue["planes"] for i in plane.get("objects",[])}
     require(mirror_indices <= represented, "One or more V17.649 mirrors are missing from the optical planes")
     require(any(abs(plane["normal"][0])>0.95 and mirror_indices.intersection(plane.get("objects",[]))
@@ -141,8 +144,7 @@ def package(work, output):
     plane_count=catalogue["counts"]["planes"]
     require(runtime["schema"]==2 and len(runtime["planes"])==plane_count and runtime["nodes"]
             and len(runtime["order"])==plane_count,"Invalid runtime mirror and glass index")
-    mirror_triangles={t for x in mirrors for t in range(authored[x]["firstTriangle"],
-                                                        authored[x]["firstTriangle"]+authored[x]["triangleCount"])}
+    mirror_triangles={t for o in mirror_objects for t in range(o["firstTriangle"],o["firstTriangle"]+o["triangleCount"])}
     runtime_triangles={t for plane in runtime["planes"] for t in plane["triangles"]}
     require(mirror_triangles <= runtime_triangles, "V17.649 mirror faces are absent from the runtime reflection cache")
     files={}

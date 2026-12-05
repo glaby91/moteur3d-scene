@@ -190,7 +190,7 @@ def apply_patch(scene_path):
     policy["sceneTag"] = "scene-reflect-V17.649"
     policy["baseSceneTag"] = "scene-reflect-V17.648"
     rules = policy.setdefault("materialRules", {})
-    rules["v649_hexmirror_silver"] = {"planarReflection": "auto"}
+    rules["v649_hexmirror_silver"] = {"planarReflection": "enabled"}
     rules["v649_hexmirror_frame_metal"] = {"planarReflection": "disabled"}
     rules["v649_hexmirror_cable_steel"] = {"planarReflection": "disabled"}
     scene["revision"] = scene["sceneVersion"] = PATCH_REVISION
@@ -204,7 +204,7 @@ def apply_patch(scene_path):
         "reflectiveApertureM": {"vertexToVertex": 4.0, "flatToFlat": round(2 * MIRROR_RADIUS * math.cos(math.pi / 6), 6)},
         "positions": [[MIRROR_X, MIRROR_Y, z] for z in MIRROR_ZS],
         "frontNormal": [1.0, 0.0, 0.0],
-        "receiver": "flat hexagonal faces, author-policy planarReflection=auto",
+        "receiver": "flat hexagonal faces, author-policy planarReflection=enabled",
         "framesAndCables": "separate non-reflective materials",
         "muralPlaneZ": MURAL_Z,
         "nearestMirrorClearanceFromMuralM": round(mural_clearance, 3),
