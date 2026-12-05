@@ -313,6 +313,77 @@ def add_laboratory_enclosures(collection, steel, bronze, cyan, ivory, glass):
     text_label('R3 filter cell floor label', 'FILTER TEST CELL  /  B', (14.0, 14.15, floor+.035), .24, ivory, collection)
 
 
+def add_lab_machine_frames(collection, steel, graphite, screen, bronze, cyan, ivory, glass):
+    floor = -13.5
+    # The rotor is a compact 1.1 m assembly. This guarded drive gantry gives it
+    # a believable test-rig scale without changing the catalog asset placement.
+    cx, cy = -12.0, 8.0
+    for ix, x in enumerate((-15.2, -8.8), 1):
+        for iy, y in enumerate((4.8, 11.2), 1):
+            box(f'R3 rotor gantry post {ix}-{iy}', (x, y, -10.45),
+                (.16, .16, 5.8), steel, collection, .035)
+    for y in (4.8, 11.2):
+        box(f'R3 rotor gantry crossbeam X {y:g}', (cx, y, -7.55),
+            (6.55, .18, .18), bronze, collection, .035)
+    for x in (-15.2, -8.8):
+        box(f'R3 rotor gantry crossbeam Y {x:g}', (x, cy, -7.55),
+            (.18, 6.55, .18), bronze, collection, .035)
+    box('R3 rotor drive motor housing', (cx, cy, -8.55),
+        (2.25, 1.85, .82), graphite, collection, .11)
+    box('R3 rotor motor service panel', (cx, 7.045, -8.55),
+        (1.25, .035, .42), screen, collection, .025)
+    for i, material in enumerate((cyan, bronze, ivory), 1):
+        box(f'R3 rotor motor status lamp {i}', (cx-.40+(i-1)*.40, 7.015, -8.52),
+            (.08, .025, .07), material, collection, .02)
+    line('R3 rotor overhead drive shaft', ((cx, cy, -12.30), (cx, cy, -8.98)),
+         steel, .105, collection)
+    ring('R3 rotor upper coupling', (cx, cy, -9.02), .38, .07, bronze, collection)
+    ring('R3 rotor lower coupling', (cx, cy, -12.23), .48, .07, bronze, collection)
+    ring('R3 rotor gantry crown ring', (cx, cy, -8.98), 1.35, .055, cyan, collection)
+    text_label('R3 rotor gantry ID', 'ROTOR DRIVE  /  A-01', (-12.0, 4.62, -7.95),
+               .22, ivory, collection, wall=True)
+
+    # A clear flow-test cabinet frames the compact filter asset and connects it
+    # to a visible sample line and a readable service panel.
+    fx, fy = 12.0, 8.0
+    chamber_bottom, chamber_top = floor+.08, -11.05
+    chamber_cz = (chamber_bottom+chamber_top)/2
+    chamber_h = chamber_top-chamber_bottom
+    for ix, x in enumerate((10.9, 13.1), 1):
+        for iy, y in enumerate((6.9, 9.1), 1):
+            box(f'R3 filter rig upright {ix}-{iy}', (x, y, chamber_cz),
+                (.10, .10, chamber_h), steel, collection, .025)
+    for side, y in (('south', 6.92), ('north', 9.08)):
+        box(f'R3 filter rig {side} glass', (fx, y, chamber_cz),
+            (2.05, .035, chamber_h-.12), glass, collection, .012)
+        box(f'R3 filter rig {side} crossbar', (fx, y, chamber_bottom+.07),
+            (2.24, .12, .12), bronze, collection, .025)
+    for side, x in (('west', 10.92), ('east', 13.08)):
+        box(f'R3 filter rig {side} glass', (x, fy, chamber_cz),
+            (.035, 2.05, chamber_h-.12), glass, collection, .012)
+        box(f'R3 filter rig {side} crossbar', (x, fy, chamber_bottom+.07),
+            (.12, 2.24, .12), bronze, collection, .025)
+    box('R3 filter rig crown', (fx, fy, chamber_top-.04),
+        (2.24, 2.24, .12), steel, collection, .035)
+    line('R3 filter sample riser | steel',
+         ((12.35, 8.0, -12.65), (12.35, 8.0, -10.75)), steel, .075, collection)
+    line('R3 filter sample riser | flow tracer',
+         ((12.44, 8.0, -12.65), (12.44, 8.0, -10.75)), cyan, .018, collection)
+    line('R3 filter sample manifold',
+         ((12.35, 8.0, -10.75), (16.9, 8.0, -10.75)), steel, .07, collection)
+    line('R3 filter manifold flow tracer',
+         ((12.35, 8.0, -10.65), (16.9, 8.0, -10.65)), cyan, .018, collection)
+    box('R3 filter service panel', (14.15, 7.25, -12.0),
+        (.10, .80, 1.22), graphite, collection, .045)
+    box('R3 filter service display', (14.09, 7.25, -11.82),
+        (.025, .56, .30), screen, collection, .025)
+    for i, material in enumerate((cyan, bronze, ivory), 1):
+        box(f'R3 filter service indicator {i}', (14.065, 7.02+(i-1)*.22, -12.22),
+            (.025, .06, .06), material, collection, .014)
+    text_label('R3 filter rig ID', 'FILTER FLOW  /  B-01', (12.0, 6.68, -11.12),
+               .16, ivory, collection, wall=True)
+
+
 def add_visible_light_fixtures(collection, ivory, steel):
     for floor in LEVELS[1:]:
         above = [value for value in LEVELS if value > floor]
@@ -403,10 +474,10 @@ def main():
     bronze = make_material('HYDRA R3 | warm alloy', (.42, .24, .085), .72, .24)
     cyan = make_material('HYDRA R3 | cyan wayfinding', (.01, .27, .38), .20, .22, (.01, .48, .72), 2.0)
     ivory = make_material('HYDRA R3 | diffuser and lettering', (.63, .72, .72), .12, .29, (.38, .56, .62), .70)
-    lab_glass = make_material('HYDRA R3 | optical lab glazing', (.10, .24, .28), .20, .14, (.01, .08, .10), .12)
+    lab_glass = make_material('HYDRA R3 | optical lab glazing', (.05, .16, .18), .04, .07, (.004, .028, .035), .04)
     lab_shader = lab_glass.node_tree.nodes.get('Principled BSDF')
     if 'Transmission Weight' in lab_shader.inputs:
-        lab_shader.inputs['Transmission Weight'].default_value = .30
+        lab_shader.inputs['Transmission Weight'].default_value = .68
     if 'IOR' in lab_shader.inputs:
         lab_shader.inputs['IOR'].default_value = 1.46
 
@@ -417,6 +488,7 @@ def main():
     add_process_network(root, steel, bronze, cyan)
     add_machine_zones(root, steel, bronze, cyan)
     add_laboratory_enclosures(root, steel, bronze, cyan, ivory, lab_glass)
+    add_lab_machine_frames(root, steel, graphite, screen, bronze, cyan, ivory, lab_glass)
     add_visible_light_fixtures(root, ivory, steel)
     add_wayfinding_signs(root, graphite, bronze, cyan, ivory)
 
@@ -429,8 +501,8 @@ def main():
         'controls': ((0, -34, -2.5), (0, -10.5, -2.8), 22),
         'energy': ((0, -44, -24), (0, 0, -31.0), 30),
         'process': ((-14, -30, -20.0), (-14, -2, -20.0), 20),
-        'rotor': ((-19, -40, -10.25), (-12, 8, -10.25), 28),
-        'filter': ((19, -40, -10.25), (12, 8, -10.25), 28),
+        'rotor': ((-16, -15, -7.2), (-12, 8, -10.35), 14),
+        'filter': ((16, -15, -7.2), (12, 8, -12.35), 10),
     }
     for name, (location, target, scale) in cameras.items():
         camera = bpy.data.objects.get('Review Camera | '+name)
@@ -483,7 +555,8 @@ def main():
                      'control-room display wall', 'connected thermal-process pipework',
                      'three instrument cabinets and overhead bus',
                      'paired rotor and filter glass cells with a north service walk',
-                     'rotor service halo and guardrail', 'photon-array datum rings',
+                     'rotor service halo and guardrail', 'rotor drive gantry and filter flow-test rig',
+                     'photon-array datum rings',
                      'visible ceiling luminaires', 'dedicated rotor and filter review cameras',
                      'subtle compositor glow'],
         'limitations': 'Architectural concept pass only; dimensions, engineering, photometry and fabrication remain unvalidated.'

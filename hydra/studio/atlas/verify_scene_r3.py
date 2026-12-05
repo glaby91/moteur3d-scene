@@ -88,6 +88,10 @@ def main():
         'visible ceiling luminaires': sum(n.startswith('R3 visible ceiling luminaire ') for n in names) == 24,
         'rotor service halo and guardrail': 'R3 rotor service halo' in names and
             'R3 rotor safety rail | top' in names,
+        'rotor drive gantry and shaft': sum(n.startswith('R3 rotor gantry post ') for n in names) == 4 and
+            'R3 rotor overhead drive shaft' in names and 'R3 rotor drive motor housing' in names,
+        'filter flow-test enclosure': sum(n.startswith('R3 filter rig upright ') for n in names) == 4 and
+            'R3 filter rig south glass' in names and 'R3 filter sample manifold' in names,
         'rotor laboratory glass cell': sum(n.startswith('R3 rotor cell ') and '| glass ' in n
             for n in names) >= 8,
         'filter laboratory glass cell': sum(n.startswith('R3 filter cell ') and '| glass ' in n
