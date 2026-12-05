@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render clean Eevee review images from the R3 HYDRA scene file."""
 import bpy
+import os
 import sys
 from pathlib import Path
 
@@ -18,7 +19,7 @@ def main():
     # Cycles CPU avoids headless EGL failures and gives deterministic review renders.
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'
-    scene.cycles.samples = 64
+    scene.cycles.samples = max(1, int(os.environ.get('HYDRA_SAMPLES', '64')))
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.adaptive_threshold = .025
     # Use OIDN where the installed Blender build provides it; local stripped
@@ -34,7 +35,8 @@ def main():
           scene.cycles.denoiser if scene.cycles.use_denoising else 'unavailable', flush=True)
     scene.render.resolution_x = 1920
     scene.render.resolution_y = 1080
-    scene.render.resolution_percentage = 100
+    scene.render.resolution_percentage = max(
+        1, min(100, int(os.environ.get('HYDRA_RESOLUTION_PERCENTAGE', '100'))))
     scene.render.image_settings.file_format = 'PNG'
     scene.view_settings.view_transform = 'AgX'
     for name in views:
@@ -42,11 +44,17 @@ def main():
         if camera is None:
             raise RuntimeError('Missing review camera: '+name)
         hidden = []
-        if name == 'section':
+        if name in {'hero', 'section'}:
+            # Keep the complete building in the saved scene, while opening
+            # stacked levels for the two architectural review cameras.
             for obj in bpy.data.objects:
-                if obj.name.startswith('Floor 1.5 '):
+                is_slab = obj.name.startswith('Floor ') and (
+                    ' wing' in obj.name or obj.name.endswith(' full'))
+                if is_slab or obj.name.startswith('R3 floor seam '):
                     obj.hide_render = True
                     hidden.append(obj)
+        if name == 'section':
+            for obj in bpy.data.objects:
                 if obj.name.startswith('Front cutaway pier') or obj.name == 'East retaining wall':
                     obj.hide_render = True
                     hidden.append(obj)
@@ -89,17 +97,26 @@ def main():
                     hidden.append(obj)
         if name in {'rotor', 'filter'}:
             # Open a camera-only glass bay so each machine is plainly visible.
-            labels = ('R3 rotor cell south wall | glass 3',
-                      'R3 rotor cell south wall | glass 4',
-                      'R3 rotor cell south wall | mullion 4') if name == 'rotor' else (
-                      'R3 filter cell south wall | glass 3',
-                      'R3 filter cell south wall | glass 4',
-                      'R3 filter cell south wall | mullion 3')
-            for object_name in labels:
+            wall_prefix = 'R3 '+name+' cell south wall | '
+            for obj in bpy.data.objects:
+                if obj.name.startswith(wall_prefix):
+                    obj.hide_render = True
+                    hidden.append(obj)
+            # Camera-only opening above each machine; full floor slabs remain
+            # untouched in the native project.
+            overhead_tiles = ('Floor -6 north wing',
+                              'Floor -6 west wing' if name == 'rotor' else
+                              'Floor -6 east wing')
+            for object_name in overhead_tiles:
                 obj = bpy.data.objects.get(object_name)
                 if obj is not None:
                     obj.hide_render = True
                     hidden.append(obj)
+            if name == 'filter':
+                for obj in bpy.data.objects:
+                    if obj.name.startswith('R3 filter rig ') and 'glass' in obj.name:
+                        obj.hide_render = True
+                        hidden.append(obj)
             for obj in bpy.data.objects:
                 if obj.name.startswith('Front cutaway pier'):
                     obj.hide_render = True
