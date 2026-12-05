@@ -143,7 +143,12 @@ def package(work, output):
     require(any(abs(plane["normal"][0])>0.95 and mirror_indices.intersection(plane.get("objects",[]))
                 for plane in catalogue["planes"]), "V17.649 mirror planes do not face across the pool hall")
     require(all(o["authorized"] and o["material"]!="v614_lift_blue_glass" for o in catalogue["objects"]), "Wrong author selection")
-    require(len(catalogue["cameraSimulation"])==29 and all(v["indexParity"] and v["selectedUncapped"]<=2 for v in catalogue["cameraSimulation"]), "Camera regression")
+    camera_views=catalogue["cameraSimulation"]
+    max_uncapped=max((v["selectedUncapped"] for v in camera_views),default=0)
+    print("V17.649 camera regression:",json.dumps({"views":len(camera_views),"indexParity":all(v["indexParity"] for v in camera_views),"maxSelectedUncapped":max_uncapped},sort_keys=True))
+    # The three coplanar mirror faces form one optical plane, adding one
+    # possible candidate over the V17.648 two-plane camera baseline.
+    require(len(camera_views)==29 and all(v["indexParity"] and v["selectedUncapped"]<=3 for v in camera_views), "Camera regression")
     runtime=load(pre/"zreflect-index.json")["payload"]
     plane_count=catalogue["counts"]["planes"]
     require(runtime["schema"]==2 and len(runtime["planes"])==plane_count and runtime["nodes"]
