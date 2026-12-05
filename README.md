@@ -2,7 +2,7 @@
 
 Ce dépôt contient les données de la scène civique de référence de V17 : géométrie, instances, matériaux, textures et caméras. Il ne contient aucun exécutable ni code du moteur.
 
-> **Branche active de la scène :** `main`. La révision source préparée est V17.649 : elle ajoute trois miroirs hexagonaux plans de 4 m, suspendus dans le hall de piscine, sans masquer la fresque. La publication suit la compilation native et la reconstruction des caches optiques. Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
+> **Branche active de la scène :** `main`. V17.649 est publiée : elle ajoute trois miroirs hexagonaux plans de 4 m, suspendus dans le hall de piscine, sans masquer la fresque. La compilation native et la reconstruction des caches optiques sont réussies. [Télécharger la scène V17.649](https://github.com/glaby91/moteur3d-scene/releases/download/scene-reflect-V17.649/V17-scene.zip) · [Voir la release](https://github.com/glaby91/moteur3d-scene/releases/tag/scene-reflect-V17.649). Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
 
 ## Révision publiée
 
@@ -53,5 +53,5 @@ La géométrie du geai reste issue du master V17.647 ; seules ses incrustations 
 
 ### V17.649 — miroirs hexagonaux suspendus
 
-Trois miroirs à face plane, d’ouverture réfléchissante 4 m (sommet à sommet), sont suspendus devant le vitrage latéral ouest du hall, tournés vers le bassin. Leurs cadres aluminium et six câbles acier sont des objets distincts ; seule la face argentée est explicitement inscrite comme récepteur `planarReflection=enabled` pour Z Escargot. La fresque du mur de fond reste dégagée. Cette intégration vérifie des récepteurs plans supplémentaires ; elle ne prétend pas résoudre les reflets d’une surface d’eau ondulée. [Dossier V17.649](docs/V17.649-miroirs-hexagonaux.md).
+Trois miroirs à face plane, d’ouverture réfléchissante 4 m (sommet à sommet), sont suspendus devant le vitrage latéral ouest du hall, tournés vers le bassin. Leurs cadres aluminium et six câbles acier sont des objets distincts ; seule la face argentée est explicitement inscrite comme récepteur `planarReflection=enabled` pour Z Escargot. La fresque du mur de fond reste dégagée. La release native comprend les trois faces dans le cache runtime ; 29 vues de contrôle passent avec parité d’index. Cette intégration vérifie des récepteurs plans supplémentaires ; elle ne prétend pas résoudre les reflets d’une surface d’eau ondulée. [Dossier V17.649](docs/V17.649-miroirs-hexagonaux.md).
 

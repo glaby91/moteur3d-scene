@@ -5,14 +5,14 @@ Audit mis à jour le 5 décembre 2026.
 ## Repère immédiat
 
 **Branche de travail et de publication :** `main`  
-**Révision source en préparation sur `main` :** V17.649 (`scene-reflect-V17.649`).  
-**Dernière release confirmée :** V17.648 ; la publication V17.649 dépend du workflow natif en cours.
+**Révision publiée depuis `main` :** V17.649 (`scene-reflect-V17.649`).  
+**Dernière release confirmée :** V17.649 ; scène compilée et caches optiques régénérés par le workflow natif.
 
 V17.647 repart du maître UHD détaillé, retire la plaque, ajoute deux suspentes et 53 points lumineux, et ouvre la travée centrale en vitrages clairs intégrés à la trame acier.
 
 V17.648 conserve ce master et ces suspentes ; elle remplace les 53 lentilles discrètes par une constellation de 160 points lumineux, dont 15 accents plus éclatants sur les sillons des plumes. La publication sur `main` a régénéré le BVH et les sidecars optiques avant de marquer la release comme latest.
 
-V17.649 ajoute trois miroirs plans hexagonaux de 4 m sur la paroi ouest du hall, orientés vers le bassin. Les trois faces sont des candidats réfléchissants séparés du cadre et des suspentes. Ils restent à plus de 9 m du plan de la fresque. La prise en charge des récepteurs courbes ou de l’eau ondulée n’est pas incluse.
+V17.649 ajoute trois miroirs plans hexagonaux de 4 m sur la paroi ouest du hall, orientés vers le bassin. Les trois faces sont des candidats réfléchissants séparés du cadre et des suspentes. Ils restent à environ 10,4 m du plan de la fresque. La prise en charge des récepteurs courbes ou de l’eau ondulée n’est pas incluse.
 
 La branche `codex/v17-623-glass-mosaic` est conservée comme branche historique. La branche `main` reste la source de travail et de publication.
 
@@ -32,5 +32,5 @@ Ne pas reprendre les branches `package/*` pour modifier la scène civique de ré
 
 ## Publication
 
-La publication V17.648 depuis `main` a recalculé les sidecars BVH et Z Reflect, puis marqué la release comme latest. Le workflow V17.649 recompilera la scène et reconstruira les caches optiques avant de créer sa release.
+La publication V17.649 depuis `main` a recompilé la scène, régénéré le BVH et l’index Z Reflect, puis créé la release. Le contrôle final confirme les trois faces dans le cache runtime et la parité de l’index sur 29 vues simulées ; le maximum observé est de trois candidats non plafonnés.
 
