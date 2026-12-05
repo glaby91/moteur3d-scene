@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sceneRevision": "V17.648",
-  "sceneTag": "scene-reflect-V17.648",
+  "sceneRevision": "V17.649",
+  "sceneTag": "scene-reflect-V17.649",
   "sceneSourceCommit": "f8219501c5513b875591cfe3b916e698783bb4be",
   "materialRules": {
     "v614_lift_blue_glass": {
@@ -49,6 +49,15 @@
     },
     "v648_mockingjay_led_sparkle": {
       "planarReflection": "disabled"
+    },
+    "v649_hexmirror_silver": {
+      "planarReflection": "auto"
+    },
+    "v649_hexmirror_frame_metal": {
+      "planarReflection": "disabled"
+    },
+    "v649_hexmirror_cable_steel": {
+      "planarReflection": "disabled"
     }
   },
   "sharedProbes": [
@@ -82,6 +91,5 @@
     "globalCatalogueLimit": null,
     "runtimeIndexRequired": true
   },
-  "baseSceneTag": "scene-reflect-V17.647"
+  "baseSceneTag": "scene-reflect-V17.648"
 }
-

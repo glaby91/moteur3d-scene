@@ -2,11 +2,11 @@
 
 Ce dépôt contient les données de la scène civique de référence de V17 : géométrie, instances, matériaux, textures et caméras. Il ne contient aucun exécutable ni code du moteur.
 
-> **Branche active de la scène :** `main`. La dernière scène publiée est V17.648 : le Geai moqueur détaillé est suspendu devant la façade vitrée et dessiné par 160 points lumineux. Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
+> **Branche active de la scène :** `main`. La révision source préparée est V17.649 : elle ajoute trois miroirs hexagonaux plans de 4 m, suspendus dans le hall de piscine, sans masquer la fresque. La publication suit la compilation native et la reconstruction des caches optiques. Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
 
 ## Révision publiée
 
-V17.647 établit le Geai moqueur détaillé issu du master UHD, sa suspension sur la trame acier et la façade vitrée. V17.648 conserve cette conception et densifie fortement les petites lumières intégrées aux plumes pour un rendu nocturne étincelant.
+V17.647 établit le Geai moqueur détaillé issu du master UHD, sa suspension sur la trame acier et la façade vitrée. V17.648 conserve cette conception et densifie fortement les petites lumières intégrées aux plumes pour un rendu nocturne étincelant. V17.649 ajoute trois récepteurs miroir plans au bord ouest du bassin ; les surfaces ondulées restent une évolution distincte du moteur.
 
 Le fichier racine `SCENE_VERSION.json` identifie l’archive source épinglée V17.605. Le manifeste `scene-release.json` identifie la base V17.629 ; `reflect-release.json` définit la révision principale avec caches optiques ; le workflow génère le manifeste de sortie de la révision publiée et le place dans l’archive. Pour le moteur et les utilisateurs, le manifeste inclus dans l’asset de release est la référence de la scène livrée.
 
@@ -50,4 +50,8 @@ Le relief bronze est déplacé devant le mur-rideau pour qu’il soit visible. L
 ### V17.648 — constellation lumineuse étincelante
 
 La géométrie du geai reste issue du master V17.647 ; seules ses incrustations lumineuses sont reprises. 160 lentilles blanc chaud, recalées par raycast sur les sillons des ailes et de la queue, dessinent le mouvement des plumes : 145 lentilles principales et 15 éclats d’accent plus grands et plus lumineux. Ces maillages émissifs n’ajoutent aucune source ponctuelle au moteur. La plaque reste supprimée, les deux suspentes acier et les vitrages de façade sont conservés. [Dossier V17.648](docs/V17.648-mockingjay-sparkle.md).
+
+### V17.649 — miroirs hexagonaux suspendus
+
+Trois miroirs à face plane, d’ouverture réfléchissante 4 m (sommet à sommet), sont suspendus devant le vitrage latéral ouest du hall, tournés vers le bassin. Leurs cadres aluminium et six câbles acier sont des objets distincts ; seule la face argentée est inscrite en candidat `planarReflection=auto` pour Z Escargot. La fresque du mur de fond reste dégagée. Cette intégration vérifie des récepteurs plans supplémentaires ; elle ne prétend pas résoudre les reflets d’une surface d’eau ondulée. [Dossier V17.649](docs/V17.649-miroirs-hexagonaux.md).
 
