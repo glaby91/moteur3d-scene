@@ -21,8 +21,17 @@ def main():
     scene.cycles.samples = 64
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.adaptive_threshold = .025
-    # This local Blender build omits OIDN, so disable the saved R2 denoiser flag.
+    # Use OIDN where the installed Blender build provides it; local stripped
+    # builds expose no denoiser enum and stay on the deterministic raw path.
     scene.cycles.use_denoising = False
+    denoiser_property = scene.cycles.bl_rna.properties.get('denoiser')
+    denoisers = ({item.identifier for item in denoiser_property.enum_items}
+                 if denoiser_property is not None else set())
+    if 'OPENIMAGEDENOISE' in denoisers:
+        scene.cycles.denoiser = 'OPENIMAGEDENOISE'
+        scene.cycles.use_denoising = True
+    print('R3_DENOISING', scene.cycles.use_denoising,
+          scene.cycles.denoiser if scene.cycles.use_denoising else 'unavailable', flush=True)
     scene.render.resolution_x = 1920
     scene.render.resolution_y = 1080
     scene.render.resolution_percentage = 100
