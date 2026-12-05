@@ -478,8 +478,16 @@ def main():
     (out/'placement_manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False))
     # Saved review views use Eevee for clean, repeatable architectural previews.
     scene=bpy.context.scene
-    scene.render.engine='BLENDER_EEVEE_NEXT' if bpy.app.version >= (4,2,0) else 'BLENDER_EEVEE'
-    scene.eevee.taa_render_samples=64
+    engine_ids=set(scene.render.bl_rna.properties['engine'].enum_items.keys())
+    if 'BLENDER_EEVEE_NEXT' in engine_ids:
+        scene.render.engine='BLENDER_EEVEE_NEXT'
+    elif 'BLENDER_EEVEE' in engine_ids:
+        scene.render.engine='BLENDER_EEVEE'
+    else:
+        scene.render.engine='CYCLES'
+    eevee=getattr(scene,'eevee',None)
+    if eevee is not None and hasattr(eevee,'taa_render_samples'):
+        eevee.taa_render_samples=64
     scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG'; scene.render.film_transparent=False
     scene.view_settings.view_transform='AgX'
