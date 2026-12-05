@@ -12,6 +12,7 @@ R3 additions:
 - two supervisory display banks and three instrument cabinets;
 - a connected thermal-process header, four risers and fitting demonstration;
 - a rotor service halo and guardrail;
+- separate glass enclosures for rotor and filter cells, linked by a north service walk;
 - photon-array datum rings and numbered floor markers;
 - visible ceiling luminaires and subtle compositor glow;
 - cutaway hero and interior review cameras.

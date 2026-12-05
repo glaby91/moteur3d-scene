@@ -88,6 +88,12 @@ def main():
         'visible ceiling luminaires': sum(n.startswith('R3 visible ceiling luminaire ') for n in names) == 24,
         'rotor service halo and guardrail': 'R3 rotor service halo' in names and
             'R3 rotor safety rail | top' in names,
+        'rotor laboratory glass cell': sum(n.startswith('R3 rotor cell ') and '| glass ' in n
+            for n in names) >= 8,
+        'filter laboratory glass cell': sum(n.startswith('R3 filter cell ') and '| glass ' in n
+            for n in names) >= 8,
+        'two north-walk cell doors': sum(n.endswith('cell door header') for n in names) == 2 and
+            'R3 north laboratory service walk' in names,
         'energy-array datum and markers': 'R3 energy outer datum' in names and
             sum(n.startswith('R3 photon floor number ') for n in names) == 6,
         'room wayfinding plaques': sum(n.endswith('| plaque') and n.startswith('R3 sign | ') for n in names) == 3,
@@ -104,6 +110,16 @@ def main():
     gaps = [abs((obj.location.y + obj.dimensions.y/2) - (-8.09)) for obj in display_frames]
     add('display banks mounted on camera-facing wall surface', len(gaps) == 2 and max(gaps, default=1) <= .025,
         f'north-face-to-room-wall gaps={[round(gap, 3) for gap in gaps]}m')
+    rotor_inner = bpy.data.objects.get('R3 rotor cell east wall | glass 1')
+    filter_inner = bpy.data.objects.get('R3 filter cell west wall | glass 1')
+    service_walk = bpy.data.objects.get('R3 north laboratory service walk')
+    keeps_well_open = rotor_inner is not None and filter_inner is not None and service_walk is not None and \
+        rotor_inner.location.x < -6.5 and filter_inner.location.x > 6.5 and \
+        service_walk.data.splines[0].points[0].co.y > 6.5
+    add('laboratory enclosures preserve the central lightwell', keeps_well_open,
+        f'rotor wall x={rotor_inner.location.x if rotor_inner else None}; '
+        f'filter wall x={filter_inner.location.x if filter_inner else None}; '
+        f'north walk y={service_walk.data.splines[0].points[0].co.y if service_walk else None}')
 
     rotor = next((r for r in manifest['assets'] if r['id'] == 'MEC-ROTOR-001'), None)
     if rotor:

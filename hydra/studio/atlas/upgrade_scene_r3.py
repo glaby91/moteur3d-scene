@@ -249,6 +249,70 @@ def add_machine_zones(collection, steel, bronze, cyan):
                    rotation=math.atan2(uy, ux))
 
 
+def add_laboratory_enclosures(collection, steel, bronze, cyan, ivory, glass):
+    floor, top = -13.5, -7.0
+    height, centre_z = top-floor, (top+floor)/2
+
+    def run(name, axis, fixed, start, end):
+        length = end-start
+        segment_count = max(1, math.ceil(length/2.5))
+        bounds = [start + length*i/segment_count for i in range(segment_count+1)]
+        if axis == 'X':
+            base_dims, base_loc = (length, .13, .14), ((start+end)/2, fixed, floor+.07)
+            top_loc = ((start+end)/2, fixed, top-.07)
+            def pane(mid, span, name_suffix):
+                box(f'{name} | glass {name_suffix}', (mid, fixed, centre_z),
+                    (span-.10, .055, height-.28), glass, collection, .018)
+            def mullion(pos, name_suffix):
+                box(f'{name} | mullion {name_suffix}', (pos, fixed, centre_z),
+                    (.075, .14, height-.12), steel, collection, .022)
+            box(f'{name} | base track', base_loc, base_dims, steel, collection, .035)
+            box(f'{name} | head track', top_loc, base_dims, bronze, collection, .035)
+            for i, (a, b) in enumerate(zip(bounds[:-1], bounds[1:]), 1):
+                pane((a+b)/2, b-a, i)
+            for i, pos in enumerate(bounds, 1):
+                mullion(pos, i)
+        else:
+            base_dims, base_loc = (.13, length, .14), (fixed, (start+end)/2, floor+.07)
+            top_loc = (fixed, (start+end)/2, top-.07)
+            def pane(mid, span, name_suffix):
+                box(f'{name} | glass {name_suffix}', (fixed, mid, centre_z),
+                    (.055, span-.10, height-.28), glass, collection, .018)
+            def mullion(pos, name_suffix):
+                box(f'{name} | mullion {name_suffix}', (fixed, pos, centre_z),
+                    (.14, .075, height-.12), steel, collection, .022)
+            box(f'{name} | base track', base_loc, base_dims, steel, collection, .035)
+            box(f'{name} | head track', top_loc, base_dims, bronze, collection, .035)
+            for i, (a, b) in enumerate(zip(bounds[:-1], bounds[1:]), 1):
+                pane((a+b)/2, b-a, i)
+            for i, pos in enumerate(bounds, 1):
+                mullion(pos, i)
+
+    # West optical rotor cell; the inner edge stays outside the lightwell boundary.
+    run('R3 rotor cell south wall', 'X', 2.5, -20.0, -7.5)
+    run('R3 rotor cell west wall', 'Y', -20.0, 2.5, 13.5)
+    run('R3 rotor cell east wall', 'Y', -7.5, 2.5, 13.5)
+    run('R3 rotor cell north west wall', 'X', 13.5, -20.0, -13.2)
+    run('R3 rotor cell north east wall', 'X', 13.5, -10.8, -7.5)
+    # East filter cell and its matching door to the shared north service walk.
+    run('R3 filter cell south wall', 'X', 2.5, 7.5, 20.5)
+    run('R3 filter cell west wall', 'Y', 7.5, 2.5, 13.5)
+    run('R3 filter cell east wall', 'Y', 20.5, 2.5, 13.5)
+    run('R3 filter cell north west wall', 'X', 13.5, 7.5, 10.8)
+    run('R3 filter cell north east wall', 'X', 13.5, 13.2, 20.5)
+    for label, x in (('rotor', -12.0), ('filter', 12.0)):
+        box(f'R3 {label} cell door header', (x, 13.5, top-.12), (2.4, .18, .24), bronze, collection, .04)
+        line(f'R3 {label} cell door status',
+             ((x-1.0, 13.36, top-.34), (x+1.0, 13.36, top-.34)), cyan, .025, collection)
+    # The north wing remains a clear shared route between the two cells.
+    line('R3 north laboratory service walk',
+         ((-21.5, 15.1, floor+.025), (21.5, 15.1, floor+.025)), cyan, .025, collection)
+    line('R3 north laboratory service walk | bronze edge',
+         ((-21.5, 15.48, floor+.018), (21.5, 15.48, floor+.018)), bronze, .014, collection)
+    text_label('R3 rotor cell floor label', 'ROTOR TEST CELL  /  A', (-14.0, 14.15, floor+.035), .24, ivory, collection)
+    text_label('R3 filter cell floor label', 'FILTER TEST CELL  /  B', (14.0, 14.15, floor+.035), .24, ivory, collection)
+
+
 def add_visible_light_fixtures(collection, ivory, steel):
     for floor in LEVELS[1:]:
         above = [value for value in LEVELS if value > floor]
@@ -312,6 +376,12 @@ def main():
     bronze = make_material('HYDRA R3 | warm alloy', (.42, .24, .085), .72, .24)
     cyan = make_material('HYDRA R3 | cyan wayfinding', (.01, .27, .38), .20, .22, (.01, .48, .72), 2.0)
     ivory = make_material('HYDRA R3 | diffuser and lettering', (.63, .72, .72), .12, .29, (.38, .56, .62), .70)
+    lab_glass = make_material('HYDRA R3 | optical lab glazing', (.10, .24, .28), .20, .14, (.01, .08, .10), .12)
+    lab_shader = lab_glass.node_tree.nodes.get('Principled BSDF')
+    if 'Transmission Weight' in lab_shader.inputs:
+        lab_shader.inputs['Transmission Weight'].default_value = .30
+    if 'IOR' in lab_shader.inputs:
+        lab_shader.inputs['IOR'].default_value = 1.46
 
     add_shaft_guardrails(root, bronze, steel)
     add_floor_inlays(root, seam, cyan, bronze)
@@ -319,6 +389,7 @@ def main():
     add_control_rack_bay(root, steel, graphite, screen, cyan, bronze, ivory)
     add_process_network(root, steel, bronze, cyan)
     add_machine_zones(root, steel, bronze, cyan)
+    add_laboratory_enclosures(root, steel, bronze, cyan, ivory, lab_glass)
     add_visible_light_fixtures(root, ivory, steel)
     add_wayfinding_signs(root, graphite, bronze, cyan, ivory)
 
@@ -382,6 +453,7 @@ def main():
         'features': ['finished shaft balustrades', 'floor inlays and wayfinding',
                      'control-room display wall', 'connected thermal-process pipework',
                      'three instrument cabinets and overhead bus',
+                     'paired rotor and filter glass cells with a north service walk',
                      'rotor service halo and guardrail', 'photon-array datum rings',
                      'visible ceiling luminaires', 'subtle compositor glow'],
         'limitations': 'Architectural concept pass only; dimensions, engineering, photometry and fabrication remain unvalidated.'
