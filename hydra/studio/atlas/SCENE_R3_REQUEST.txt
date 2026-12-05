@@ -15,7 +15,7 @@ R3 additions:
 - separate glass enclosures for rotor and filter cells, linked by a north service walk;
 - photon-array datum rings and numbered floor markers;
 - visible ceiling luminaires and subtle compositor glow;
-- cutaway hero and interior review cameras, including a dedicated view of both laboratory cells.
+- cutaway hero and interior review cameras, including dedicated rotor and filter views.
 
 Validation:
 - inherit and retain the R2 100-check placement audit;

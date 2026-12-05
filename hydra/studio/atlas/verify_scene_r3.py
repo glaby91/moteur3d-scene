@@ -69,7 +69,7 @@ def main():
 
     cameras = [obj for obj in bpy.data.objects if obj.type == 'CAMERA']
     lights = [obj for obj in bpy.data.objects if obj.type == 'LIGHT']
-    add('eight saved review cameras', len(cameras) == 8,
+    add('nine saved review cameras', len(cameras) == 9,
         f'count={len(cameras)}; active={scene.camera.name if scene.camera else None}')
     add('active hero camera', scene.camera is not None and scene.camera.name == 'Review Camera | hero',
         scene.camera.name if scene.camera else 'missing')
@@ -103,7 +103,12 @@ def main():
             (getattr(scene, 'compositing_node_group', None) or scene.node_tree).nodes),
         'cutaway wall preserved in saved file': 'East retaining wall' in names and
             not bpy.data.objects['East retaining wall'].hide_render,
-        'paired-cell review camera saved': 'Review Camera | labs' in names,
+        'paired rotor and filter review cameras saved':
+            'Review Camera | rotor' in names and 'Review Camera | filter' in names,
+        'laboratory glass remains intact in saved scene': all(
+            bpy.data.objects.get(n) is not None and not bpy.data.objects[n].hide_render
+            for n in ('R3 rotor cell south wall | glass 3', 'R3 rotor cell south wall | glass 4',
+                      'R3 filter cell south wall | glass 3', 'R3 filter cell south wall | glass 4')),
     }
     for label, passed in features.items():
         add(label, passed, 'present' if passed else 'missing or incorrect')

@@ -429,7 +429,8 @@ def main():
         'controls': ((0, -34, -2.5), (0, -10.5, -2.8), 22),
         'energy': ((0, -44, -24), (0, 0, -31.0), 30),
         'process': ((-14, -38, -18.0), (-14, -2, -18.5), 30),
-        'labs': ((0, -42, -10.25), (0, 8, -10.25), 48),
+        'rotor': ((-19, -40, -10.25), (-12, 8, -10.25), 28),
+        'filter': ((19, -40, -10.25), (12, 8, -10.25), 28),
     }
     for name, (location, target, scale) in cameras.items():
         camera = bpy.data.objects.get('Review Camera | '+name)
@@ -483,7 +484,7 @@ def main():
                      'three instrument cabinets and overhead bus',
                      'paired rotor and filter glass cells with a north service walk',
                      'rotor service halo and guardrail', 'photon-array datum rings',
-                     'visible ceiling luminaires', 'dedicated rotor/filter-cell review camera',
+                     'visible ceiling luminaires', 'dedicated rotor and filter review cameras',
                      'subtle compositor glow'],
         'limitations': 'Architectural concept pass only; dimensions, engineering, photometry and fabrication remain unvalidated.'
     }

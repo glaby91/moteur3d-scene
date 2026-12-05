@@ -70,7 +70,7 @@ jobs:
           blender -b --python-exit-code 1
           --python hydra/studio/atlas/render_scene_r3.py --
           hydra-scene-r3/HYDRA-ALPHA-R3-scene-review.blend hydra-scene-r3
-          hero section controls labs energy process
+          hero section controls rotor filter energy process
 
       - name: Upload scene, audits, and renders
         uses: actions/upload-artifact@v4

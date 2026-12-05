@@ -12,7 +12,7 @@ def main():
     blend = Path(args[0]).resolve()
     out = Path(args[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    views = args[2:] or ['hero', 'section', 'controls', 'labs', 'energy', 'process']
+    views = args[2:] or ['hero', 'section', 'controls', 'rotor', 'filter', 'energy', 'process']
     bpy.ops.wm.open_mainfile(filepath=str(blend))
     scene = bpy.context.scene
     # Cycles CPU avoids headless EGL failures and gives deterministic review renders.
@@ -76,6 +76,23 @@ def main():
                                  'Process bay east wall'):
                 obj = bpy.data.objects.get(name_to_hide)
                 if obj is not None:
+                    obj.hide_render = True
+                    hidden.append(obj)
+        if name in {'rotor', 'filter'}:
+            # Open a camera-only glass bay so each machine is plainly visible.
+            labels = ('R3 rotor cell south wall | glass 3',
+                      'R3 rotor cell south wall | glass 4',
+                      'R3 rotor cell south wall | mullion 4') if name == 'rotor' else (
+                      'R3 filter cell south wall | glass 3',
+                      'R3 filter cell south wall | glass 4',
+                      'R3 filter cell south wall | mullion 3')
+            for object_name in labels:
+                obj = bpy.data.objects.get(object_name)
+                if obj is not None:
+                    obj.hide_render = True
+                    hidden.append(obj)
+            for obj in bpy.data.objects:
+                if obj.name.startswith('Front cutaway pier'):
                     obj.hide_render = True
                     hidden.append(obj)
         scene.camera = camera
