@@ -1,0 +1,22 @@
+HYDRA ALPHA — SCENE R4 TWO-LEVEL ENERGY PALACE
+
+Status: REVIEW DRAFT. The rendered scene is an artistic concept, not a certified
+structural, electrical, process, clearance or photometric design.
+
+Starting point:
+- preserve the 45 validated source assets and their original mesh data;
+- arrange them on two usable elevations only: machine hall at Z=1.5 m and
+  electrical / cable gallery at Z=8.5 m;
+- use the R3 scene-study artifact as the source, without editing that artifact.
+
+R4 composition:
+- monumental HYDRA energy-palace facade, photon mosaic and forecourt;
+- one machine hall organized around the AET core and six photon modules;
+- all power, cable and ventilation distribution assets on the upper gallery;
+- four saved review cameras for the exterior, hero, machine hall and cables.
+
+Validation:
+- reopen the saved Blender file and run the 100 placement / structure checks;
+- render all four views before treating the composition as presentation-ready;
+- upload the Blender scene, placement evidence, audit and review images as one
+  GitHub Actions artifact named `hydra-scene-study-r4`.

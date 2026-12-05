@@ -1,0 +1,69 @@
+name: HYDRA Blender scene R4 — two levels
+
+on:
+  workflow_dispatch:
+    inputs:
+      r3_run:
+        description: Successful R3 source artifact run
+        required: true
+        default: '47468154201'
+  push:
+    paths:
+      - .github/workflows/hydra-scene-study-r4.yml
+      - hydra/studio/atlas/upgrade_scene_r4.py
+      - hydra/studio/atlas/verify_scene_r4.py
+      - hydra/studio/atlas/render_scene_r4.py
+      - hydra/studio/atlas/SCENE_R4_REQUEST.txt
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  build-scene:
+    runs-on: ubuntu-latest
+    env:
+      R3_RUN: ${{ inputs.r3_run || '47468154201' }}
+      HYDRA_SAMPLES: '64'
+      HYDRA_RESOLUTION_PERCENTAGE: '100'
+    steps:
+      - name: Checkout scene tools
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y blender
+
+      - name: Download verified R3 source scene
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.R3_RUN }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          name: hydra-scene-study-r3
+          path: hydra-scene-r3
+
+      - name: Build the two-level R4 energy palace
+        run: >-
+          blender -b --python-exit-code 1
+          --python hydra/studio/atlas/upgrade_scene_r4.py --
+          hydra-scene-r3/HYDRA-ALPHA-R3-scene-review.blend hydra-scene-r4
+
+      - name: Reopen and verify 100 placements and scene checks
+        run: >-
+          blender -b --python-exit-code 1
+          --python hydra/studio/atlas/verify_scene_r4.py --
+          hydra-scene-r4/HYDRA-ALPHA-R4-scene-review.blend hydra-scene-r4
+
+      - name: Render exterior, interior and cable-gallery views
+        run: >-
+          blender -b --python-exit-code 1
+          --python hydra/studio/atlas/render_scene_r4.py --
+          hydra-scene-r4/HYDRA-ALPHA-R4-scene-review.blend hydra-scene-r4
+          hero exterior interior cables
+
+      - name: Upload scene, audit, manifest and Blender renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: hydra-scene-study-r4
+          path: hydra-scene-r4/
+          if-no-files-found: error
