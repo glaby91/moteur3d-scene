@@ -12,7 +12,7 @@ def main():
     blend = Path(args[0]).resolve()
     out = Path(args[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    views = args[2:] or ['hero', 'section', 'controls', 'energy', 'process']
+    views = args[2:] or ['hero', 'section', 'controls', 'labs', 'energy', 'process']
     bpy.ops.wm.open_mainfile(filepath=str(blend))
     scene = bpy.context.scene
     # Cycles CPU avoids headless EGL failures and gives deterministic review renders.
@@ -23,8 +23,8 @@ def main():
     scene.cycles.adaptive_threshold = .025
     # This local Blender build omits OIDN, so disable the saved R2 denoiser flag.
     scene.cycles.use_denoising = False
-    scene.render.resolution_x = 1280
-    scene.render.resolution_y = 720
+    scene.render.resolution_x = 1920
+    scene.render.resolution_y = 1080
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = 'PNG'
     scene.view_settings.view_transform = 'AgX'
@@ -36,6 +36,9 @@ def main():
         if name == 'section':
             for obj in bpy.data.objects:
                 if obj.name.startswith('Floor 1.5 '):
+                    obj.hide_render = True
+                    hidden.append(obj)
+                if obj.name.startswith('Front cutaway pier') or obj.name == 'East retaining wall':
                     obj.hide_render = True
                     hidden.append(obj)
             for coll in bpy.data.collections:
@@ -53,6 +56,25 @@ def main():
             # Present the control bay as an interior cutaway, past the front pier and side wall.
             for object_name in ('Front cutaway pier 0 -6.0', 'Control bay east wall'):
                 obj = bpy.data.objects.get(object_name)
+                if obj is not None:
+                    obj.hide_render = True
+                    hidden.append(obj)
+        if name == 'energy':
+            # Open the energy room from the south and lift the camera above the core.
+            for name_to_hide in ('Floor -21 south wing', 'East retaining wall'):
+                obj = bpy.data.objects.get(name_to_hide)
+                if obj is not None:
+                    obj.hide_render = True
+                    hidden.append(obj)
+            for obj in bpy.data.objects:
+                if obj.name.startswith('Front cutaway pier'):
+                    obj.hide_render = True
+                    hidden.append(obj)
+        if name == 'process':
+            # Remove the near partition so the whole thermal train is visible.
+            for name_to_hide in ('Process bay south wall east', 'Process bay south wall west',
+                                 'Process bay east wall'):
+                obj = bpy.data.objects.get(name_to_hide)
                 if obj is not None:
                     obj.hide_render = True
                     hidden.append(obj)

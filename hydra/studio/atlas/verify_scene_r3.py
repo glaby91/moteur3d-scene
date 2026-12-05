@@ -69,7 +69,7 @@ def main():
 
     cameras = [obj for obj in bpy.data.objects if obj.type == 'CAMERA']
     lights = [obj for obj in bpy.data.objects if obj.type == 'LIGHT']
-    add('seven saved review cameras', len(cameras) == 7,
+    add('eight saved review cameras', len(cameras) == 8,
         f'count={len(cameras)}; active={scene.camera.name if scene.camera else None}')
     add('active hero camera', scene.camera is not None and scene.camera.name == 'Review Camera | hero',
         scene.camera.name if scene.camera else 'missing')
@@ -97,10 +97,13 @@ def main():
         'energy-array datum and markers': 'R3 energy outer datum' in names and
             sum(n.startswith('R3 photon floor number ') for n in names) == 6,
         'room wayfinding plaques': sum(n.endswith('| plaque') and n.startswith('R3 sign | ') for n in names) == 3,
-        'compositor glow enabled': scene.use_nodes and any(n.bl_idname == 'CompositorNodeGlare'
-            for n in scene.node_tree.nodes),
+        'compositor glow enabled': (getattr(scene, 'compositing_node_group', None) or
+            getattr(scene, 'node_tree', None)) is not None and any(
+            n.bl_idname == 'CompositorNodeGlare' for n in
+            (getattr(scene, 'compositing_node_group', None) or scene.node_tree).nodes),
         'cutaway wall preserved in saved file': 'East retaining wall' in names and
             not bpy.data.objects['East retaining wall'].hide_render,
+        'paired-cell review camera saved': 'Review Camera | labs' in names,
     }
     for label, passed in features.items():
         add(label, passed, 'present' if passed else 'missing or incorrect')

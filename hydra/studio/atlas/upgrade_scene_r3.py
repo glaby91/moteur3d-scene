@@ -339,21 +339,48 @@ def add_wayfinding_signs(collection, graphite, bronze, cyan, ivory):
 
 
 def add_compositor(scene):
-    scene.use_nodes = True
-    nodes = scene.node_tree.nodes
-    nodes.clear()
-    render = nodes.new('CompositorNodeRLayers')
-    glow = nodes.new('CompositorNodeGlare')
-    glow.glare_type = 'FOG_GLOW'
-    if hasattr(glow, 'threshold'):
-        glow.threshold = 1.35
-    if hasattr(glow, 'size'):
-        glow.size = 7
-    if hasattr(glow, 'mix'):
-        glow.mix = -0.90
-    output = nodes.new('CompositorNodeComposite')
-    scene.node_tree.links.new(render.outputs['Image'], glow.inputs['Image'])
-    scene.node_tree.links.new(glow.outputs['Image'], output.inputs['Image'])
+    # Blender 5 made compositor trees independent node-group datablocks and
+    # replaced Composite with Group Output. Keep the 4.x path for local builds.
+    scene.render.use_compositing = True
+    if hasattr(scene, 'compositing_node_group'):
+        tree = bpy.data.node_groups.new('HYDRA R3 | Compositor', 'CompositorNodeTree')
+        scene.compositing_node_group = tree
+        tree.interface.new_socket(name='Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+        nodes = tree.nodes
+        links = tree.links
+        render = nodes.new('CompositorNodeRLayers')
+        glow = nodes.new('CompositorNodeGlare')
+        output = nodes.new('NodeGroupOutput')
+        output.is_active_output = True
+        # 5.x exposes Glare options as sockets; tolerate optional sockets across
+        # corrective releases while preserving the node's valid default mode.
+        for socket_name, value in (('Type', 'FOG_GLOW'), ('Threshold', 1.35),
+                                   ('Size', 7.0), ('Mix', -0.90)):
+            socket = glow.inputs.get(socket_name)
+            if socket is not None:
+                try:
+                    socket.default_value = value
+                except (AttributeError, TypeError, ValueError):
+                    pass
+        links.new(render.outputs['Image'], glow.inputs['Image'])
+        links.new(glow.outputs['Image'], output.inputs['Image'])
+    else:
+        scene.use_nodes = True
+        tree = scene.node_tree
+        nodes = tree.nodes
+        nodes.clear()
+        render = nodes.new('CompositorNodeRLayers')
+        glow = nodes.new('CompositorNodeGlare')
+        glow.glare_type = 'FOG_GLOW'
+        if hasattr(glow, 'threshold'):
+            glow.threshold = 1.35
+        if hasattr(glow, 'size'):
+            glow.size = 7
+        if hasattr(glow, 'mix'):
+            glow.mix = -0.90
+        output = nodes.new('CompositorNodeComposite')
+        tree.links.new(render.outputs['Image'], glow.inputs['Image'])
+        tree.links.new(glow.outputs['Image'], output.inputs['Image'])
 
 
 def main():
@@ -397,11 +424,12 @@ def main():
     cameras = {
         'hero': ((66, -94, 29), (0, 0, -14), 86),
         'top': ((0, -1, 112), (0, 0, -14), 66),
-        'section': ((40, -95, 14), (0, 0, -14), 78),
+        'section': ((44, -98, 2), (0, 0, -14), 80),
         'foyer': ((21, -48, 14), (0, -1, 0.5), 46),
         'controls': ((0, -34, -2.5), (0, -10.5, -2.8), 22),
-        'energy': ((16, -55, -22), (0, 0, -30.5), 34),
-        'process': ((-14, -34, -16), (-14, -2, -19.0), 24),
+        'energy': ((0, -44, -24), (0, 0, -31.0), 30),
+        'process': ((-14, -38, -18.0), (-14, -2, -18.5), 30),
+        'labs': ((0, -42, -10.25), (0, 8, -10.25), 48),
     }
     for name, (location, target, scale) in cameras.items():
         camera = bpy.data.objects.get('Review Camera | '+name)
@@ -455,7 +483,8 @@ def main():
                      'three instrument cabinets and overhead bus',
                      'paired rotor and filter glass cells with a north service walk',
                      'rotor service halo and guardrail', 'photon-array datum rings',
-                     'visible ceiling luminaires', 'subtle compositor glow'],
+                     'visible ceiling luminaires', 'dedicated rotor/filter-cell review camera',
+                     'subtle compositor glow'],
         'limitations': 'Architectural concept pass only; dimensions, engineering, photometry and fabrication remain unvalidated.'
     }
     (out/'r3_design_summary.json').write_text(json.dumps(result, indent=2, ensure_ascii=False))
