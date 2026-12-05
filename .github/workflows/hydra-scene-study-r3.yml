@@ -1,0 +1,80 @@
+name: HYDRA Blender scene R3
+
+on:
+  workflow_dispatch:
+    inputs:
+      r2_run:
+        description: Successful R2 source artifact run
+        required: true
+        default: '47453423716'
+  push:
+    paths:
+      - .github/workflows/hydra-scene-study-r3.yml
+      - hydra/studio/atlas/upgrade_scene_r3.py
+      - hydra/studio/atlas/verify_scene_r3.py
+      - hydra/studio/atlas/render_scene_r3.py
+      - hydra/studio/atlas/SCENE_R3_REQUEST.txt
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  build-scene:
+    runs-on: ubuntu-latest
+    env:
+      R2_RUN: ${{ inputs.r2_run || '47453423716' }}
+    steps:
+      - name: Checkout scene tools
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y blender
+
+      - name: Download verified R2 source scene
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.R2_RUN }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          name: hydra-scene-study-r2
+          path: hydra-r2
+
+      - name: Prepare inherited placement evidence
+        run: |
+          mkdir -p hydra-scene-r3
+          cp hydra-r2/placement_manifest.json hydra-scene-r3/
+          cp hydra-r2/100_pass_audit.json hydra-scene-r3/
+          cp hydra-r2/scene_summary.json hydra-scene-r3/
+
+      - name: Build R3 architectural art-direction pass
+        run: >-
+          blender -b --python-exit-code 1
+          --python hydra/studio/atlas/upgrade_scene_r3.py --
+          hydra-r2/HYDRA-ALPHA-R2-scene-study.blend hydra-scene-r3
+
+      - name: Reopen and verify source placements
+        run: >-
+          blender -b --python-exit-code 1
+          --python hydra/studio/atlas/verify_scene_r2.py --
+          hydra-scene-r3/HYDRA-ALPHA-R3-scene-review.blend hydra-scene-r3
+
+      - name: Audit R3 details and clearances
+        run: >-
+          blender -b --python-exit-code 1
+          --python hydra/studio/atlas/verify_scene_r3.py --
+          hydra-scene-r3/HYDRA-ALPHA-R3-scene-review.blend hydra-scene-r3
+
+      - name: Render R3 review views
+        run: >-
+          blender -b --python-exit-code 1
+          --python hydra/studio/atlas/render_scene_r3.py --
+          hydra-scene-r3/HYDRA-ALPHA-R3-scene-review.blend hydra-scene-r3
+          hero controls energy process
+
+      - name: Upload scene, audits, and renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: hydra-scene-study-r3
+          path: hydra-scene-r3/
+          if-no-files-found: error

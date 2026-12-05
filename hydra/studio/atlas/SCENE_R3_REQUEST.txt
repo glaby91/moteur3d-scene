@@ -1,0 +1,28 @@
+HYDRA ALPHA — SCENE R3 ART-DIRECTION PASS
+
+Status: REVIEW DRAFT, NOT A FINAL PRESENTATION.
+
+Keep the verified R2 placement of all 45 catalog assets. Improve the scene
+around them with readable architectural detail and a consistent graphite,
+titanium, warm-alloy and cyan visual language.
+
+R3 additions:
+- finished caps and posts around the central lightwell;
+- floor seams, route accents and room wayfinding;
+- two supervisory display banks and three instrument cabinets;
+- a connected thermal-process header, four risers and fitting demonstration;
+- a rotor service halo and guardrail;
+- photon-array datum rings and numbered floor markers;
+- visible ceiling luminaires and subtle compositor glow;
+- cutaway hero and interior review cameras.
+
+Validation:
+- inherit and retain the R2 100-check placement audit;
+- reopen the R3 blend and check every source asset's support elevation;
+- run the additional R3 integrity checks for scene details and clearances;
+- render review views before treating any composition as presentation-ready.
+
+Scope limits:
+This is architectural visualization only. It is not a structural, process,
+electrical, photometric or fabrication design. The lighting checks are not
+lux measurements. R3 is a design pass for review, not the finished scene.
