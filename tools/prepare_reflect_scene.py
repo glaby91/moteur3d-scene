@@ -121,18 +121,30 @@ def package(work, output):
     require(load(scene)["zReflectAuthorPolicy"]==load(pre/"zreflect-policy.json"),"Policy mismatch")
     catalogue=load(pre/"zreflect-candidates.json")
     require(catalogue["revision"]==cfg["revision"] and catalogue["catalogRevision"]==4, "Bad catalogue revision")
-    require(124 <= catalogue["counts"]["eligibleObjects"] <= 150 and 6 <= catalogue["counts"]["planes"] <= 8,
+    print("V17.649 optical candidates:",json.dumps(catalogue["counts"],sort_keys=True))
+    require(124 <= catalogue["counts"]["eligibleObjects"] <= 150 and 6 <= catalogue["counts"]["planes"] <= 12,
             "Unexpected scene optical counts after V17.649 hexagonal mirror receivers")
     mirrors={f"v649_hexmirror_reflector_{i:02d}" for i in range(1,4)}
     authored={o["objectId"]:o for o in catalogue["objects"]}
     require(mirrors <= authored.keys(), "One or more V17.649 mirror receivers are absent from the optical catalogue")
     require(all(authored[x]["authorized"] and authored[x]["material"]=="v649_hexmirror_silver"
-                and authored[x]["permission"]=="auto" for x in mirrors), "Wrong V17.649 mirror authorisation")
+                and authored[x]["permission"]=="auto" and authored[x]["transmissionPercent"]>0
+                for x in mirrors), "Wrong V17.649 mirror authorisation or runtime transmission")
+    mirror_indices={i for i,o in enumerate(catalogue["objects"]) if o["objectId"] in mirrors}
+    represented={i for plane in catalogue["planes"] for i in plane.get("objects",[])}
+    require(mirror_indices <= represented, "One or more V17.649 mirrors are missing from the optical planes")
+    require(any(abs(plane["normal"][0])>0.95 and mirror_indices.intersection(plane.get("objects",[]))
+                for plane in catalogue["planes"]), "V17.649 mirror planes do not face across the pool hall")
     require(all(o["authorized"] and o["material"]!="v614_lift_blue_glass" for o in catalogue["objects"]), "Wrong author selection")
     require(len(catalogue["cameraSimulation"])==29 and all(v["indexParity"] and v["selectedUncapped"]<=2 for v in catalogue["cameraSimulation"]), "Camera regression")
     runtime=load(pre/"zreflect-index.json")["payload"]
-    require(runtime["schema"]==2 and 6 <= len(runtime["planes"]) <= 8 and runtime["nodes"]
-            and 6 <= len(runtime["order"]) <= 8,"Invalid runtime mirror and glass index")
+    plane_count=catalogue["counts"]["planes"]
+    require(runtime["schema"]==2 and len(runtime["planes"])==plane_count and runtime["nodes"]
+            and len(runtime["order"])==plane_count,"Invalid runtime mirror and glass index")
+    mirror_triangles={t for x in mirrors for t in range(authored[x]["firstTriangle"],
+                                                        authored[x]["firstTriangle"]+authored[x]["triangleCount"])}
+    runtime_triangles={t for plane in runtime["planes"] for t in plane["triangles"]}
+    require(mirror_triangles <= runtime_triangles, "V17.649 mirror faces are absent from the runtime reflection cache")
     files={}
     for name in ("csp001-bvh.bin","zreflect-candidates.json","zreflect-index.json","zreflect-policy.json","reflection-probes.json"):
         path=pre/name

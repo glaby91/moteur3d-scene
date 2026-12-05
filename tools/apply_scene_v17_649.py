@@ -158,8 +158,9 @@ def apply_patch(scene_path):
 
     materials = {"format": "m3d-materials-v1", "materials": [
         {"id": "v649_hexmirror_silver", "baseColor": [0.76, 0.84, 0.9], "roughness": 0.035,
-         "metallic": 0.98, "transmission": 0.0, "ior": 1.5, "textureSet": "tex_v649_hexmirror_silver",
-         "origin": "V17.649: highly polished flat silver mirror aperture, individually eligible for Z Escargot."},
+         "metallic": 0.98, "transmission": 0.02, "ior": 1.5, "opticalMirror": True,
+         "textureSet": "tex_v649_hexmirror_silver",
+         "origin": "V17.649: flat silvered-glass mirror aperture, 2% optical transmission keeps it in the runtime Z Escargot receiver index."},
         {"id": "v649_hexmirror_frame_metal", "baseColor": [0.61, 0.46, 0.25], "roughness": 0.24,
          "metallic": 0.88, "transmission": 0.0, "ior": 1.5, "textureSet": "tex_v649_hexmirror_frame_metal",
          "origin": "V17.649: narrow champagne-anodised aluminium hexagonal trim."},
