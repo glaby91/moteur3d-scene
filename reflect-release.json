@@ -1,9 +1,11 @@
 {
   "schema": 1,
-  "revision": "V17.649",
-  "baseRevision": "V17.629",
-  "tag": "scene-reflect-V17.649",
+  "revision": "V17.650",
+  "baseRevision": "V17.649",
+  "tag": "scene-z-orb-V17.650",
   "engineCommit": "0582b22e3749b531a91cea543dd25a3e9e775e49",
   "channel": "reflect",
-  "policy": "config/zreflect-policy.json"
+  "policy": "config/zreflect-policy.json",
+  "validatedSourceCommit": "0fe914a16506cdd5a8560da8b1fa8af6795a8355",
+  "archiveSha256": "2f5f2990efca10afc66e685f12ac6be2ae5aaaddc6988ac754087f671bd78162"
 }
