@@ -15,6 +15,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Refuse to overwrite immutable scene release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view scene-z-orb-V17.650 --repo glaby91/moteur3d-scene --json tagName
+          if ($LASTEXITCODE -eq 0) { throw "V17.650 already published; use promotion workflow, never overwrite" }
+          $global:LASTEXITCODE=0
       - name: Download immutable V17.649 scene
         shell: pwsh
         env:
