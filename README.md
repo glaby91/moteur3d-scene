@@ -2,7 +2,7 @@
 
 Ce dépôt contient les données de la scène civique de référence de V17 : géométrie, instances, matériaux, textures et caméras. Il ne contient aucun exécutable ni code du moteur.
 
-> **Branche active de la scène :** `main`. V17.649 est publiée : elle ajoute trois miroirs hexagonaux plans de 4 m, suspendus dans le hall de piscine, sans masquer la fresque. La compilation native et la reconstruction des caches optiques sont réussies. [Télécharger la scène V17.649](https://github.com/glaby91/moteur3d-scene/releases/download/scene-reflect-V17.649/V17-scene.zip) · [Voir la release](https://github.com/glaby91/moteur3d-scene/releases/tag/scene-reflect-V17.649). Voir [BRANCH_STATUS.md](BRANCH_STATUS.md) pour le statut.
+> **Branche active de la scène :** `main`. V17.650 Z-ORB est la révision retenue : 310 panneaux, 620 faces miroir indépendantes, 12 lumières et 8 caméras supplémentaires. [Archive V17.650](https://github.com/glaby91/moteur3d-scene/releases/download/scene-z-orb-V17.650/V17-scene.zip) · [Release](https://github.com/glaby91/moteur3d-scene/releases/tag/scene-z-orb-V17.650). La publication principale promeut l'archive native existante après vérification de son SHA256.
 
 ## Révision publiée
 
@@ -55,3 +55,7 @@ La géométrie du geai reste issue du master V17.647 ; seules ses incrustations 
 
 Trois miroirs à face plane, d’ouverture réfléchissante 4 m (sommet à sommet), sont suspendus devant le vitrage latéral ouest du hall, tournés vers le bassin. Leurs cadres aluminium et six câbles acier sont des objets distincts ; seule la face argentée est explicitement inscrite comme récepteur `planarReflection=enabled` pour Z Escargot. La fresque du mur de fond reste dégagée. La release native comprend les trois faces dans le cache runtime ; 29 vues de contrôle passent avec parité d’index. Cette intégration vérifie des récepteurs plans supplémentaires ; elle ne prétend pas résoudre les reflets d’une surface d’eau ondulée. [Dossier V17.649](docs/V17.649-miroirs-hexagonaux.md).
 
+
+### V17.650 — Z-ORB
+
+Ajout d'une Géode miroir de 12 m sur le parvis, à accès direct par trois marches, sans escalier intérieur. 310 panneaux après découpe, 620 récepteurs miroir indépendants, 639 instances et 15 458 triangles ajoutés, 12 sources lumineuses et 8 caméras. Le moteur reste inchangé. Le compilateur natif et ses deux tests ont réussi (run [49008469439](https://github.com/glaby91/moteur3d-scene/actions/runs/49008469439)). Les limites actuelles d'Escargot (quatre récepteurs, absence de récursivité) restent volontaires ; reflets incomplets et consommation mémoire à investiguer. Le diagnostic 009 est une branche du dépôt moteur, non fusionnée ici. V17.649 reste disponible pour retour arrière. Le générateur `tools/z_orb_650.py` est reproductible depuis V17.649 ; l'archive validée V17.650 ne doit pas être reconstruite sous le même tag.
