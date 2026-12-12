@@ -1,12 +1,12 @@
 # État des branches — scène CSE WARP
 
-Audit mis à jour le 5 décembre 2026.
+Audit mis à jour le 12 décembre 2026.
 
 ## Repère immédiat
 
 **Branche de travail et de publication :** `main`  
-**Révision publiée depuis `main` :** V17.649 (`scene-reflect-V17.649`).  
-**Dernière release confirmée :** V17.649 ; scène compilée et caches optiques régénérés par le workflow natif.
+**Révision principale retenue :** V17.650 (`scene-z-orb-V17.650`), promotion par le workflow après contrôle SHA256.  
+**Dernière release native validée :** V17.650, issue du run 49008469439 ; V17.649 conservée comme retour arrière.
 
 V17.647 repart du maître UHD détaillé, retire la plaque, ajoute deux suspentes et 53 points lumineux, et ouvre la travée centrale en vitrages clairs intégrés à la trame acier.
 
@@ -34,3 +34,7 @@ Ne pas reprendre les branches `package/*` pour modifier la scène civique de ré
 
 La publication V17.649 depuis `main` a recompilé la scène, régénéré le BVH et l’index Z Reflect, puis créé la release. Le contrôle final confirme les trois faces dans le cache runtime et la parité de l’index sur 29 vues simulées ; le maximum observé est de trois candidats non plafonnés.
 
+
+## Z-ORB V17.650
+
+620 faces miroir, 310 panneaux, 12 lumières, 8 caméras. Tests natifs 2/2 réussis. La promotion réutilise exactement les octets déjà publiés. Reflets incomplets et mémoire à diagnostiquer ; aucune fusion du moteur 009.

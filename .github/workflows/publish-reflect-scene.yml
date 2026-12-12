@@ -58,6 +58,25 @@ jobs:
           PY
               git merge-base --is-ancestor db26889c6c3aa4abf8a380fefac0d338fdad83ce HEAD
               gh release edit "$tag" --prerelease=false --latest --title 'V17.631 — scène principale CSE WARP'
+            elif [ "$tag" = 'scene-z-orb-V17.650' ]; then
+              gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > release-api.json
+              python - <<'PY'
+          import json
+          r=json.load(open('release-api.json'))
+          assert r['tag_name']=='scene-z-orb-V17.650' and not r['draft']
+          assert r['target_commitish']=='0fe914a16506cdd5a8560da8b1fa8af6795a8355'
+          a={x['name']: x for x in r['assets']}
+          assert a['V17-scene.zip']['digest']=='sha256:2f5f2990efca10afc66e685f12ac6be2ae5aaaddc6988ac754087f671bd78162'
+          for name in ('SCENE_VERSION.json','geometry-report.json','native-report.json'):
+              assert a[name]['size']>0
+          PY
+              test "$(git rev-list -n 1 "$tag")" = '0fe914a16506cdd5a8560da8b1fa8af6795a8355'
+              git merge-base --is-ancestor 0fe914a16506cdd5a8560da8b1fa8af6795a8355 HEAD
+              if [ "$GITHUB_REF_NAME" = 'main' ]; then
+                gh release edit "$tag" --prerelease=false --latest --title 'V17.650 — scène principale CSE WARP — Z-ORB'
+                gh release view "$tag" --json isPrerelease,isDraft,tagName
+                test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$tag"
+              fi
             elif [ "$tag" = 'scene-reflect-V17.644' ]; then
               gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > release-api.json
               python - <<'PY'
@@ -125,6 +144,10 @@ jobs:
             fi
             echo 'exists=true' >> "$GITHUB_OUTPUT"
           else
+            if [ "$tag" = 'scene-z-orb-V17.650' ]; then
+              echo 'Immutable validated Z-ORB release missing; refusing to rebuild or replace it.' >&2
+              exit 1
+            fi
             echo 'exists=false' >> "$GITHUB_OUTPUT"
           fi
   build:

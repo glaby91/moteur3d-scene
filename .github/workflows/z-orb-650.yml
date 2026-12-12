@@ -1,0 +1,103 @@
+name: Z-ORB V17.650 scene and native optical diagnostic
+on:
+  push:
+    branches: [feature/z-orb-v17.650]
+    paths: ['tools/z_orb_650.py', '.github/workflows/z-orb-650.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scene:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refuse to overwrite immutable scene release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view scene-z-orb-V17.650 --repo glaby91/moteur3d-scene --json tagName
+          if ($LASTEXITCODE -eq 0) { throw "V17.650 already published; use promotion workflow, never overwrite" }
+          $global:LASTEXITCODE=0
+      - name: Download immutable V17.649 scene
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force base | Out-Null
+          gh release download scene-reflect-V17.649 --repo glaby91/moteur3d-scene --pattern V17-scene.zip --dir base
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -c "import zipfile; z=zipfile.ZipFile('base/V17-scene.zip'); assert z.testzip() is None; z.extractall('stage')"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Generate scene and run static diagnostics once
+        shell: pwsh
+        run: |
+          python tools/z_orb_650.py apply --stage stage --source $env:GITHUB_SHA --engine 0582b22e3749b531a91cea543dd25a3e9e775e49
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/z_orb_650.py source --stage stage --out dist-source
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Z-ORB-V17.650-source
+          path: dist-source/
+          if-no-files-found: error
+      - uses: actions/checkout@v5
+        with:
+          repository: glaby91/moteur3d
+          ref: 0582b22e3749b531a91cea543dd25a3e9e775e49
+          path: engine
+          persist-credentials: false
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          modules: qtmultimedia
+          cache: true
+      - name: Build unchanged native scene compiler and optical smoke tests
+        shell: pwsh
+        run: |
+          $sceneRoot = (Resolve-Path stage/benchmark-civic).Path
+          cmake -S engine/v17 -B build -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR" "-DV17_SCENE_SOURCE_DIR=$sceneRoot" -DM3D_REQUIRE_VULKAN=OFF
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build build --config Release --target cse_scene_precompiler v17_csp001_smoke v17_zreflect_index_smoke --parallel 4
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Native smoke tests and scene sidecars
+        shell: pwsh
+        run: |
+          $core = Get-ChildItem build -Recurse -File -Filter moteur3d_v16_core.dll | Select-Object -First 1
+          $exe = Get-ChildItem build -Recurse -File -Filter cse_scene_precompiler.exe | Select-Object -First 1
+          if (!$core -or !$exe) { throw "Compiler or DLL missing" }
+          $env:PATH = "$($core.DirectoryName);$env:QT_ROOT_DIR/bin;$env:PATH"
+          ctest --test-dir build -C Release -R "^(v17_zreflect_spatial_60000|v17_csp001_roundtrip_visibility)$" --output-on-failure --no-tests=error
+          $testCode=$LASTEXITCODE
+          $env:M3D_CSP001 = "0"
+          & $exe.FullName (Resolve-Path stage/benchmark-civic/scene.json).Path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Set-Content -Path stage/benchmark-civic/reports/v650-smoke-exit.txt -Value $testCode
+          python tools/z_orb_650.py native --stage stage --out dist-native
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Z-ORB-V17.650-native
+          path: dist-native/
+          if-no-files-found: error
+      - name: Publish isolated experimental scene (never latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: scene-z-orb-V17.650
+          name: V17.650 — Z-ORB experimental
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          make_latest: false
+          files: |
+            dist-native/V17-scene.zip
+            dist-native/SCENE_VERSION.json
+            dist-native/geometry-report.json
+            dist-native/native-report.json
+          fail_on_unmatched_files: true
