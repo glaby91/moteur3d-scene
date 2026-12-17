@@ -1,0 +1,86 @@
+name: Z Scene 002 - architectural LumaTrace profile
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/z_scene_profiles_002.py'
+      - '.github/workflows/publish-scene-profiles-002.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zscene-profiles-002
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch and verify immutable master scene V17.650
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download scene-z-orb-V17.650 --pattern V17-scene.zip --dir base
+          echo '2f5f2990efca10afc66e685f12ac6be2ae5aaaddc6988ac754087f671bd78162  base/V17-scene.zip' | sha256sum -c -
+          python3 -m zipfile -e base/V17-scene.zip stage
+      - name: Generate and verify all profiles
+        run: python3 tools/z_scene_profiles_002.py --source stage/benchmark-civic --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZScene-002-LT
+          path: |
+            dist/ZScene-lt.zip
+            dist/LT002-report.json
+          if-no-files-found: error
+      - name: Publish beta scene profiles without promoting the default scene
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="scene-profiles-V17.650-LT002-${GITHUB_SHA:0:8}"
+          sha256sum dist/ZScene-*.zip > dist/SHA256SUMS.txt
+          gh release create "$tag" dist/ZScene-*.zip dist/LT002-report.json dist/SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --latest=false --title "V17.650 — Z Scene 002 architectural LT" --notes "Single source V17.650. MASTER, DX11 and Vulkan retain the original geometry. LT refines genuinely large architectural faces, protects optical and detailed objects, and invalidates obsolete acceleration caches. Extract the four ZIPs into scene-profiles beside WARP. Explicit launch: moteur3d_v17.exe --scene-set scene-profiles --profile lt. Static checks completed; native rendering and FPS not certified. Default scene release unchanged."
+  native:
+    needs: generate
+    runs-on: windows-2022
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ZScene-002-LT
+          path: input
+      - uses: actions/checkout@v5
+        with:
+          repository: glaby91/moteur3d
+          ref: 2d355667834bc126db4033d750b0e51994359c52
+          path: engine
+          persist-credentials: false
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          modules: qtmultimedia
+          cache: true
+      - name: Build native scene precompiler
+        shell: pwsh
+        run: |
+          Expand-Archive input/ZScene-lt.zip -DestinationPath stage
+          $sceneRoot = (Resolve-Path stage/lt).Path
+          cmake -S engine/v17 -B build -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR" "-DV17_SCENE_SOURCE_DIR=$sceneRoot" -DM3D_REQUIRE_VULKAN=OFF
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build build --config Release --target cse_scene_precompiler --parallel 4
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Validate native load and rebuild acceleration data
+        shell: pwsh
+        run: |
+          $core = Get-ChildItem build -Recurse -File -Filter moteur3d_v16_core.dll | Select-Object -First 1
+          $exe = Get-ChildItem build -Recurse -File -Filter cse_scene_precompiler.exe | Select-Object -First 1
+          if (!$core -or !$exe) { throw "Native compiler missing" }
+          $env:PATH = "$($core.DirectoryName);$env:QT_ROOT_DIR/bin;$env:PATH"
+          $env:M3D_CSP001 = "0"
+          & $exe.FullName (Resolve-Path stage/lt/scene.json).Path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
