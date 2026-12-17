@@ -4,7 +4,9 @@ from collections import Counter
 P=pathlib.Path
 SOURCE="V17.650"
 PROFILE="V17.650-LT002"
-BUDGET=180000
+BUDGET=60000
+MIN_FACE_AREA=12.0
+TARGET_FACE_AREA=4.0
 STRUCT=re.compile(r"mur|wall|sol|floor|dalle|slab|plafond|ceiling|toit|roof|parvis|terrain|paver|plaza|facade|façade|soubassement|deck|cloison|terrasse",re.I)
 EXCLUDE=re.compile(r"voiture|porsche|camion|truck|carrosserie|arbre|tree|foliage|vegetation|végétation|fresque|fresco|personnage|mockingjay|geai|z.orb|miroir|mirror|glass|verre|vitr|water|eau|luminaire|lampe|lamp|emiss|mosa[iï]que",re.I)
 def read(p): return json.loads(p.read_text(encoding="utf-8-sig"))
@@ -46,33 +48,54 @@ def box_grid(mid,size,step):
                 A=base+j*(nu+1)+i;B=A+1;D=A+nu+1;C=D+1
                 f.extend([[A,B,C],[A,C,D]])
     return dict(id=mid,type="triangle_mesh",vertices=v,uv=uv,faces=f),n
+def world_area(v,f,size):
+    a,b,c=(v[i] for i in f)
+    return .5*norm(cross([d*s for d,s in zip(sub(b,a),size)],[d*s for d,s in zip(sub(c,a),size)]))
 def plane_grid(mid,m,size,step):
-    v=m["vertices"];uv=m.get("uv");faces=m["faces"]
-    if len(faces)>2 or not faces or m.get("normals") or not uv or len(uv)!=len(v):return None
-    if set(m)-{"id","type","vertices","uv","faces","note"}:return None
-    a,b,c=[v[i] for i in faces[0]];normal=cross(sub(b,a),sub(c,a))
-    if norm(normal)<1e-10 or any(abs(dot(normal,sub(p,a)))/norm(normal)>1e-7 for p in v):return None
-    def length(a,b):return norm([d*s for d,s in zip(sub(a,b),size)])
-    maxedge=max(length(v[i],v[j]) for f in faces for i,j in zip(f,f[1:]+f[:1]))
-    area=sum(norm(cross([d*s for d,s in zip(sub(v[f[1]],v[f[0]]),size)],[d*s for d,s in zip(sub(v[f[2]],v[f[0]]),size)]))*.5 for f in faces)
-    if area<8 or maxedge<=2*step:return None
-    n=min(48,max(2,math.ceil(maxedge/step)))
-    verts=[];tex=[];out=[];cache={}
-    for face in faces:
-        def point(i,j):
-            # Canonical rational weights give identical shared-edge positions.
-            weights=sorted((idx,w) for idx,w in zip(face,(n-i-j,i,j)) if w)
-            key=tuple(weights)
-            if key not in cache:
-                cache[key]=len(verts)
-                verts.append([sum(v[k][q]*w for k,w in weights)/n for q in range(3)])
-                tex.append([sum(uv[k][q]*w for k,w in weights)/n for q in range(2)])
-            return cache[key]
-        for i in range(n):
-            for j in range(n-i):
-                out.append([point(i,j),point(i+1,j),point(i,j+1)])
-                if i+j<n-1:out.append([point(i+1,j),point(i+1,j+1),point(i,j+1)])
-    return dict(id=mid,type="triangle_mesh",vertices=verts,uv=tex,faces=out),[n]
+    # Local conforming edge refinement. Only very large source triangles seed
+    # refinement; adjacent faces split solely to eliminate hanging edges.
+    if m.get("normals") or set(m)-{"id","type","vertices","uv","faces","note"}:return None
+    v=copy.deepcopy(m["vertices"]);uv=copy.deepcopy(m.get("uv"))
+    if not uv or len(uv)!=len(v):return None
+    faces=copy.deepcopy(m["faces"])
+    if not faces:return None
+    target=max(TARGET_FACE_AREA,step*step/2)
+    active=[world_area(v,f,size)>=MIN_FACE_AREA for f in faces]
+    if not any(active):return None
+    for _ in range(5):
+        def geomkey(a,b):return tuple(sorted((tuple(v[a]),tuple(v[b]))))
+        marked=set()
+        for f,on in zip(faces,active):
+            if on and world_area(v,f,size)>target:
+                a,b=max(zip(f,f[1:]+f[:1]),key=lambda e:norm([d*s for d,s in zip(sub(v[e[0]],v[e[1]]),size)]))
+                marked.add(geomkey(a,b))
+        if not marked:break
+        cache={};out=[];flags=[]
+        def midpoint(a,b):
+            k=tuple(sorted((a,b)))
+            if k not in cache:
+                cache[k]=len(v);v.append([(x+y)*.5 for x,y in zip(v[a],v[b])]);uv.append([(x+y)*.5 for x,y in zip(uv[a],uv[b])])
+            return cache[k]
+        for f,on in zip(faces,active):
+            a,b,c=f;edges=[(a,b),(b,c),(c,a)]
+            split=[midpoint(x,y) if geomkey(x,y) in marked else None for x,y in edges]
+            n=sum(i is not None for i in split)
+            if n==0:parts=[f]
+            elif n==1:
+                k=next(i for i,x in enumerate(split) if x is not None)
+                a,b,c=f[k],f[(k+1)%3],f[(k+2)%3];m0=split[k]
+                parts=[[a,m0,c],[m0,b,c]]
+            elif n==3:
+                x,y,z=split;parts=[[a,x,z],[x,b,y],[z,y,c],[x,y,z]]
+            else:
+                k=next(i for i,x in enumerate(split) if x is None)
+                a,b,c=f[(k+1)%3],f[(k+2)%3],f[k]
+                x,y=split[(k+1)%3],split[(k+2)%3]
+                parts=[[x,b,y],[a,x,y],[a,y,c]]
+            out.extend(parts);flags.extend([on]*len(parts))
+        faces,active=out,flags
+        if len(faces)>80000 or len(v)>200000:return None
+    return dict(id=mid,type="triangle_mesh",vertices=v,uv=uv,faces=faces),[]
 def check(m,orig,size):
     v=m["vertices"];f=m["faces"]
     req(len(v)<=200000 and len(f)<=80000 and len(v)==len(m["uv"]),"native limits")
@@ -111,18 +134,19 @@ def main():
             if "lumaTraceTriangleSamples" in o:skips["authored triangle samples"]+=1;continue
             size=o.get("size",[1,1,1]);dims=sorted(size)
             if m["type"]=="box":
-                if dims[1]<2 or dims[2]*dims[1]<8 or dims[0]>.25*dims[1]:skips["small or not slab"]+=1;continue
+                if dims[1]<2 or dims[2]*dims[1]*.5<MIN_FACE_AREA or dims[0]>.25*dims[1]:skips["small or not slab"]+=1;continue
                 area=dims[1]*dims[2]
-            elif m["type"]=="triangle_mesh" and len(m["faces"])<=2:
-                area=sum(norm(cross([d*s for d,s in zip(sub(m["vertices"][face[1]],m["vertices"][face[0]]),size)],[d*s for d,s in zip(sub(m["vertices"][face[2]],m["vertices"][face[0]]),size)]))*.5 for face in m["faces"])
-                if area<8:continue
+            elif m["type"]=="triangle_mesh":
+                if m.get("normals") or not m.get("uv"):skips["protected mesh attributes"]+=1;continue
+                area=max((world_area(m["vertices"],face,size) for face in m["faces"]),default=0)
+                if area<MIN_FACE_AREA:skips["no large triangle"]+=1;continue
             else:skips["existing mesh or nonplanar primitive"]+=1;continue
             interior=bool(re.search("interieur|intérieur|architecture|palais|piscine|hall",label,re.I))
             candidates.append((not interior,-area,o["id"],f,o,m,size))
     added=0;changes=[];new=[];changed=set()
     for outdoor,negarea,id,f,o,m,size in sorted(candidates,key=lambda x:x[:3]):
         mid="lt002_"+id
-        step=2.0 if outdoor else 1.0
+        step=4.0 if outdoor else 2.5
         for multiplier in (1,2,4,8):
             actual=step*multiplier
             if m["type"]=="box":
@@ -137,7 +161,7 @@ def main():
             check(refined,orig,size)
             req(mid not in mesh,"mesh ID collision")
             mesh[mid]=refined;new.append(refined);added+=delta;changed.add(f)
-            changes.append(dict(id=id,parent=o.get("parent"),sourceMesh=o["geometry"],mesh=mid,trianglesBefore=count(m),trianglesAfter=len(refined["faces"]),grid=grid,targetStepM=actual))
+            changes.append(dict(id=id,parent=o.get("parent"),sourceMesh=o["geometry"],mesh=mid,trianglesBefore=count(m),trianglesAfter=len(refined["faces"]),grid=grid,targetStepM=actual,maxTriangleAreaBeforeM2=max(world_area(orig["vertices"],face,size) for face in orig["faces"]),maxTriangleAreaAfterM2=max(world_area(refined["vertices"],face,size) for face in refined["faces"])))
             o["geometry"]=mid
             break
         else:skips["budget or unsupported plane"]+=1
@@ -146,11 +170,12 @@ def main():
     rel="geometry/lt002-architectural.json";write(lt/rel,dict(format="m3d-geometry-v1",units="m",meshes=new))
     lt_doc=copy.deepcopy(doc);lt_doc["sectors"][0]["geometry"].append(rel);write(lt/"scene.json",lt_doc)
     # Index buffers reference old triangle indices. Keep author policies, never stale compiled caches.
-    shutil.rmtree(lt/"precomputed",ignore_errors=True)
+    for name in ("csp001-bvh.bin","zreflect-candidates.json","zreflect-index.json","manifest.json"):
+        (lt/"precomputed"/name).unlink(missing_ok=True)
     for f in lt.rglob("*.m3dgi"):f.unlink()
     for k in ("materials","pbr","lighting","cameras","environment"):
         for f in refs(src,doc,k):req(sha(f)==sha(lt/f.relative_to(src)),"changed resource "+str(f))
-    report=dict(sourceRevision=SOURCE,profile=PROFILE,sourceManifestSHA256=basehash,sourceTrianglesUpperBound=before,addedTriangles=added,derivedTrianglesUpperBound=before+added,instanceCount=sum(len(d["instances"]) for d in instfiles.values()),changedInstances=len(changes),budget=BUDGET,skips=dict(skips),changes=changes,validation="static area, winding, bounds, materials and shared data; native rendering not yet validated")
+    report=dict(sourceRevision=SOURCE,profile=PROFILE,sourceManifestSHA256=basehash,sourceTrianglesUpperBound=before,addedTriangles=added,derivedTrianglesUpperBound=before+added,instanceCount=sum(len(d["instances"]) for d in instfiles.values()),changedInstances=len(changes),budget=BUDGET,minSourceFaceAreaM2=MIN_FACE_AREA,targetAreaM2=TARGET_FACE_AREA,skips=dict(skips),changes=changes,validation="static area, winding, bounds, materials and shared data; native rendering not yet validated")
     write(out/"LT002-report.json",report)
     entries={}
     for profile in ("master","dx11","vulkan","lt"):
