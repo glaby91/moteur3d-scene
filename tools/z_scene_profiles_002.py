@@ -1,0 +1,169 @@
+"""Z Scene Generator 002: conservative architectural LT profile of V17.650."""
+import argparse, copy, hashlib, json, math, pathlib, re, shutil, zipfile
+from collections import Counter
+P=pathlib.Path
+SOURCE="V17.650"
+PROFILE="V17.650-LT002"
+BUDGET=180000
+STRUCT=re.compile(r"mur|wall|sol|floor|dalle|slab|plafond|ceiling|toit|roof|parvis|terrain|paver|plaza|facade|façade|soubassement|deck|cloison|terrasse",re.I)
+EXCLUDE=re.compile(r"voiture|porsche|camion|truck|carrosserie|arbre|tree|foliage|vegetation|végétation|fresque|fresco|personnage|mockingjay|geai|z.orb|miroir|mirror|glass|verre|vitr|water|eau|luminaire|lampe|lamp|emiss|mosa[iï]que",re.I)
+def read(p): return json.loads(p.read_text(encoding="utf-8-sig"))
+def write(p,x):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+def sha(p):
+    with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+def req(x,m):
+    if not x:raise ValueError(m)
+def refs(root,doc,k):
+    return [root/p for p in dict.fromkeys(p for s in doc["sectors"] for p in s.get(k,[]))]
+def cross(a,b):return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+def sub(a,b):return tuple(x-y for x,y in zip(a,b))
+def dot(a,b):return sum(x*y for x,y in zip(a,b))
+def norm(a):return math.sqrt(dot(a,a))
+def box_grid(mid,size,step):
+    # Identical local corners, winding and per-face UV scale to native bridge.
+    x=y=z=.5
+    quads=[((-x,-y,z),(x,-y,z),(x,y,z),(-x,y,z)),
+           ((x,-y,-z),(-x,-y,-z),(-x,y,-z),(x,y,-z)),
+           ((x,-y,z),(x,-y,-z),(x,y,-z),(x,y,z)),
+           ((-x,-y,-z),(-x,-y,z),(-x,y,z),(-x,y,-z)),
+           ((-x,y,z),(x,y,z),(x,y,-z),(-x,y,-z)),
+           ((-x,-y,-z),(x,-y,-z),(x,-y,z),(-x,-y,z))]
+    n=[max(1,math.ceil(a/step)) for a in size]
+    v=[];uv=[];f=[]
+    for k,(a,b,c,d) in enumerate(quads):
+        uax,vax=((0,1) if k<2 else (2,1) if k<4 else (0,2))
+        nu,nv=n[uax],n[vax];base=len(v)
+        for j in range(nv+1):
+            t=j/nv
+            for i in range(nu+1):
+                s=i/nu
+                v.append([a[q]+s*(b[q]-a[q])+t*(d[q]-a[q]) for q in range(3)])
+                uv.append([s*size[uax]*.5,t*size[vax]*.5])
+        for j in range(nv):
+            for i in range(nu):
+                A=base+j*(nu+1)+i;B=A+1;D=A+nu+1;C=D+1
+                f.extend([[A,B,C],[A,C,D]])
+    return dict(id=mid,type="triangle_mesh",vertices=v,uv=uv,faces=f),n
+def plane_grid(mid,m,size,step):
+    v=m["vertices"];uv=m.get("uv");faces=m["faces"]
+    if len(faces)>2 or not faces or m.get("normals") or not uv or len(uv)!=len(v):return None
+    if set(m)-{"id","type","vertices","uv","faces","note"}:return None
+    a,b,c=[v[i] for i in faces[0]];normal=cross(sub(b,a),sub(c,a))
+    if norm(normal)<1e-10 or any(abs(dot(normal,sub(p,a)))/norm(normal)>1e-7 for p in v):return None
+    def length(a,b):return norm([d*s for d,s in zip(sub(a,b),size)])
+    maxedge=max(length(v[i],v[j]) for f in faces for i,j in zip(f,f[1:]+f[:1]))
+    area=sum(norm(cross([d*s for d,s in zip(sub(v[f[1]],v[f[0]]),size)],[d*s for d,s in zip(sub(v[f[2]],v[f[0]]),size)]))*.5 for f in faces)
+    if area<8 or maxedge<=2*step:return None
+    n=min(48,max(2,math.ceil(maxedge/step)))
+    verts=[];tex=[];out=[];cache={}
+    for face in faces:
+        def point(i,j):
+            # Canonical rational weights give identical shared-edge positions.
+            weights=sorted((idx,w) for idx,w in zip(face,(n-i-j,i,j)) if w)
+            key=tuple(weights)
+            if key not in cache:
+                cache[key]=len(verts)
+                verts.append([sum(v[k][q]*w for k,w in weights)/n for q in range(3)])
+                tex.append([sum(uv[k][q]*w for k,w in weights)/n for q in range(2)])
+            return cache[key]
+        for i in range(n):
+            for j in range(n-i):
+                out.append([point(i,j),point(i+1,j),point(i,j+1)])
+                if i+j<n-1:out.append([point(i+1,j),point(i+1,j+1),point(i,j+1)])
+    return dict(id=mid,type="triangle_mesh",vertices=verts,uv=tex,faces=out),[n]
+def check(m,orig,size):
+    v=m["vertices"];f=m["faces"]
+    req(len(v)<=200000 and len(f)<=80000 and len(v)==len(m["uv"]),"native limits")
+    def metrics(v,f):
+        total=0.;signed=[0.,0.,0.]
+        for a,b,c in f:
+            p=[d*s for d,s in zip(sub(v[b],v[a]),size)]
+            q=[d*s for d,s in zip(sub(v[c],v[a]),size)]
+            n=cross(p,q);area=norm(n)
+            req(area>1e-8,"degenerate triangle")
+            total+=area*.5
+            for k in range(3):signed[k]+=n[k]
+        return total,signed
+    a,n=metrics(v,f);b,o=metrics(orig["vertices"],orig["faces"])
+    req(abs(a-b)<=max(1e-7,b*1e-9) and norm(sub(n,o))<=max(1e-7,b*1e-9),"area/winding changed")
+    for k in range(3):
+        req(abs(min(p[k] for p in v)-min(p[k] for p in orig["vertices"]))<1e-8 and abs(max(p[k] for p in v)-max(p[k] for p in orig["vertices"]))<1e-8,"bounds changed")
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--source",type=P,required=True);p.add_argument("--out",type=P,required=True);a=p.parse_args()
+    src=a.source;out=a.out;out.mkdir(parents=True,exist_ok=True)
+    doc=read(src/"scene.json");req(doc["revision"]==SOURCE,"wrong source")
+    mesh={m["id"]:m for f in refs(src,doc,"geometry") for m in read(f)["meshes"]}
+    mats={m["id"]:m for f in refs(src,doc,"materials") for m in read(f)["materials"]}
+    basehash=sha(src/"scene.json")
+    root=out/"work";lt=root/"lt";shutil.copytree(src,lt)
+    instfiles={f.relative_to(src):read(f) for f in refs(src,doc,"instances")}
+    candidates=[];skips=Counter();before=0
+    def count(m):return len(m["faces"]) if m["type"]=="triangle_mesh" else {"box":12,"uv_sphere":168,"foliage_canopy":288}[m["type"]]
+    for f,d in instfiles.items():
+        for o in d["instances"]:
+            m=mesh[o["geometry"]];before+=count(m)
+            label=o.get("parent","")+" "+o["id"]+" "+o["material"]+" "+m["id"]
+            mat=mats[o["material"]]
+            if not STRUCT.search(label):skips["non-architectural"]+=1;continue
+            if EXCLUDE.search(label) or o.get("planarReflection")=="enabled" or mat.get("opticalMirror") or mat.get("transmission",0)>.05 or mat.get("emission"):skips["protected optics/art/detail"]+=1;continue
+            if "lumaTraceTriangleSamples" in o:skips["authored triangle samples"]+=1;continue
+            size=o.get("size",[1,1,1]);dims=sorted(size)
+            if m["type"]=="box":
+                if dims[1]<2 or dims[2]*dims[1]<8 or dims[0]>.25*dims[1]:skips["small or not slab"]+=1;continue
+                area=dims[1]*dims[2]
+            elif m["type"]=="triangle_mesh" and len(m["faces"])<=2:
+                area=sum(norm(cross([d*s for d,s in zip(sub(m["vertices"][face[1]],m["vertices"][face[0]]),size)],[d*s for d,s in zip(sub(m["vertices"][face[2]],m["vertices"][face[0]]),size)]))*.5 for face in m["faces"])
+                if area<8:continue
+            else:skips["existing mesh or nonplanar primitive"]+=1;continue
+            interior=bool(re.search("interieur|intérieur|architecture|palais|piscine|hall",label,re.I))
+            candidates.append((not interior,-area,o["id"],f,o,m,size))
+    added=0;changes=[];new=[];changed=set()
+    for outdoor,negarea,id,f,o,m,size in sorted(candidates,key=lambda x:x[:3]):
+        mid="lt002_"+id
+        step=2.0 if outdoor else 1.0
+        for multiplier in (1,2,4,8):
+            actual=step*multiplier
+            if m["type"]=="box":
+                dims=[max(1,math.ceil(s/actual)) for s in size]
+                if 4*(dims[0]*dims[1]+dims[0]*dims[2]+dims[1]*dims[2])>80000:continue
+                result=box_grid(mid,size,actual);orig=box_grid("original",size,max(size))[0]
+            else:
+                result=plane_grid(mid,m,size,actual);orig=m
+                if result is None:continue
+            refined,grid=result;delta=len(refined["faces"])-count(m)
+            if delta<=0 or len(refined["faces"])>80000 or added+delta>BUDGET:continue
+            check(refined,orig,size)
+            req(mid not in mesh,"mesh ID collision")
+            mesh[mid]=refined;new.append(refined);added+=delta;changed.add(f)
+            changes.append(dict(id=id,parent=o.get("parent"),sourceMesh=o["geometry"],mesh=mid,trianglesBefore=count(m),trianglesAfter=len(refined["faces"]),grid=grid,targetStepM=actual))
+            o["geometry"]=mid
+            break
+        else:skips["budget or unsupported plane"]+=1
+    req(changes and added>0,"no refinement produced")
+    for f in changed:write(lt/f,instfiles[f])
+    rel="geometry/lt002-architectural.json";write(lt/rel,dict(format="m3d-geometry-v1",units="m",meshes=new))
+    lt_doc=copy.deepcopy(doc);lt_doc["sectors"][0]["geometry"].append(rel);write(lt/"scene.json",lt_doc)
+    # Index buffers reference old triangle indices. Keep author policies, never stale compiled caches.
+    shutil.rmtree(lt/"precomputed",ignore_errors=True)
+    for f in lt.rglob("*.m3dgi"):f.unlink()
+    for k in ("materials","pbr","lighting","cameras","environment"):
+        for f in refs(src,doc,k):req(sha(f)==sha(lt/f.relative_to(src)),"changed resource "+str(f))
+    report=dict(sourceRevision=SOURCE,profile=PROFILE,sourceManifestSHA256=basehash,sourceTrianglesUpperBound=before,addedTriangles=added,derivedTrianglesUpperBound=before+added,instanceCount=sum(len(d["instances"]) for d in instfiles.values()),changedInstances=len(changes),budget=BUDGET,skips=dict(skips),changes=changes,validation="static area, winding, bounds, materials and shared data; native rendering not yet validated")
+    write(out/"LT002-report.json",report)
+    entries={}
+    for profile in ("master","dx11","vulkan","lt"):
+        dest=lt if profile=="lt" else root/profile
+        if profile!="lt":shutil.copytree(src,dest)
+        meta=dict(schema=1,profile=profile,sourceRevision=SOURCE,sourceManifestSHA256=basehash,geometryRevision=PROFILE if profile=="lt" else SOURCE,optimizer="architectural-grid-002" if profile=="lt" else "identity",stage="beta",inventory=dict(triangleUpperBound=before+added if profile=="lt" else before,objects=report["instanceCount"]))
+        write(dest/"Z_SCENE_PROFILE.json",meta);entries[profile]=dict(path=profile+"/scene.json",**meta)
+    write(root/"Z_SCENE_SET.json",dict(schema=1,profiles=entries))
+    for profile in entries:
+        with zipfile.ZipFile(out/("ZScene-"+profile+".zip"),"w",zipfile.ZIP_DEFLATED,compresslevel=5) as z:
+            z.write(root/"Z_SCENE_SET.json","Z_SCENE_SET.json")
+            for f in sorted((root/profile).rglob("*")):
+                if f.is_file():z.write(f,f.relative_to(root).as_posix())
+        with zipfile.ZipFile(out/("ZScene-"+profile+".zip")) as z:req(z.testzip() is None,"archive CRC")
+    print(json.dumps({k:v for k,v in report.items() if k!="changes"},indent=2))
+if __name__=="__main__":main()
