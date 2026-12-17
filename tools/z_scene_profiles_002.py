@@ -122,13 +122,22 @@ def main():
     basehash=sha(src/"scene.json")
     root=out/"work";lt=root/"lt";shutil.copytree(src,lt)
     instfiles={f.relative_to(src):read(f) for f in refs(src,doc,"instances")}
-    candidates=[];skips=Counter();before=0
+    candidates=[];skips=Counter();before=0;large_inventory=[]
     def count(m):return len(m["faces"]) if m["type"]=="triangle_mesh" else {"box":12,"uv_sphere":168,"foliage_canopy":288}[m["type"]]
     for f,d in instfiles.items():
         for o in d["instances"]:
             m=mesh[o["geometry"]];before+=count(m)
             label=o.get("parent","")+" "+o["id"]+" "+o["material"]+" "+m["id"]
             mat=mats[o["material"]]
+            size=o.get("size",[1,1,1])
+            if m["type"]=="box":
+                dims=sorted(size);areas=[dims[0]*dims[1]/2,dims[0]*dims[2]/2,dims[1]*dims[2]/2]
+                big=sum(4 for a in areas if a>=MIN_FACE_AREA);largest=max(areas)
+            elif m["type"]=="triangle_mesh":
+                areas=[world_area(m["vertices"],face,size) for face in m["faces"]]
+                big=sum(a>=MIN_FACE_AREA for a in areas);largest=max(areas,default=0)
+            else:big=0;largest=0
+            if big:large_inventory.append(dict(id=o["id"],parent=o.get("parent"),geometry=m["id"],largeFaces=big,maxFaceAreaM2=largest))
             if not STRUCT.search(label):skips["non-architectural"]+=1;continue
             if EXCLUDE.search(label) or o.get("planarReflection")=="enabled" or mat.get("opticalMirror") or mat.get("transmission",0)>.05 or mat.get("emission"):skips["protected optics/art/detail"]+=1;continue
             if "lumaTraceTriangleSamples" in o:skips["authored triangle samples"]+=1;continue
@@ -138,7 +147,7 @@ def main():
                 area=dims[1]*dims[2]
             elif m["type"]=="triangle_mesh":
                 if m.get("normals") or not m.get("uv"):skips["protected mesh attributes"]+=1;continue
-                area=max((world_area(m["vertices"],face,size) for face in m["faces"]),default=0)
+                area=largest
                 if area<MIN_FACE_AREA:skips["no large triangle"]+=1;continue
             else:skips["existing mesh or nonplanar primitive"]+=1;continue
             interior=bool(re.search("interieur|intérieur|architecture|palais|piscine|hall",label,re.I))
@@ -158,7 +167,10 @@ def main():
                 if result is None:continue
             refined,grid=result;delta=len(refined["faces"])-count(m)
             if delta<=0 or len(refined["faces"])>80000 or added+delta>BUDGET:continue
-            check(refined,orig,size)
+            try:check(refined,orig,size)
+            except ValueError as exc:
+                skips["geometry invariant: "+str(exc)]+=1
+                break
             req(mid not in mesh,"mesh ID collision")
             mesh[mid]=refined;new.append(refined);added+=delta;changed.add(f)
             changes.append(dict(id=id,parent=o.get("parent"),sourceMesh=o["geometry"],mesh=mid,trianglesBefore=count(m),trianglesAfter=len(refined["faces"]),grid=grid,targetStepM=actual,maxTriangleAreaBeforeM2=max(world_area(orig["vertices"],face,size) for face in orig["faces"]),maxTriangleAreaAfterM2=max(world_area(refined["vertices"],face,size) for face in refined["faces"])))
@@ -176,6 +188,9 @@ def main():
     for k in ("materials","pbr","lighting","cameras","environment"):
         for f in refs(src,doc,k):req(sha(f)==sha(lt/f.relative_to(src)),"changed resource "+str(f))
     report=dict(sourceRevision=SOURCE,profile=PROFILE,sourceManifestSHA256=basehash,sourceTrianglesUpperBound=before,addedTriangles=added,derivedTrianglesUpperBound=before+added,instanceCount=sum(len(d["instances"]) for d in instfiles.values()),changedInstances=len(changes),budget=BUDGET,minSourceFaceAreaM2=MIN_FACE_AREA,targetAreaM2=TARGET_FACE_AREA,skips=dict(skips),changes=changes,validation="static area, winding, bounds, materials and shared data; native rendering not yet validated")
+    selected={c["id"] for c in changes}
+    report["largeFaceAudit"]=sorted([dict(x,refined=x["id"] in selected) for x in large_inventory],key=lambda x:-x["maxFaceAreaM2"])
+    report["sourceLargeFacesAudited"]=sum(x["largeFaces"] for x in large_inventory)
     write(out/"LT002-report.json",report)
     entries={}
     for profile in ("master","dx11","vulkan","lt"):
@@ -190,5 +205,5 @@ def main():
             for f in sorted((root/profile).rglob("*")):
                 if f.is_file():z.write(f,f.relative_to(root).as_posix())
         with zipfile.ZipFile(out/("ZScene-"+profile+".zip")) as z:req(z.testzip() is None,"archive CRC")
-    print(json.dumps({k:v for k,v in report.items() if k!="changes"},indent=2))
+    print(json.dumps({k:v for k,v in report.items() if k not in ("changes","largeFaceAudit")},indent=2))
 if __name__=="__main__":main()
