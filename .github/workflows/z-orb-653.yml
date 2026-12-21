@@ -2,7 +2,7 @@ name: Z-ORB V17.653 principal scene and native optical diagnostic
 on:
   push:
     branches: [main]
-    paths: ['tools/z_orb_653.py', 'assets/geode_mural.jpg', '.github/workflows/z-orb-653.yml']
+    paths: ['tools/z_orb_653.py', 'assets/geode_mural.jpg']
   workflow_dispatch:
 permissions:
   contents: write
@@ -89,7 +89,7 @@ jobs:
           name: Z-ORB-V17.653-native
           path: dist-native/
           if-no-files-found: error
-      - name: Publish isolated experimental scene (never latest)
+      - name: Promote validated scene as principal latest
         uses: softprops/action-gh-release@v2
         with:
           tag_name: scene-reflect-V17.653
