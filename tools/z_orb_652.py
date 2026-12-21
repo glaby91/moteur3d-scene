@@ -292,7 +292,7 @@ def package(stage,out,native=False):
             if f.is_file(): z.write(f,f.relative_to(stage).as_posix())
     with zipfile.ZipFile(out/name) as z: require(z.testzip() is None,"archive CRC")
     shutil.copyfile(stage/"SCENE_VERSION.json",out/"SCENE_VERSION.json")
-    shutil.copyfile(root/"reports/v650-z-orb.json",out/"geometry-report.json")
+    shutil.copyfile(root/"reports/v652-z-orb.json",out/"geometry-report.json")
     print(name,sha(out/name))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("command",choices=["apply","source","native"]);p.add_argument("--stage",type=Path,required=True);p.add_argument("--out",type=Path,default=Path("dist"));p.add_argument("--source",default="");p.add_argument("--engine",default="")
