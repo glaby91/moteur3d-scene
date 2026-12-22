@@ -171,6 +171,17 @@ def package(work, output):
             if path.is_file(): z.write(path,path.relative_to(stage).as_posix())
     with zipfile.ZipFile(archive) as z:
         require(z.testzip() is None, "Final ZIP CRC failed")
+        script_manifest_path="benchmark-civic/scripts/manifest.json"
+        if script_manifest_path in z.namelist():
+            script_manifest=json.loads(z.read(script_manifest_path).decode("utf-8-sig"))
+            require(script_manifest.get("sceneRevision")==meta["revision"],
+                    "Scene-script manifest revision mismatch in ZIP")
+            for entry in script_manifest.get("files",[]):
+                rel=entry.get("path","")
+                archive_name="benchmark-civic/scripts/"+rel
+                require(archive_name in z.namelist(),"Missing scene script in ZIP: "+rel)
+                require(hashlib.sha256(z.read(archive_name)).hexdigest()==entry.get("sha256"),
+                        "Scene-script ZIP hash mismatch: "+rel)
         for name in files:
             h=hashlib.sha256()
             with z.open("benchmark-civic/precomputed/"+name) as f:
