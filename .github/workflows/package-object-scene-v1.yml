@@ -1,9 +1,6 @@
 name: Prepare V17.653 object scene package
 
 on:
-  push:
-    branches:
-      - codex/run-v17653-object-scene-package
   workflow_dispatch:
 
 permissions:
