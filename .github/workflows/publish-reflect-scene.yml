@@ -138,6 +138,22 @@ jobs:
               if [ "$GITHUB_REF_NAME" = 'main' ]; then
                 gh release edit "$tag" --prerelease=false --latest --title "$revision — scène principale CSE WARP"
               fi
+            elif [ "$tag" = 'scene-reflect-V17.653' ]; then
+              gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > release-api.json
+              python - <<'PY'
+          import json
+          r=json.load(open('release-api.json'))
+          assert r['tag_name']=='scene-reflect-V17.653' and not r['draft'] and not r['prerelease']
+          assert r['target_commitish']=='1b614751d48513099f9b16b399ea35254a306875'
+          a={x['name']: x['digest'] for x in r['assets']}
+          assert a['V17-scene.zip']=='sha256:08f5d9f0e4dfdd901ea20217d755333489dbb1c369ac83d9dec308cb4a64bce5'
+          assert a['SCENE_VERSION.json']=='sha256:0713a6eb8252108e99942359e13d1a7ed0e28142854394b5f99be72e4dd4b37c'
+          PY
+              git merge-base --is-ancestor 1b614751d48513099f9b16b399ea35254a306875 HEAD
+              if [ "$GITHUB_REF_NAME" = 'main' ]; then
+                gh release edit "$tag" --prerelease=false --latest --title 'V17.653 — scène principale CSE WARP — deux géodes'
+                test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$tag"
+              fi
             else
               echo 'Release already exists; increment the scene revision before publishing changes.' >&2
               exit 1
