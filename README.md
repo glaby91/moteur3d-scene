@@ -2,7 +2,7 @@
 
 Ce dépôt contient les données de la scène civique de référence de V17 : géométrie, instances, matériaux, textures et caméras. Il ne contient aucun exécutable ni code du moteur.
 
-> **Révision officielle actuellement publiée :** V17.653 — scène principale avec deux géodes. [Archive V17.653](https://github.com/glaby91/moteur3d-scene/releases/download/scene-reflect-V17.653/V17-scene.zip) · [Release](https://github.com/glaby91/moteur3d-scene/releases/tag/scene-reflect-V17.653). Cette archive native est la scène à jour pour WARP. Le sidecar objet et les scripts WOS sont préparés séparément sur `feature/object-scene-migration-audit-001` et ne sont pas encore inclus dans l'archive publiée.
+> **Révision officielle actuellement publiée :** V17.653 — scène principale avec deux géodes. [Archive V17.653](https://github.com/glaby91/moteur3d-scene/releases/download/scene-reflect-V17.653/V17-scene.zip) · [Release](https://github.com/glaby91/moteur3d-scene/releases/tag/scene-reflect-V17.653). Cette archive native est la scène à jour pour WARP. Le sidecar objet et les scripts WOS sont préparés séparément sur `feature/object-scene-migration-audit-001` et ne sont pas encore inclus dans l'archive publiée. Le workflow manuel `Prepare V17.653 object scene package` sur `main` prépare un paquet compagnon comme artefact Actions, sans modifier la release officielle ; il n’a pas encore été lancé.
 
 ## Révision publiée
 
