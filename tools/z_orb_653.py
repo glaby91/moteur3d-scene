@@ -1,6 +1,6 @@
 """Z-ORB V17.653: mirrored plaza twin, outer mirrors, 360-degree inner mural."""
 from __future__ import annotations
-import argparse, copy, hashlib, json, math, zipfile, shutil
+import argparse, copy, hashlib, json, math, zipfile, shutil, subprocess, sys
 from collections import Counter
 from pathlib import Path
 from apply_scene_v17_649 import append_cylinder
@@ -281,6 +281,9 @@ def apply(stage,source,engine):
     dump(root/"reports/v653-z-orb.json",report);print(json.dumps(report,indent=2))
 def package(stage,out,native=False):
     root=stage/"benchmark-civic";pre=root/"precomputed";out.mkdir(parents=True,exist_ok=True)
+    converter=Path(__file__).with_name("convert_scene_to_object_v1.py")
+    require(converter.is_file(),"missing object-first scene converter")
+    subprocess.run([sys.executable,str(converter),str(stage)],check=True)
     meta=load(stage/"SCENE_VERSION.json")
     if native:
         names=("csp001-bvh.bin","zreflect-candidates.json","zreflect-index.json","zreflect-policy.json","reflection-probes.json")
