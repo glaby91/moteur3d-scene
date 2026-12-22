@@ -1,9 +1,9 @@
-"""Z Scene Generator 002: conservative architectural LT profile of V17.650."""
+"""Z Scene Generator 002: conservative architectural LT profile of V17.653."""
 import argparse, copy, hashlib, json, math, pathlib, re, shutil, zipfile
 from collections import Counter
 P=pathlib.Path
-SOURCE="V17.650"
-PROFILE="V17.650-LT002"
+SOURCE="V17.653"
+PROFILE="V17.653-LT002"
 BUDGET=60000
 MIN_FACE_AREA=12.0
 TARGET_FACE_AREA=4.0
