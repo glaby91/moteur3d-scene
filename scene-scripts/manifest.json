@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "format": "WOS",
+  "formatVersion": "0.2",
+  "sceneRevision": "V17.653",
+  "files": [
+    {
+      "path": "scene_runtime.wos",
+      "sha256": "c44b1734c1614c9a6bc97dc2044e54018536bf55075f7f003207f9d2c1cb851b"
+    }
+  ],
+  "runtimeContract": {
+    "scriptThread": "separate",
+    "physicsThread": "separate",
+    "events": ["Input.key_pressed(O)", "Scene.tick()"],
+    "actions": ["verriere.toggle", "scene.environment.tick", "scene.audio.tick"]
+  }
+}
