@@ -1,0 +1,130 @@
+name: Prepare V17.653 object scene package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SOURCE_RELEASE: scene-reflect-V17.653
+      SOURCE_SHA256: 08f5d9f0e4dfdd901ea20217d755333489dbb1c369ac83d9dec308cb4a64bce5
+      SOURCE_COMMIT: 1b614751d48513099f9b16b399ea35254a306875
+      OBJECT_TOOLS_COMMIT: 3776d82a1387623a49058fb83d1233f928ff8340
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: 3776d82a1387623a49058fb83d1233f928ff8340
+          path: object-tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Download and verify the official native scene
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .work dist
+          gh release download "$SOURCE_RELEASE" \
+            --repo glaby91/moteur3d-scene \
+            --pattern V17-scene.zip \
+            --dir .work
+          printf '%s  %s\n' "$SOURCE_SHA256" .work/V17-scene.zip | sha256sum --check
+          python - <<'PY'
+          import json
+          import zipfile
+          from pathlib import Path
+
+          archive = Path(".work/V17-scene.zip")
+          root = Path(".work/stage").resolve()
+          with zipfile.ZipFile(archive) as source:
+              bad = source.testzip()
+              if bad:
+                  raise SystemExit(f"corrupt archive member: {bad}")
+              for item in source.infolist():
+                  target = (root / item.filename).resolve()
+                  if root not in target.parents and target != root:
+                      raise SystemExit(f"unsafe archive path: {item.filename}")
+                  source.extract(item, root)
+          scene = json.loads((root / "benchmark-civic/scene.json").read_text(encoding="utf-8"))
+          if scene.get("revision") != "V17.653":
+              raise SystemExit(f"expected V17.653, got {scene.get('revision')}")
+          PY
+
+      - name: Convert placements and check world-space parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python object-tools/tools/convert_scene_to_object_v1.py .work/stage
+          python object-tools/tools/validate_object_scene_v1.py .work/stage \
+            > dist/object-scene-parity.json
+
+      - name: Add scene-bound WOS scripts and package manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .work/stage/benchmark-civic/scripts
+          cp object-tools/scene-scripts/manifest.json .work/stage/benchmark-civic/scripts/manifest.json
+          cp object-tools/scene-scripts/scene_runtime.wos .work/stage/benchmark-civic/scripts/scene_runtime.wos
+          printf '%s  %s\n' \
+            c44b1734c1614c9a6bc97dc2044e54018536bf55075f7f003207f9d2c1cb851b \
+            .work/stage/benchmark-civic/scripts/scene_runtime.wos | sha256sum --check
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          root = Path(".work/stage")
+          object_scene = root / "benchmark-civic/object-scene-v1.json"
+          package = {
+              "schema": 1,
+              "sceneRevision": "V17.653",
+              "objectSceneSchema": "warp.object-scene/1",
+              "sourceRelease": "scene-reflect-V17.653",
+              "sourceCommit": "1b614751d48513099f9b16b399ea35254a306875",
+              "sourceArchiveSha256": "08f5d9f0e4dfdd901ea20217d755333489dbb1c369ac83d9dec308cb4a64bce5",
+              "objectScenePath": "benchmark-civic/object-scene-v1.json",
+              "objectSceneSha256": hashlib.sha256(object_scene.read_bytes()).hexdigest(),
+              "sceneScriptsPath": "benchmark-civic/scripts/manifest.json",
+              "nativeSceneChanged": False
+          }
+          (root / "OBJECT_SCENE_PACKAGE.json").write_text(
+              json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          Path("dist/OBJECT_SCENE_PACKAGE.json").write_text(
+              json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Create a sidecar-ready scene package
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          root = Path(".work/stage")
+          output = Path("dist/V17.653-object-scene-v1.zip")
+          with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED,
+                               compresslevel=3, allowZip64=True) as archive:
+              for path in sorted(root.rglob("*")):
+                  if path.is_file():
+                      archive.write(path, path.relative_to(root).as_posix())
+          print(f"package bytes: {output.stat().st_size}")
+          PY
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: V17.653-object-scene-v1
+          path: |
+            dist/V17.653-object-scene-v1.zip
+            dist/OBJECT_SCENE_PACKAGE.json
+            dist/object-scene-parity.json
+          if-no-files-found: error
+          retention-days: 14
