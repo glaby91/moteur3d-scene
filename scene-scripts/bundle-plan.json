@@ -2,41 +2,29 @@
   "schema": 1,
   "format": "WOS",
   "formatVersion": "0.2",
-  "sceneRevisionSource": "SCENE_VERSION.json",
+  "sceneRevision": "V17.653",
   "archiveRoot": "benchmark-civic/scripts/",
   "execution": {
     "scriptRuntimeThread": "separate",
     "physicsCoreThread": "separate",
-    "commandFlow": "WOS -> PhysicsCore command queue",
-    "eventFlow": "PhysicsCore -> WOS event queue"
+    "commandFlow": "WOS action -> WARP UI command bridge -> PhysicsCore worker",
+    "eventFlow": "PhysicsCore snapshot -> WARP UI status"
   },
-  "plannedFiles": [
+  "files": [
     {
-      "path": "verriere.wos",
-      "responsibility": "Verrière controls, physical stops, state events",
-      "status": "awaiting-runtime-contract"
-    },
-    {
-      "path": "scene_environment.wos",
-      "responsibility": "Time of day, day/night cycle, exterior lights",
-      "status": "awaiting-runtime-contract"
-    },
-    {
-      "path": "geode_audio_zones.wos",
-      "responsibility": "Plaza, building and two geode audio zones",
-      "status": "awaiting-runtime-contract"
-    },
-    {
-      "path": "audio/pripyat_radio.wav",
-      "responsibility": "Offline audio source for scene ambience",
-      "status": "source-and-license-check-required"
-    },
-    {
-      "path": "audio/speaker_layout.json",
-      "responsibility": "Scene-bound speaker positions and orientations",
-      "status": "awaiting-scene-coordinate-verification"
+      "path": "scene_runtime.wos",
+      "sha256": "c44b1734c1614c9a6bc97dc2044e54018536bf55075f7f003207f9d2c1cb851b",
+      "status": "implemented-and-referenced"
     }
   ],
-  "packageRule": "The release ZIP must include every file listed in the final runtime manifest; no missing or extra unresolved references are allowed.",
-  "releaseState": "preparation-only"
+  "runtimeActions": {
+    "Input.key_pressed(O)": "verriere.toggle",
+    "Scene.tick()": ["scene.environment.tick", "scene.audio.tick"]
+  },
+  "audio": {
+    "source": "WARP package audio/pripyat_radio.wav",
+    "zoneBehavior": "scene-derived two geode centers; smoothed attenuation and low-pass in geodes; existing spatial distance falloff on plaza",
+    "duplicateWavInSceneArchive": false
+  },
+  "releaseState": "prepared-on-feature-branch; V17.653 stable release unchanged"
 }
