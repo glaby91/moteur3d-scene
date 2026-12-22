@@ -1,0 +1,10 @@
+WOS/0.2
+
+on Input.key_pressed(O) {
+  emit action("verriere.toggle");
+}
+
+on Scene.tick() {
+  emit action("scene.environment.tick");
+  emit action("scene.audio.tick");
+}
