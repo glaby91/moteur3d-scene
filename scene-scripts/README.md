@@ -8,7 +8,7 @@ Les fichiers de comportement seront placés dans l’archive à :
 
 `benchmark-civic/scripts/`
 
-Le générateur d’archive inclut déjà tous les fichiers présents dans le répertoire de staging (`stage.rglob("*")`). La préparation de scène devra donc copier ce dossier dans le staging, puis contrôler le manifeste et chaque fichier avant de produire le ZIP.
+Le générateur d’archive inclut déjà tous les fichiers présents dans le répertoire de staging (`stage.rglob("*")`). Le workflow de préparation appelle `tools/stage_scene_scripts.py` avant la précompilation native. Pour une nouvelle release, il échoue si le manifeste manque, si un fichier référencé est absent, si son SHA-256 est incorrect ou si la révision diffère. Les fichiers vérifiés sont copiés sous `benchmark-civic/scripts/`, puis l’archive ZIP les embarque avec le reste de la scène.
 
 Fichiers prévus :
 
