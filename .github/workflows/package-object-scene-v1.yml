@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   package:
@@ -118,6 +118,18 @@ jobs:
                       archive.write(path, path.relative_to(root).as_posix())
           print(f"package bytes: {output.stat().st_size}")
           PY
+
+      - name: Publish companion package to the V17.653 release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload "$SOURCE_RELEASE" \
+            dist/V17.653-object-scene-v1.zip \
+            dist/OBJECT_SCENE_PACKAGE.json \
+            dist/object-scene-parity.json \
+            --repo glaby91/moteur3d-scene
 
       - uses: actions/upload-artifact@v6
         with:
