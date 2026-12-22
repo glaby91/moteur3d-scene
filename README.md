@@ -2,13 +2,13 @@
 
 Ce dépôt contient les données de la scène civique de référence de V17 : géométrie, instances, matériaux, textures et caméras. Il ne contient aucun exécutable ni code du moteur.
 
-> **Branche active de la scène :** `main`. V17.650 Z-ORB est la révision retenue : 310 panneaux, 620 faces miroir indépendantes, 12 lumières et 8 caméras supplémentaires. [Archive V17.650](https://github.com/glaby91/moteur3d-scene/releases/download/scene-z-orb-V17.650/V17-scene.zip) · [Release](https://github.com/glaby91/moteur3d-scene/releases/tag/scene-z-orb-V17.650). La publication principale promeut l'archive native existante après vérification de son SHA256.
+> **Révision officielle actuellement publiée :** V17.653 — scène principale avec deux géodes. [Archive V17.653](https://github.com/glaby91/moteur3d-scene/releases/download/scene-reflect-V17.653/V17-scene.zip) · [Release](https://github.com/glaby91/moteur3d-scene/releases/tag/scene-reflect-V17.653). Cette archive native est la scène à jour pour WARP. Le sidecar objet et les scripts WOS sont préparés séparément sur `feature/object-scene-migration-audit-001` et ne sont pas encore inclus dans l'archive publiée.
 
 ## Révision publiée
 
 V17.647 établit le Geai moqueur détaillé issu du master UHD, sa suspension sur la trame acier et la façade vitrée. V17.648 conserve cette conception et densifie fortement les petites lumières intégrées aux plumes pour un rendu nocturne étincelant. V17.649 ajoute trois récepteurs miroir plans au bord ouest du bassin ; les surfaces ondulées restent une évolution distincte du moteur.
 
-Le fichier racine `SCENE_VERSION.json` identifie l’archive source épinglée V17.605. Le manifeste `scene-release.json` identifie la base V17.629 ; `reflect-release.json` définit la révision principale avec caches optiques ; le workflow génère le manifeste de sortie de la révision publiée et le place dans l’archive. Pour le moteur et les utilisateurs, le manifeste inclus dans l’asset de release est la référence de la scène livrée.
+Les manifestes de travail gardent l’archive de base et les étapes de génération ; ils ne décrivent pas toujours le dernier asset publié. Pour le moteur et les utilisateurs, le `SCENE_VERSION.json` contenu dans l’asset de release fait foi. La dernière version publiée est V17.653.
 
 ## Télécharger et intégrer
 
