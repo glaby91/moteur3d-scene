@@ -77,6 +77,10 @@ def main():
     instances: list[dict] = []
     geometry_files: list[str] = []
     instance_files: list[str] = []
+    lighting_files: list[str] = []
+    camera_files: list[str] = []
+    geode_lights: list[dict] = []
+    geode_cameras: list[dict] = []
     materials: dict[str, str] = {}
     for sector in source.get("sectors", []):
         for relative in sector.get("geometry", []):
@@ -98,6 +102,16 @@ def main():
             data = load(civic / relative)
             instance_files.append(relative)
             instances.extend(data.get("instances", []))
+        for relative in sector.get("lighting", []):
+            data = load(civic / relative)
+            lighting_files.append(relative)
+            geode_lights.extend(light for light in data.get("lights", [])
+                                if str(light.get("owner", "")).startswith(PREFIX))
+        for relative in sector.get("cameras", []):
+            data = load(civic / relative)
+            camera_files.append(relative)
+            geode_cameras.extend(camera for camera in data.get("cameras", [])
+                                 if str(camera.get("id", "")).startswith(PREFIX))
 
     instance_ids = [item.get("id", "") for item in instances]
     if len(set(instance_ids)) != len(instance_ids):
@@ -116,16 +130,17 @@ def main():
             normal_instances.append(item)
 
     # Convert ordinary legacy geometry reuse into reusable assets keyed by
-    # geometry + default material. Per-instance material changes become overrides.
+    # geometry. Per-instance material changes become overrides.
+    default_material_by_asset = {}
     for item in normal_instances:
         geometry_id = str(item.get("geometry", ""))
         material_id = str(item.get("material", ""))
         if not geometry_id or not material_id:
             raise ValueError(f"legacy instance lacks geometry/material: {item.get('id')}")
-        key = geometry_id + "\0" + material_id
-        asset_id = "legacy.asset." + safe(geometry_id) + "." + safe(material_id)
+        asset_id = "legacy.asset." + safe(geometry_id)
+        slot = "material.default"
         if asset_id not in assets:
-            slot = "material.default"
+            default_material_by_asset[asset_id] = material_id
             assets[asset_id] = {
                 "id": asset_id,
                 "parts": [{
@@ -144,6 +159,8 @@ def main():
             "asset": asset_id,
             "transform": transform(position, item.get("rotationY", 0.0), scale),
         }
+        if material_id != default_material_by_asset[asset_id]:
+            converted["materialOverrides"] = {slot: materials.get(material_id, material_id)}
         if item.get("parent"):
             converted["properties"] = {"legacyParent": item["parent"]}
         converted_instances.append(converted)
