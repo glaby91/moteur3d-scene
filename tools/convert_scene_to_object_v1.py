@@ -217,17 +217,51 @@ def main():
                              ["interior-surface"] if "_in" in part_id else ["geode-component"]),
             }
             geode_parts.append(part)
+    local_lights = []
+    for light in geode_lights:
+        owner = str(light.get("owner", ""))
+        if owner.endswith("_left"):
+            continue
+        position = vector(light.get("position"), center_right)
+        local_lights.append({
+            "id": owner,
+            "position": [position[i] - center_right[i] for i in range(3)],
+            "radius": light.get("radius", 0.0),
+            "intensity": light.get("intensity", 0.0),
+            "color": light.get("color", [255, 255, 255]),
+        })
+    local_cameras = []
+    for camera in geode_cameras:
+        camera_id = str(camera.get("id", ""))
+        if camera_id.endswith("_left"):
+            continue
+        position = vector(camera.get("position"), center_right)
+        target = vector(camera.get("target"), center_right)
+        local_cameras.append({
+            "id": camera_id,
+            "name": camera.get("name", camera_id),
+            "position": [position[i] - center_right[i] for i in range(3)],
+            "target": [target[i] - center_right[i] for i in range(3)],
+            "fovDegrees": camera.get("fovDegrees", 60.0),
+        })
+    geode_extensions = [
+        {"id": "warp.reflection", "version": "1.0",
+         "data": {"mode": "planar", "partsWithSemantic": "reflector"}},
+        {"id": "warp.audio-zone", "version": "1.0",
+         "data": {"profile": "muffled-interior"}},
+    ]
+    if local_lights:
+        geode_extensions.append({"id": "warp.lighting", "version": "1.0",
+                                 "data": {"lights": local_lights}})
+    if local_cameras:
+        geode_extensions.append({"id": "warp.camera-anchors", "version": "1.0",
+                                 "data": {"cameras": local_cameras}})
     assets[geode_asset_id] = {
         "id": geode_asset_id,
         "parts": geode_parts,
         "materials": slots,
         "properties": {"semantic": ["geode", "mirrored", "movable-assembly"]},
-        "extensions": [
-            {"id": "warp.reflection", "version": "1.0",
-             "data": {"mode": "planar", "partsWithSemantic": "reflector"}},
-            {"id": "warp.audio-zone", "version": "1.0",
-             "data": {"profile": "muffled-interior"}},
-        ],
+        "extensions": geode_extensions,
     }
     converted_instances.extend([
         {"id": "v17.653.geode.right", "asset": geode_asset_id,
@@ -248,6 +282,8 @@ def main():
             "data": {
                 "geometryDocuments": geometry_files,
                 "instanceDocuments": instance_files,
+                "lightingDocuments": lighting_files,
+                "cameraDocuments": camera_files,
                 "sourceRevision": source.get("revision"),
             },
         }],
