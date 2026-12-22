@@ -119,6 +119,44 @@ jobs:
           print(f"package bytes: {output.stat().st_size}")
           PY
 
+      - name: Verify package preserves the native scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          native_path = Path(".work/V17-scene.zip")
+          package_path = Path("dist/V17.653-object-scene-v1.zip")
+          with zipfile.ZipFile(native_path) as native, zipfile.ZipFile(package_path) as package:
+              native_files = {item.filename for item in native.infolist() if not item.is_dir()}
+              package_files = {item.filename for item in package.infolist() if not item.is_dir()}
+              required_added = {
+                  "OBJECT_SCENE_PACKAGE.json",
+                  "benchmark-civic/object-scene-v1.json",
+                  "benchmark-civic/scripts/manifest.json",
+                  "benchmark-civic/scripts/scene_runtime.wos",
+              }
+              missing = native_files - package_files
+              added = package_files - native_files
+              changed = [
+                  name for name in sorted(native_files & package_files)
+                  if native.read(name) != package.read(name)
+              ]
+              if missing or added != required_added or changed:
+                  raise SystemExit(
+                      f"native parity failed: missing={len(missing)}, "
+                      f"added={sorted(added)}, changed={len(changed)}"
+                  )
+              for name in required_added:
+                  package.read(name)  # CRC-check every added member too.
+              print(
+                  f"native parity passed: {len(native_files)} unchanged files, "
+                  f"{len(required_added)} required additions"
+              )
+          PY
+
       - name: Publish companion package to the V17.653 release
         shell: bash
         env:
@@ -129,7 +167,8 @@ jobs:
             dist/V17.653-object-scene-v1.zip \
             dist/OBJECT_SCENE_PACKAGE.json \
             dist/object-scene-parity.json \
-            --repo glaby91/moteur3d-scene
+            --repo glaby91/moteur3d-scene \
+            --clobber
 
       - uses: actions/upload-artifact@v6
         with:
