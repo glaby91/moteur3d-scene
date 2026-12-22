@@ -24,9 +24,13 @@ jobs:
           gh release download scene-reflect-V17.653 --pattern V17-scene.zip --dir base
           echo '08f5d9f0e4dfdd901ea20217d755333489dbb1c369ac83d9dec308cb4a64bce5  base/V17-scene.zip' | sha256sum -c -
           python3 -m zipfile -e base/V17-scene.zip stage
-          $manifest = Get-Content stage/SCENE_VERSION.json -Raw | ConvertFrom-Json
-          $scene = Get-Content stage/benchmark-civic/scene.json -Raw | ConvertFrom-Json
-          if ($manifest.revision -ne "V17.653" -or $manifest.repository -ne "glaby91/moteur3d-scene" -or $manifest.scene -ne "benchmark-civic/scene.json" -or $scene.revision -ne "V17.653") { throw "Expected the published V17.653 master scene" }
+          python3 - <<'PY'
+          import json
+          manifest=json.load(open("stage/SCENE_VERSION.json"))
+          scene=json.load(open("stage/benchmark-civic/scene.json"))
+          assert manifest["revision"]=="V17.653" and manifest["repository"]=="glaby91/moteur3d-scene" and manifest["scene"]=="benchmark-civic/scene.json"
+          assert scene["revision"]=="V17.653"
+          PY
       - name: Generate and verify all profiles
         run: python3 tools/z_scene_profiles_002.py --source stage/benchmark-civic --out dist
       - uses: actions/upload-artifact@v4
@@ -52,7 +56,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: ZScene-002-LT
+          name: ZScene-002-LT-V17.653
           path: input
       - uses: actions/checkout@v5
         with:
