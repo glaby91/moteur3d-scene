@@ -196,6 +196,13 @@ jobs:
           if ($LASTEXITCODE -or $sha -ne "${{ steps.compiler.outputs.sha }}") { throw "Wrong compiler checkout" }
           python tools/prepare_reflect_scene.py prepare --work reflect-work --source-commit $env:GITHUB_SHA --engine-commit $sha
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Stage and verify scene-bound WOS scripts
+        shell: pwsh
+        run: |
+          $manifest = "scene-scripts/manifest.json"
+          if (!(Test-Path $manifest)) { throw "A new scene release requires scene-scripts/manifest.json and its referenced WOS/assets." }
+          python tools/stage_scene_scripts.py --manifest $manifest --source-root scene-scripts/runtime --stage-root reflect-work/stage --scene-version reflect-work/stage/SCENE_VERSION.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Install Qt for native compiler
         uses: jurplel/install-qt-action@v4
         with:
