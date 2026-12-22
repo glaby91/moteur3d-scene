@@ -6,8 +6,9 @@ original geometry/material documents, but places every mesh under an
 asset-local part transform and emits scene-level object placements. Repeated
 components with the same parent and legacy transform are assembled into one
 placed object. The two geodes share one 639-part asset. The pool cupola is a
-12-part assembly with two explicitly described, but not yet executable,
-sliding joints.
+12-part assembly with two geometry-derived prismatic joints. Their travel is
+recorded in the object descriptor; collision-clearance sweeps and runtime
+actuation remain separate engine work.
 """
 from __future__ import annotations
 
@@ -321,6 +322,60 @@ def convert(scene_root: Path, output_path: Path | None = None):
         raise ValueError(f"V17.653 cupola membership differs from expected: missing={missing}, extra={extra}")
     cupola_bounds = union_bounds([world_bounds_for_instance(item, definitions) for item in cupola_items])
     cupola_center = bounds_center(cupola_bounds)
+    cupola_by_id = {str(item["id"]): item for item in cupola_items}
+
+    def cupola_local_z_bounds(source_id):
+        bounds = world_bounds_for_instance(cupola_by_id[source_id], definitions)
+        return [bounds[0][2] - cupola_center[2],
+                bounds[1][2] - cupola_center[2]]
+
+    fixed_leaf_id = "v600_cupola_leaf_0_inst"
+    fixed_leaf_z = cupola_local_z_bounds(fixed_leaf_id)
+    fixed_leaf_center_z = sum(fixed_leaf_z) * 0.5
+
+    def sliding_joint(source_id, joint_suffix):
+        moving_z = cupola_local_z_bounds(source_id)
+        fixed_width = fixed_leaf_z[1] - fixed_leaf_z[0]
+        moving_width = moving_z[1] - moving_z[0]
+        if abs(fixed_width - moving_width) > 1e-5:
+            raise ValueError(
+                f"cupola leaf widths do not support direct stack alignment: "
+                f"fixed={fixed_width}, {source_id}={moving_width}")
+        open_displacement = round(fixed_leaf_center_z - sum(moving_z) * 0.5, 6)
+        if abs(open_displacement) < 1e-6:
+            raise ValueError(f"cupola sliding leaf has zero derived travel: {source_id}")
+        open_bounds = [round(moving_z[0] + open_displacement, 6),
+                       round(moving_z[1] + open_displacement, 6)]
+        if max(abs(open_bounds[i] - fixed_leaf_z[i]) for i in range(2)) > 1e-5:
+            raise ValueError(f"cupola leaf does not align with fixed panel: {source_id}")
+        part_id = "cupola." + safe(source_id)
+        return {
+            "partId": part_id,
+            "type": "prismatic",
+            "axisLocal": [0, 0, 1],
+            "axisBasis": "cupola-assembly",
+            "referencePose": "fully-closed",
+            "referencePositionMeters": 0.0,
+            "limitsMeters": [min(open_displacement, 0.0), max(open_displacement, 0.0)],
+            "strokeMeters": abs(open_displacement),
+            "endStops": [
+                {"id": "fully-closed", "positionMeters": 0.0,
+                 "event": f"warp.cupola.{joint_suffix}.closed-limit",
+                 "action": "emit-event-and-cut-motor"},
+                {"id": "fully-open", "positionMeters": open_displacement,
+                 "event": f"warp.cupola.{joint_suffix}.open-limit",
+                 "action": "emit-event-and-cut-motor"},
+            ],
+            "limitDerivation": {
+                "method": "align-panel-z-bounds-with-fixed-leaf",
+                "referencePartId": "cupola." + safe(fixed_leaf_id),
+                "movingLeafClosedBoundsLocalZMeters": [round(v, 6) for v in moving_z],
+                "fixedLeafBoundsLocalZMeters": [round(v, 6) for v in fixed_leaf_z],
+                "movingLeafOpenBoundsLocalZMeters": open_bounds,
+                "source": "V17.653 triangle-mesh bounds; panel widths match",
+            },
+        }
+
     cupola_asset_id = "v17.653.asset.pool-cupola"
     cupola_parts = []
     cupola_materials = {}
@@ -362,14 +417,21 @@ def convert(scene_root: Path, output_path: Path | None = None):
         "extensions": [{
             "id": "warp.articulation", "version": "1.0",
             "data": {
-                "state": "description-only",
-                "source": "V17.653 geometry; no travel limits are authored in the scene",
+                "state": "configured-in-descriptor",
+                "source": "V17.653 panel bounds; travel derived by stacking both movable leaves over the fixed leaf",
+                "referencePose": "fully-closed",
+                "positionConvention": "signed displacement in meters from the V17.653 closed pose along axisLocal",
+                "collisionClearanceValidation": "pending-swept-volume-check",
+                "runtimeExecution": "not-integrated",
+                "actuatorPolicy": {
+                    "controlOwner": "scene-script",
+                    "cutMotorAtEndStop": True,
+                    "emitEndStopEvent": True,
+                },
                 "joints": [
                     {"partId": "cupola.v600_cupola_leaf_0_inst", "type": "fixed"},
-                    {"partId": "cupola.v600_cupola_leaf_1_inst", "type": "prismatic",
-                     "axisLocal": [0, 0, 1], "axisBasis": "cupola-assembly", "limitsMeters": None},
-                    {"partId": "cupola.v600_cupola_leaf_2_inst", "type": "prismatic",
-                     "axisLocal": [0, 0, 1], "axisBasis": "cupola-assembly", "limitsMeters": None},
+                    sliding_joint("v600_cupola_leaf_1_inst", "leaf-1"),
+                    sliding_joint("v600_cupola_leaf_2_inst", "leaf-2"),
                 ],
             },
         }],
