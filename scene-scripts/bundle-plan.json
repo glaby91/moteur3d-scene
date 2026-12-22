@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "format": "WOS",
+  "formatVersion": "0.2",
+  "sceneRevisionSource": "SCENE_VERSION.json",
+  "archiveRoot": "benchmark-civic/scripts/",
+  "execution": {
+    "scriptRuntimeThread": "separate",
+    "physicsCoreThread": "separate",
+    "commandFlow": "WOS -> PhysicsCore command queue",
+    "eventFlow": "PhysicsCore -> WOS event queue"
+  },
+  "plannedFiles": [
+    {
+      "path": "verriere.wos",
+      "responsibility": "Verrière controls, physical stops, state events",
+      "status": "awaiting-runtime-contract"
+    },
+    {
+      "path": "scene_environment.wos",
+      "responsibility": "Time of day, day/night cycle, exterior lights",
+      "status": "awaiting-runtime-contract"
+    },
+    {
+      "path": "geode_audio_zones.wos",
+      "responsibility": "Plaza, building and two geode audio zones",
+      "status": "awaiting-runtime-contract"
+    },
+    {
+      "path": "audio/pripyat_radio.wav",
+      "responsibility": "Offline audio source for scene ambience",
+      "status": "source-and-license-check-required"
+    },
+    {
+      "path": "audio/speaker_layout.json",
+      "responsibility": "Scene-bound speaker positions and orientations",
+      "status": "awaiting-scene-coordinate-verification"
+    }
+  ],
+  "packageRule": "The release ZIP must include every file listed in the final runtime manifest; no missing or extra unresolved references are allowed.",
+  "releaseState": "preparation-only"
+}
