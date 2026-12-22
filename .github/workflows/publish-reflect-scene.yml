@@ -201,7 +201,7 @@ jobs:
         run: |
           $manifest = "scene-scripts/manifest.json"
           if (!(Test-Path $manifest)) { throw "A new scene release requires scene-scripts/manifest.json and its referenced WOS/assets." }
-          python tools/stage_scene_scripts.py --manifest $manifest --source-root scene-scripts/runtime --stage-root reflect-work/stage --scene-version reflect-work/stage/SCENE_VERSION.json
+          python tools/stage_scene_scripts.py --manifest $manifest --source-root scene-scripts --stage-root reflect-work/stage --scene-version reflect-work/stage/SCENE_VERSION.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Install Qt for native compiler
         uses: jurplel/install-qt-action@v4
