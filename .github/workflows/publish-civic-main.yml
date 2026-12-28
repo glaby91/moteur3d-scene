@@ -1,0 +1,102 @@
+name: Publish independent civic scene
+on:
+  push:
+    branches: [scene/civic-main]
+    paths:
+      - 'scenes/civic-main/**'
+      - '.github/workflows/publish-civic-main.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read and validate scene release metadata
+        id: meta
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          c = json.loads(Path("scenes/civic-main/SCENE_VERSION.json").read_text())
+          checks = {"sceneId": r"civic-main", "sceneVersion": r"SCENE-[0-9]+[.][0-9]+",
+                    "sourceRelease": r"scene-reflect-V17[.][0-9]{3}",
+                    "sourceAsset": r"V17[.][0-9]{3}-object-scene-v1[.]zip",
+                    "sourceSha256": r"[0-9a-f]{64}", "converterCommit": r"[0-9a-f]{40}",
+                    "converterRepository": r"glaby91/moteur3d"}
+          for key, pattern in checks.items():
+              if not re.fullmatch(pattern, c[key]):
+                  raise SystemExit(f"Invalid {key}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              for key in checks:
+                  print(f"{key}={c[key]}", file=out)
+          PY
+      - uses: actions/checkout@v5
+        with:
+          repository: glaby91/moteur3d
+          ref: ${{ steps.meta.outputs.converterCommit }}
+          path: warp-tools
+          sparse-checkout: |
+            v18/tools/import_legacy_scene.py
+          sparse-checkout-cone-mode: false
+      - name: Convert the pinned source and verify the scene
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCENE_ID: ${{ steps.meta.outputs.sceneId }}
+          SCENE_VERSION: ${{ steps.meta.outputs.sceneVersion }}
+          SOURCE_RELEASE: ${{ steps.meta.outputs.sourceRelease }}
+          SOURCE_ASSET: ${{ steps.meta.outputs.sourceAsset }}
+          SOURCE_SHA: ${{ steps.meta.outputs.sourceSha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .work dist
+          gh release download "$SOURCE_RELEASE" --repo glaby91/moteur3d-scene --pattern "$SOURCE_ASSET" --dir .work
+          printf '%s  %s\n' "$SOURCE_SHA" ".work/$SOURCE_ASSET" | sha256sum --check
+          python warp-tools/v18/tools/import_legacy_scene.py ".work/$SOURCE_ASSET" .work/scene \
+            --scene-id "$SCENE_ID" --scene-version "$SCENE_VERSION"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = json.loads(Path(".work/scene/scene-resources.json").read_text())
+          assert p["sceneId"] == os.environ["SCENE_ID"]
+          assert p["sceneVersion"] == os.environ["SCENE_VERSION"]
+          assert p["provenance"]["olympicPoolDepthMeters"] == 3.0
+          PY
+      - name: Package and publish immutable scene release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCENE_ID: ${{ steps.meta.outputs.sceneId }}
+          SCENE_VERSION: ${{ steps.meta.outputs.sceneVersion }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="scene-$SCENE_ID-$SCENE_VERSION"
+          asset="$SCENE_VERSION-$SCENE_ID.zip"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists. Increment sceneVersion before publishing." >&2
+            exit 1
+          fi
+          python - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          root = Path(".work/scene")
+          asset = f'{os.environ["SCENE_VERSION"]}-{os.environ["SCENE_ID"]}.zip'
+          with zipfile.ZipFile(Path("dist") / asset, "w", zipfile.ZIP_DEFLATED,
+                               compresslevel=3, allowZip64=True) as archive:
+              for path in sorted(root.rglob("*")):
+                  if path.is_file():
+                      archive.write(path, path.relative_to(root).as_posix())
+          PY
+          cp scenes/civic-main/SCENE_VERSION.json dist/
+          (cd dist && sha256sum "$asset" > SHA256SUMS.txt)
+          gh release create "$tag" "dist/$asset" dist/SCENE_VERSION.json dist/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "$SCENE_ID · $SCENE_VERSION" \
+            --notes "Independent V18-compatible civic scene. Source: scene-reflect-V17.653. Pool depth 3 m."

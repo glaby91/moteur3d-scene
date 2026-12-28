@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "sceneId": "civic-main",
+  "sceneVersion": "SCENE-18.001",
+  "sourceRelease": "scene-reflect-V17.653",
+  "sourceAsset": "V17.653-object-scene-v1.zip",
+  "sourceSha256": "b8d039d5bd173e4a93d632b214bdd7c87240e75f39279793e4bf0d24c3081b14",
+  "converterRepository": "glaby91/moteur3d",
+  "converterCommit": "c97990bdf88a38127d5e7b1fc33de22823b890f4"
+}
