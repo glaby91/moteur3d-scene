@@ -1,0 +1,93 @@
+name: Publish civic-main sculpture script SCENE-18.003
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-civic-script-18003.yml'
+      - 'tools/build_civic_script_18003.py'
+      - 'tools/install_civic_script_18003.ps1'
+      - 'tools/test_civic_script_18003.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: civic-script-18003
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify the source scene
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'civic-script-18003'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          gh release download scene-civic-main-SCENE-18.002 --repo $env:GITHUB_REPOSITORY --pattern SCENE-18.002-civic-main.zip --dir $dir
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $archive = Join-Path $dir 'SCENE-18.002-civic-main.zip'
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne 'dae02911ca38c508bba6c8861a51c9f040b96d646e8e4ec13478512ebd0819fc') {
+            throw 'Source scene checksum mismatch'
+          }
+      - name: Build and verify the script patch
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'civic-script-18003'
+          $archive = Join-Path $dir 'SCENE-18.002-civic-main.zip'
+          $out = Join-Path $dir 'output'
+          python tools/build_civic_script_18003.py --archive $archive --installer tools/install_civic_script_18003.ps1 --output $out
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/test_civic_script_18003.py $archive "$out/civic-main-SCENE-18.003-script.json"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Test Windows PowerShell installation and rollback guards
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'civic-script-18003'
+          $out = Join-Path $dir 'output'
+          $scene = Join-Path $dir 'scene'
+          $archive = Join-Path $dir 'SCENE-18.002-civic-main.zip'
+          Expand-Archive -LiteralPath $archive -DestinationPath $scene
+          $ps = "$env:SystemRoot/System32/WindowsPowerShell/v1.0/powershell.exe"
+          $installer = Join-Path $out 'Install-Warp-SceneScript.ps1'
+          & $ps -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $installer -SceneDir $scene
+          if ($LASTEXITCODE) { throw 'Scene script installation failed' }
+          $patch = Get-Content "$out/civic-main-SCENE-18.003-script.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+          foreach ($file in $patch.files) {
+            if ((Get-FileHash (Join-Path $scene $file.path) -Algorithm SHA256).Hash -ne $file.afterSha256) {
+              throw "Installed hash mismatch: $($file.path)"
+            }
+          }
+          & $ps -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $installer -SceneDir $scene
+          if ($LASTEXITCODE) { throw 'Repeated installation failed' }
+          $bad = Join-Path $dir 'modified'
+          New-Item -ItemType Directory $bad | Out-Null
+          foreach ($file in $patch.files) { Copy-Item (Join-Path $scene $file.path) $bad }
+          [IO.File]::AppendAllText((Join-Path $bad 'scene.json'), ' ')
+          $before = (Get-FileHash (Join-Path $bad 'scene.json') -Algorithm SHA256).Hash
+          & $ps -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $installer -SceneDir $bad 2>&1 | Out-Null
+          if (!$LASTEXITCODE) { throw 'Modified scene was incorrectly accepted' }
+          if ((Get-FileHash (Join-Path $bad 'scene.json') -Algorithm SHA256).Hash -ne $before) {
+            throw 'Modified scene was changed'
+          }
+          exit 0
+      - name: Publish script-only release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'civic-script-18003/output'
+          $tag = 'scene-civic-main-SCENE-18.003'
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null | Out-Null
+          if (!$LASTEXITCODE) { throw 'Release already exists; refusing to overwrite' }
+          gh release create $tag "$dir/SCENE-18.003-civic-main-script.zip" "$dir/SHA256SUMS.txt" `
+            --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --latest=false `
+            --title 'civic-main SCENE-18.003 — script des sculptures' `
+            --notes 'Script seul pour SCENE-18.002. Ouvrir Mises à jour dans WARP, suivre le lien de publication, télécharger le ZIP et exécuter Install-Warp-SceneScript.ps1 après avoir fermé WARP. Les 48 pétales passent de 4° à 45–58° vers l’extérieur. Les maillages et textures restent inchangés.'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
