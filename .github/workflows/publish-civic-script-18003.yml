@@ -89,5 +89,5 @@ jobs:
           gh release create $tag "$dir/SCENE-18.003-civic-main-script.zip" "$dir/SHA256SUMS.txt" `
             --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --latest=false `
             --title 'civic-main SCENE-18.003 — script des sculptures' `
-            --notes 'Script seul pour SCENE-18.002. Ouvrir Mises à jour dans WARP, suivre le lien de publication, télécharger le ZIP et exécuter Install-Warp-SceneScript.ps1 après avoir fermé WARP. Les 48 pétales passent de 4° à 45–58° vers l’extérieur. Les maillages et textures restent inchangés.'
+            --notes 'Script seul pour SCENE-18.002. Ouvrir Mises à jour dans WARP, suivre le lien de publication, télécharger le ZIP et exécuter Install-Warp-SceneScript.ps1 après avoir fermé WARP. Les 48 pétales passent de 4° à 45–58° vers le dehors. Les maillages et textures restent inchangés.'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
